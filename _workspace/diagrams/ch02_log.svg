@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
-<title>자연로그 곡선과 ln 2 + ln 4 = ln 8: 곱이 합으로 바뀜</title>
+<title>자연로그 곡선과 log 2 + log 4 = log 8: 곱이 합으로 바뀜</title>
 <rect width="800" height="480" fill="#ffffff"/>
 <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a2332"/></marker></defs>
 <line x1="70" y1="300" x2="70" y2="34" stroke="#64748b" stroke-width="1.5"/>
@@ -21,7 +21,7 @@
 <line x1="64" y1="72.5" x2="70" y2="72.5" stroke="#64748b" stroke-width="1"/>
 <text x="58" y="76.5" font-size="13" fill="#64748b" text-anchor="end">2</text>
 <path d="M78.4,300.9 L82.2,276.6 L86.0,258.9 L89.8,245.0 L93.6,233.6 L97.4,223.9 L101.2,215.4 L105.0,207.9 L108.8,201.2 L112.6,195.1 L116.4,189.6 L120.2,184.5 L124.0,179.7 L127.8,175.3 L131.6,171.1 L135.4,167.2 L139.2,163.6 L143.0,160.1 L146.8,156.8 L150.6,153.7 L154.4,150.7 L158.2,147.8 L162.0,145.1 L165.8,142.4 L169.6,139.9 L173.4,137.5 L177.2,135.1 L181.0,132.8 L184.8,130.7 L188.6,128.5 L192.4,126.5 L196.2,124.5 L200.0,122.6 L203.8,120.7 L207.6,118.9 L211.4,117.1 L215.2,115.4 L219.0,113.7 L222.8,112.1 L226.6,110.5 L230.4,108.9 L234.2,107.4 L238.0,105.9 L241.8,104.4 L245.6,103.0 L249.4,101.6 L253.2,100.3 L257.0,98.9 L260.8,97.6 L264.6,96.3 L268.4,95.1 L272.2,93.9 L276.0,92.6 L279.8,91.5 L283.6,90.3 L287.4,89.1 L291.2,88.0 L295.0,86.9 L298.8,85.8 L302.6,84.7 L306.4,83.7 L310.2,82.7 L314.0,81.6 L317.8,80.6 L321.6,79.6 L325.4,78.7 L329.2,77.7 L333.0,76.8 L336.8,75.8 L340.6,74.9 L344.4,74.0 L348.2,73.1 L352.0,72.2 L355.8,71.4 L359.6,70.5 L363.4,69.7 L367.2,68.8 L371.0,68.0 L374.8,67.2 L378.6,66.4 L382.4,65.6 L386.2,64.8 L390.0,64.0 L393.8,63.2 L397.6,62.5 L401.4,61.7" fill="none" stroke="#2563eb" stroke-width="3"/>
-<text x="80" y="48" font-size="15" fill="#2563eb" text-anchor="start">y = ln x</text>
+<text x="80" y="48" font-size="15" fill="#2563eb" text-anchor="start">y = log x</text>
 <line x1="146" y1="202.5" x2="146" y2="157.44543326360355" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
 <circle cx="146.0" cy="157.4" r="5" fill="#f59e0b" stroke="#1a2332" stroke-width="1.5"/>
 <line x1="222" y1="202.5" x2="222" y2="112.3908665272071" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
@@ -30,14 +30,14 @@
 <circle cx="374.0" cy="67.3" r="5" fill="#f59e0b" stroke="#1a2332" stroke-width="1.5"/>
 <rect x="450" y="157.45499999999998" width="36" height="45.045000000000016" rx="0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
 <rect x="450" y="67.36499999999998" width="36" height="90.09" rx="0" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>
-<text x="496" y="184.9775" font-size="14" fill="#1a2332" text-anchor="start">ln 2 = 0.693</text>
-<text x="496" y="117.40999999999998" font-size="14" fill="#1a2332" text-anchor="start">ln 4 = 1.386</text>
-<text x="496" y="61.36499999999998" font-size="14" fill="#1a2332" text-anchor="start">합 = ln 8 = 2.079</text>
+<text x="496" y="184.9775" font-size="14" fill="#1a2332" text-anchor="start">log 2 = 0.693</text>
+<text x="496" y="117.40999999999998" font-size="14" fill="#1a2332" text-anchor="start">log 4 = 1.386</text>
+<text x="496" y="61.36499999999998" font-size="14" fill="#1a2332" text-anchor="start">합 = log 8 = 2.079</text>
 <text x="468" y="224.5" font-size="13" fill="#64748b" text-anchor="middle">쌓은 높이</text>
 <rect x="24" y="348" width="752" height="112" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-<text x="44" y="380" font-size="15" fill="#1a2332" text-anchor="start">ln(a b) = ln a + ln b</text>
-<text x="44" y="408" font-size="15" fill="#1a2332" text-anchor="start">ln(a / b) = ln a − ln b</text>
-<text x="420" y="380" font-size="15" fill="#1a2332" text-anchor="start">ln(a^k) = k ln a</text>
-<text x="420" y="408" font-size="15" fill="#1a2332" text-anchor="start">ln 1 = 0,   ln e = 1</text>
-<text x="44" y="440" font-size="14" fill="#64748b" text-anchor="start">x가 클수록 곡선이 완만해지고, 0 &lt; x &lt; 1 에서는 ln x가 음수입니다</text>
+<text x="44" y="380" font-size="15" fill="#1a2332" text-anchor="start">log(a b) = log a + log b</text>
+<text x="44" y="408" font-size="15" fill="#1a2332" text-anchor="start">log(a / b) = log a − log b</text>
+<text x="420" y="380" font-size="15" fill="#1a2332" text-anchor="start">log(a^k) = k log a</text>
+<text x="420" y="408" font-size="15" fill="#1a2332" text-anchor="start">log 1 = 0,   log e = 1</text>
+<text x="44" y="440" font-size="14" fill="#64748b" text-anchor="start">x가 클수록 곡선이 완만해지고, 0 &lt; x &lt; 1 에서는 log x가 음수입니다</text>
 </svg>

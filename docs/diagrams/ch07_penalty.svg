@@ -23,7 +23,7 @@
 <circle cx="331.0" cy="319.5" r="4.5" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
 <text x="109.0" y="193.8" font-size="13" fill="#dc2626" text-anchor="start" >0.1: 2.303</text>
 <text x="325.0" y="298.5" font-size="13" fill="#dc2626" text-anchor="end" >0.9: 0.105</text>
-<text x="109.0" y="297.7" font-size="13" fill="#2563eb" text-anchor="start" >0.1: 0.81</text>
+<text x="106.0" y="312.0" font-size="13" fill="#2563eb" text-anchor="start" >0.1: 0.81</text>
 <text x="151.2" y="158.3" font-size="13" fill="#2563eb" text-anchor="start" >(1-y_hat)^2</text>
 <text x="151.2" y="132.2" font-size="13" fill="#dc2626" text-anchor="start" >-log(y_hat)</text>
 <text x="70.0" y="340.0" font-size="13" fill="#64748b" text-anchor="middle" >0</text>

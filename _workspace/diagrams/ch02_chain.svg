@@ -14,10 +14,10 @@
 <text x="530" y="66" font-size="14" fill="#64748b" text-anchor="middle">L = u^2</text>
 <text x="400" y="40" font-size="13" fill="#64748b" text-anchor="middle">값을 구하는 방향(순서대로 계산)</text>
 <rect x="180" y="200" width="180" height="56" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
-<text x="270" y="224" font-size="14" fill="#1a2332" text-anchor="middle">w가 1 늘면 u는</text>
+<text x="270" y="224" font-size="14" fill="#1a2332" text-anchor="middle">u의 변화율(w에 대해)</text>
 <text x="270" y="244" font-size="15" fill="#1a2332" text-anchor="middle">du/dw = −2</text>
 <rect x="440" y="200" width="180" height="56" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
-<text x="530" y="224" font-size="14" fill="#1a2332" text-anchor="middle">u가 1 늘면 L은</text>
+<text x="530" y="224" font-size="14" fill="#1a2332" text-anchor="middle">L의 변화율(u에 대해)</text>
 <text x="530" y="244" font-size="15" fill="#1a2332" text-anchor="middle">dL/du = 2u = 2</text>
 <line x1="270" y1="200" x2="270" y2="138" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
 <line x1="530" y1="200" x2="530" y2="138" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>

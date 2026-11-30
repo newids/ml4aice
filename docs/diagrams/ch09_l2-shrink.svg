@@ -30,7 +30,7 @@
 <text x="559.0" y="271.2" font-size="13" fill="#2563eb" text-anchor="middle">MSE 최소 w=1.40</text>
 <text x="350.6" y="187.2" font-size="13" fill="#dc2626" text-anchor="middle">합계 최소 w=0.78</text>
 <text x="100.0" y="153.8" font-size="14" fill="#2563eb" text-anchor="start">MSE</text>
-<text x="240.8" y="73.3" font-size="14" fill="#1a2332" text-anchor="start">합계 = MSE + λw²</text>
-<text x="743.2" y="201.1" font-size="14" fill="#f59e0b" text-anchor="end">λw² (λ=1)</text>
-<text x="400.0" y="354.0" font-size="13" fill="#64748b" text-anchor="middle">9.7절의 점 4개(Ch05)에서 b를 최적으로 두었을 때 MSE(w) = 2.5 − 3.5w + 1.25w², λ=1</text>
+<text x="240.8" y="73.3" font-size="14" fill="#1a2332" text-anchor="start">합계 = MSE + λw^2</text>
+<text x="743.2" y="201.1" font-size="14" fill="#f59e0b" text-anchor="end">λw^2 (λ=1)</text>
+<text x="400.0" y="354.0" font-size="13" fill="#64748b" text-anchor="middle">9.7절의 점 4개(Ch05)에서 b를 최적으로 두었을 때 MSE(w) = 2.5 − 3.5w + 1.25w^2, λ=1</text>
 </svg>

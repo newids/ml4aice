@@ -28,5 +28,5 @@
 <text x="621.0" y="262.0" font-size="18" fill="#1a2332" text-anchor="middle">100</text>
 <text x="24.0" y="330.0" font-size="15" fill="#1a2332" text-anchor="start">전체 100명 중 해지: P(C) = 20 / 100 = 0.20</text>
 <text x="24.0" y="358.0" font-size="15" fill="#2563eb" text-anchor="start">A인 30명 중 해지: P(C | A) = 12 / 30 = 0.40</text>
-<text x="24.0" y="386.0" font-size="13" fill="#64748b" text-anchor="start">A이면서 해지인 칸(12)이 전체 100명 중 차지하는 비율: P(A, C) = 0.12</text>
+<text x="24.0" y="386.0" font-size="13" fill="#64748b" text-anchor="start">A이면서 해지인 칸(12)이 전체 100명 중 차지하는 비율: P(A 그리고 C) = 0.12</text>
 </svg>

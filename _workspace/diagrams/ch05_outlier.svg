@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
-<title>이상치 점 (5, 16) 을 더했을 때 MSE 직선은 크게 기울고 MAE 직선은 거의 그대로인 비교</title>
+<title>이상치 점 (5, 16) 을 더했을 때 MSE 최소 직선과 MAE 최소 직선 중 하나의 위치 비교</title>
 <rect width="800" height="420" fill="#ffffff"/>
 <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a2332"/></marker></defs>
 <line x1="70.0" y1="340.0" x2="70.0" y2="340.0" stroke="#64748b" stroke-width="0"/>
@@ -45,8 +45,10 @@
 <text x="548.0" y="124.0" font-size="14" fill="#1a2332" text-anchor="start" >w = 3.1, b = −2.9</text>
 <text x="548.0" y="148.0" font-size="13" fill="#64748b" text-anchor="start" >이상치 쪽으로 크게 이동</text>
 <line x1="548.0" y1="190.0" x2="588.0" y2="190.0" stroke="#2563eb" stroke-width="3"/>
-<text x="598.0" y="195.0" font-size="14" fill="#2563eb" text-anchor="start" >MAE 최소 직선</text>
+<text x="598.0" y="195.0" font-size="14" fill="#2563eb" text-anchor="start" >MAE 최소 직선(한 예)</text>
 <text x="548.0" y="222.0" font-size="14" fill="#1a2332" text-anchor="start" >w = 1.5, b = 0.5</text>
-<text x="548.0" y="246.0" font-size="13" fill="#64748b" text-anchor="start" >원래 점 4개와 거의 같음</text>
-<text x="548.0" y="290.0" font-size="13" fill="#1a2332" text-anchor="start" >이상치 없을 때: w = 1.4, b = 0.5</text>
+<text x="548.0" y="246.0" font-size="13" fill="#64748b" text-anchor="start" >원래 점 4개 가까이에 남음</text>
+<text x="548.0" y="280.0" font-size="13" fill="#1a2332" text-anchor="start" >이상치 없을 때 MSE 직선:</text>
+<text x="548.0" y="300.0" font-size="13" fill="#1a2332" text-anchor="start" >w = 1.4, b = 0.5</text>
+<text x="548.0" y="326.0" font-size="13" fill="#64748b" text-anchor="start" >MAE 1.8 인 직선은 w = 1.5~2.0</text>
 </svg>

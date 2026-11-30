@@ -39,7 +39,7 @@
 <line x1="593" y1="108" x2="593" y2="138" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
 <rect x="423" y="138" width="340" height="48" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
 <text x="593.0" y="159.0" font-size="15" fill="#1a2332" text-anchor="middle">트리 1</text>
-<text x="593.0" y="178.0" font-size="13" fill="#64748b" text-anchor="middle">y를 예측, F1 = 평균 + η·h1</text>
+<text x="593.0" y="178.0" font-size="13" fill="#64748b" text-anchor="middle">y − 평균을 예측, F1 = 평균 + η·h1</text>
 <line x1="593" y1="186" x2="593" y2="216" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
 <rect x="423" y="216" width="340" height="48" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
 <text x="593.0" y="237.0" font-size="15" fill="#1a2332" text-anchor="middle">잔차 계산</text>
@@ -51,6 +51,6 @@
 <line x1="593" y1="342" x2="593" y2="372" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
 <rect x="423" y="372" width="340" height="48" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
 <text x="593.0" y="393.0" font-size="15" fill="#1a2332" text-anchor="middle">이 과정을 반복</text>
-<text x="593.0" y="412.0" font-size="13" fill="#64748b" text-anchor="middle">최종 예측 = F 의 합</text>
+<text x="593.0" y="412.0" font-size="13" fill="#64748b" text-anchor="middle">최종 예측 = 평균 + η·(h1 + h2 + …)</text>
 <text x="593" y="478" font-size="13" fill="#64748b" text-anchor="middle">앞 트리가 남긴 오차를 다음 트리가 줄임</text>
 </svg>
