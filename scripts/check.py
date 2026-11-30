@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import re
 import sys
+import xml.dom.minidom
 
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 import sitecfg as S  # noqa: E402
@@ -41,6 +42,10 @@ def check_svg(fid: str, errs: list[str]) -> None:
         errs.append(f"{fid}.svg: 파일 없음")
         return
     svg = path.read_text(encoding="utf-8")
+    try:
+        xml.dom.minidom.parseString(svg.encode("utf-8"))
+    except Exception as e:  # <img>로 넣으므로 XML 문법이 틀리면 그림이 깨진다
+        errs.append(f"{fid}.svg: XML 문법 오류 — {e}")
     if not re.search(r'viewBox="0 0 800 \d+"', svg):
         errs.append(f'{fid}.svg: viewBox="0 0 800 H" 아님')
     if "<title>" not in svg:

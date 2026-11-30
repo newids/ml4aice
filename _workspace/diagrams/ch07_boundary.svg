@@ -41,7 +41,7 @@
 <text x="536.0" y="66.0" font-size="15" fill="#2563eb" text-anchor="start" >경계에서 z = 0</text>
 <text x="536.0" y="92.0" font-size="13" fill="#1a2332" text-anchor="start" >w = (2, 1), b = -6</text>
 <text x="536.0" y="114.0" font-size="13" fill="#1a2332" text-anchor="start" >z > 0 : 확률 0.5 초과, 양성 예측</text>
-<text x="536.0" y="136.0" font-size="13" fill="#1a2332" text-anchor="start" >z < 0 : 확률 0.5 미만, 음성 예측</text>
+<text x="536.0" y="136.0" font-size="13" fill="#1a2332" text-anchor="start" >z &lt; 0 : 확률 0.5 미만, 음성 예측</text>
 <text x="536.0" y="158.0" font-size="13" fill="#1a2332" text-anchor="start" >점 (2, 3)은 z = 1, 확률 0.731</text>
 <text x="536.0" y="180.0" font-size="13" fill="#1a2332" text-anchor="start" >점 (1, 1)은 z = -3, 확률 0.047</text>
 <rect x="520" y="210" width="256" height="110" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
