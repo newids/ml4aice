@@ -114,7 +114,7 @@ h1 { margin: 0.2rem 0 1rem; font-size: clamp(1.6rem, 4vw, 2.15rem); line-height:
 
 /* ---------- 수식 ---------- */
 .math-block { margin: 1.1rem 0; padding: 0.2rem 0; overflow-x: auto; overflow-y: hidden; text-align: center; }
-.katex { font-size: 1.08em; }
+.katex { font-size: 1.08em; position: relative; } /* relative: 숨겨 둔 MathML이 스크롤 영역 밖으로 페이지 폭을 넓히지 않게 한다 */
 .math-block .katex-display { margin: 0; }
 
 /* ---------- 도해 ---------- */
