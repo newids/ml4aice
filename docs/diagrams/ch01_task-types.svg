@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" width="800" height="400" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>회귀, 이진분류, 다중분류에서 정답과 모델 출력의 모양</title>
+<rect width="800" height="400" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+<rect x="32" y="24" width="232" height="352" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="48" y="40" width="200" height="40" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="148.0" y="66.5" font-size="16" fill="#1a2332" text-anchor="middle" font-weight="bold">회귀</text>
+<text x="148.0" y="112" font-size="14" fill="#1a2332" text-anchor="middle" font-weight="normal">정답: 연속적인 수치</text>
+<text x="148.0" y="136" font-size="14" fill="#64748b" text-anchor="middle" font-weight="normal">예: 판매량 8개</text>
+<text x="148.0" y="176" font-size="15" fill="#1a2332" text-anchor="middle" font-weight="bold">출력: 수 하나</text>
+<rect x="284" y="24" width="232" height="352" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="300" y="40" width="200" height="40" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="400.0" y="66.5" font-size="16" fill="#1a2332" text-anchor="middle" font-weight="bold">이진분류</text>
+<text x="400.0" y="112" font-size="14" fill="#1a2332" text-anchor="middle" font-weight="normal">정답: 두 범주 중 하나(0 또는 1)</text>
+<text x="400.0" y="136" font-size="14" fill="#64748b" text-anchor="middle" font-weight="normal">예: 합격 / 불합격</text>
+<text x="400.0" y="176" font-size="15" fill="#1a2332" text-anchor="middle" font-weight="bold">출력: 양성일 확률 하나</text>
+<rect x="536" y="24" width="232" height="352" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="552" y="40" width="200" height="40" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="652.0" y="66.5" font-size="16" fill="#1a2332" text-anchor="middle" font-weight="bold">다중분류</text>
+<text x="652.0" y="112" font-size="14" fill="#1a2332" text-anchor="middle" font-weight="normal">정답: K개 범주 중 하나</text>
+<text x="652.0" y="136" font-size="14" fill="#64748b" text-anchor="middle" font-weight="normal">예: 품종 3가지</text>
+<text x="652.0" y="176" font-size="15" fill="#1a2332" text-anchor="middle" font-weight="bold">출력: 범주별 확률 K개</text>
+<line x1="56" y1="280" x2="240" y2="280" stroke="#1a2332" stroke-width="2"/>
+<line x1="56.0" y1="274" x2="56.0" y2="286" stroke="#1a2332" stroke-width="1"/>
+<text x="56.0" y="304" font-size="13" fill="#64748b" text-anchor="middle" font-weight="normal">0</text>
+<line x1="92.8" y1="274" x2="92.8" y2="286" stroke="#1a2332" stroke-width="1"/>
+<text x="92.8" y="304" font-size="13" fill="#64748b" text-anchor="middle" font-weight="normal">2</text>
+<line x1="129.6" y1="274" x2="129.6" y2="286" stroke="#1a2332" stroke-width="1"/>
+<text x="129.6" y="304" font-size="13" fill="#64748b" text-anchor="middle" font-weight="normal">4</text>
+<line x1="166.4" y1="274" x2="166.4" y2="286" stroke="#1a2332" stroke-width="1"/>
+<text x="166.4" y="304" font-size="13" fill="#64748b" text-anchor="middle" font-weight="normal">6</text>
+<line x1="203.2" y1="274" x2="203.2" y2="286" stroke="#1a2332" stroke-width="1"/>
+<text x="203.2" y="304" font-size="13" fill="#64748b" text-anchor="middle" font-weight="normal">8</text>
+<line x1="240.0" y1="274" x2="240.0" y2="286" stroke="#1a2332" stroke-width="1"/>
+<text x="240.0" y="304" font-size="13" fill="#64748b" text-anchor="middle" font-weight="normal">10</text>
+<circle cx="195.8" cy="280" r="7" fill="#2563eb"/>
+<text x="195.8" y="258" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="bold">y_hat = 7.6</text>
+<text x="148.0" y="344" font-size="13" fill="#64748b" text-anchor="middle" font-weight="normal">값 사이의 크기와 간격에 뜻이 있다</text>
+<rect x="308" y="262" width="184" height="28" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="308" y="262" width="147.2" height="28" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<line x1="400.0" y1="252" x2="400.0" y2="300" stroke="#f59e0b" stroke-width="2"/>
+<text x="400.0" y="244" font-size="13" fill="#64748b" text-anchor="middle" font-weight="normal">임계값 0.5</text>
+<text x="308" y="320" font-size="13" fill="#64748b" text-anchor="start" font-weight="normal">0</text>
+<text x="492" y="320" font-size="13" fill="#64748b" text-anchor="end" font-weight="normal">1</text>
+<text x="449.2" y="281" font-size="13" fill="#2563eb" text-anchor="end" font-weight="normal">0.8</text>
+<text x="400.0" y="344" font-size="13" fill="#64748b" text-anchor="middle" font-weight="normal">0.5보다 크면 양성으로 판정</text>
+<rect x="570" y="299.1" width="44" height="12.9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="592" y="293.1" font-size="13" fill="#1a2332" text-anchor="middle" font-weight="normal">0.1</text>
+<text x="592" y="330" font-size="13" fill="#64748b" text-anchor="middle" font-weight="normal">범주 1</text>
+<rect x="632" y="222.0" width="44" height="90.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="654" y="216.0" font-size="13" fill="#1a2332" text-anchor="middle" font-weight="normal">0.7</text>
+<text x="654" y="330" font-size="13" fill="#64748b" text-anchor="middle" font-weight="normal">범주 2</text>
+<rect x="694" y="286.3" width="44" height="25.7" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="716" y="280.3" font-size="13" fill="#1a2332" text-anchor="middle" font-weight="normal">0.2</text>
+<text x="716" y="330" font-size="13" fill="#64748b" text-anchor="middle" font-weight="normal">범주 3</text>
+<text x="652.0" y="358" font-size="13" fill="#64748b" text-anchor="middle" font-weight="normal">가장 큰 범주 2를 예측</text>
+</svg>

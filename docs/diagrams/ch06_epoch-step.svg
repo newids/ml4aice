@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>한 epoch 안의 step 구분: 10개 표본을 4개씩 묶으면 3 step</title>
+<rect width="800" height="440" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a2332"/></marker></defs>
+<text x="400.0" y="40.0" font-size="15" fill="#1a2332" text-anchor="middle" >학습 데이터 n = 10, batch_size = 4</text>
+<text x="400.0" y="62.0" font-size="15" fill="#2563eb" text-anchor="middle" >step 수 = ceil(10 / 4) = 3</text>
+<text x="60.0" y="90.0" font-size="15" fill="#1a2332" text-anchor="start" >epoch 1</text>
+<rect x="56" y="100" width="250" height="72" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<rect x="60" y="108" width="56" height="56" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="88.0" y="141.0" font-size="15" fill="#1a2332" text-anchor="middle" >1</text>
+<rect x="122" y="108" width="56" height="56" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="150.0" y="141.0" font-size="15" fill="#1a2332" text-anchor="middle" >2</text>
+<rect x="184" y="108" width="56" height="56" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="212.0" y="141.0" font-size="15" fill="#1a2332" text-anchor="middle" >3</text>
+<rect x="246" y="108" width="56" height="56" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="274.0" y="141.0" font-size="15" fill="#1a2332" text-anchor="middle" >4</text>
+<text x="181.0" y="196.0" font-size="14" fill="#2563eb" text-anchor="middle" >step 1: 4개</text>
+<text x="181.0" y="216.0" font-size="13" fill="#64748b" text-anchor="middle" >가중치 갱신 1회</text>
+<rect x="316" y="100" width="250" height="72" rx="10" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+<rect x="320" y="108" width="56" height="56" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+<text x="348.0" y="141.0" font-size="15" fill="#1a2332" text-anchor="middle" >5</text>
+<rect x="382" y="108" width="56" height="56" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+<text x="410.0" y="141.0" font-size="15" fill="#1a2332" text-anchor="middle" >6</text>
+<rect x="444" y="108" width="56" height="56" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+<text x="472.0" y="141.0" font-size="15" fill="#1a2332" text-anchor="middle" >7</text>
+<rect x="506" y="108" width="56" height="56" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+<text x="534.0" y="141.0" font-size="15" fill="#1a2332" text-anchor="middle" >8</text>
+<text x="441.0" y="196.0" font-size="14" fill="#059669" text-anchor="middle" >step 2: 4개</text>
+<text x="441.0" y="216.0" font-size="13" fill="#64748b" text-anchor="middle" >가중치 갱신 1회</text>
+<rect x="576" y="100" width="126" height="72" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+<rect x="580" y="108" width="56" height="56" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="608.0" y="141.0" font-size="15" fill="#1a2332" text-anchor="middle" >9</text>
+<rect x="642" y="108" width="56" height="56" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="670.0" y="141.0" font-size="15" fill="#1a2332" text-anchor="middle" >10</text>
+<text x="639.0" y="196.0" font-size="14" fill="#f59e0b" text-anchor="middle" >step 3: 2개</text>
+<text x="639.0" y="216.0" font-size="13" fill="#64748b" text-anchor="middle" >가중치 갱신 1회</text>
+<text x="60.0" y="240.0" font-size="15" fill="#1a2332" text-anchor="start" >epoch 2 (순서를 섞음)</text>
+<rect x="56" y="250" width="250" height="72" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<rect x="60" y="258" width="56" height="56" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="88.0" y="291.0" font-size="15" fill="#1a2332" text-anchor="middle" >7</text>
+<rect x="122" y="258" width="56" height="56" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="150.0" y="291.0" font-size="15" fill="#1a2332" text-anchor="middle" >2</text>
+<rect x="184" y="258" width="56" height="56" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="212.0" y="291.0" font-size="15" fill="#1a2332" text-anchor="middle" >10</text>
+<rect x="246" y="258" width="56" height="56" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="274.0" y="291.0" font-size="15" fill="#1a2332" text-anchor="middle" >4</text>
+<text x="181.0" y="346.0" font-size="14" fill="#2563eb" text-anchor="middle" >step 4: 4개</text>
+<text x="181.0" y="366.0" font-size="13" fill="#64748b" text-anchor="middle" >가중치 갱신 1회</text>
+<rect x="316" y="250" width="250" height="72" rx="10" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+<rect x="320" y="258" width="56" height="56" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+<text x="348.0" y="291.0" font-size="15" fill="#1a2332" text-anchor="middle" >1</text>
+<rect x="382" y="258" width="56" height="56" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+<text x="410.0" y="291.0" font-size="15" fill="#1a2332" text-anchor="middle" >9</text>
+<rect x="444" y="258" width="56" height="56" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+<text x="472.0" y="291.0" font-size="15" fill="#1a2332" text-anchor="middle" >5</text>
+<rect x="506" y="258" width="56" height="56" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+<text x="534.0" y="291.0" font-size="15" fill="#1a2332" text-anchor="middle" >3</text>
+<text x="441.0" y="346.0" font-size="14" fill="#059669" text-anchor="middle" >step 5: 4개</text>
+<text x="441.0" y="366.0" font-size="13" fill="#64748b" text-anchor="middle" >가중치 갱신 1회</text>
+<rect x="576" y="250" width="126" height="72" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+<rect x="580" y="258" width="56" height="56" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="608.0" y="291.0" font-size="15" fill="#1a2332" text-anchor="middle" >8</text>
+<rect x="642" y="258" width="56" height="56" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="670.0" y="291.0" font-size="15" fill="#1a2332" text-anchor="middle" >6</text>
+<text x="639.0" y="346.0" font-size="14" fill="#f59e0b" text-anchor="middle" >step 6: 2개</text>
+<text x="639.0" y="366.0" font-size="13" fill="#64748b" text-anchor="middle" >가중치 갱신 1회</text>
+<text x="400.0" y="420.0" font-size="13" fill="#64748b" text-anchor="middle" >마지막 묶음은 남은 2개만 들어가며, 그래도 가중치는 한 번 갱신됩니다. 2 epoch 동안 갱신은 6회입니다.</text>
+</svg>

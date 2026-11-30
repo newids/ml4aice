@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>같은 색 열을 라벨 인코딩과 원-핫 인코딩으로 바꾼 결과</title>
+<rect width="800" height="420" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a2332"/></marker></defs>
+<text x="24" y="34" font-size="15" fill="#1a2332" text-anchor="start" font-weight="bold">원본</text>
+<rect x="24" y="48" width="130" height="40" rx="10" fill="#f1f5f9" stroke="#1a2332" stroke-width="2"/>
+<text x="89" y="74" font-size="15" fill="#1a2332" text-anchor="middle">색</text>
+<rect x="24" y="88" width="130" height="40" rx="10" fill="#ffffff" stroke="#1a2332" stroke-width="2"/>
+<text x="89" y="114" font-size="15" fill="#1a2332" text-anchor="middle">빨강</text>
+<rect x="24" y="132" width="130" height="40" rx="10" fill="#ffffff" stroke="#1a2332" stroke-width="2"/>
+<text x="89" y="158" font-size="15" fill="#1a2332" text-anchor="middle">초록</text>
+<rect x="24" y="176" width="130" height="40" rx="10" fill="#ffffff" stroke="#1a2332" stroke-width="2"/>
+<text x="89" y="202" font-size="15" fill="#1a2332" text-anchor="middle">파랑</text>
+<rect x="230" y="20" width="546" height="184" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="250" y="48" font-size="15" fill="#dc2626" text-anchor="start" font-weight="bold">라벨 인코딩: 열 1개</text>
+<rect x="250" y="62" width="70" height="34" rx="10" fill="#f1f5f9" stroke="#1a2332" stroke-width="2"/>
+<text x="285" y="85" font-size="15" fill="#1a2332" text-anchor="middle">코드</text>
+<rect x="250" y="96" width="70" height="34" rx="10" fill="#ffffff" stroke="#1a2332" stroke-width="2"/>
+<text x="285" y="119" font-size="15" fill="#1a2332" text-anchor="middle">0</text>
+<rect x="250" y="132" width="70" height="34" rx="10" fill="#ffffff" stroke="#1a2332" stroke-width="2"/>
+<text x="285" y="155" font-size="15" fill="#1a2332" text-anchor="middle">1</text>
+<rect x="250" y="168" width="70" height="34" rx="10" fill="#ffffff" stroke="#1a2332" stroke-width="2"/>
+<text x="285" y="191" font-size="15" fill="#1a2332" text-anchor="middle">2</text>
+<text x="350" y="112" font-size="15" fill="#1a2332" text-anchor="start">빨강 = 0, 초록 = 1, 파랑 = 2</text>
+<text x="350" y="140" font-size="15" fill="#dc2626" text-anchor="start">2는 1보다 크고, 0과 1의 간격과</text>
+<text x="350" y="162" font-size="15" fill="#dc2626" text-anchor="start">1과 2의 간격이 같다고 모델이 읽습니다</text>
+<text x="350" y="188" font-size="13" fill="#64748b" text-anchor="start">z = w x c + b 에서 z는 b, b+w, b+2w</text>
+<rect x="230" y="218" width="546" height="184" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="250" y="246" font-size="15" fill="#059669" text-anchor="start" font-weight="bold">원-핫 인코딩: 열 3개</text>
+<rect x="250" y="260" width="70" height="34" rx="10" fill="#f1f5f9" stroke="#1a2332" stroke-width="2"/>
+<text x="285" y="283" font-size="15" fill="#1a2332" text-anchor="middle">빨강</text>
+<rect x="250" y="294" width="70" height="34" rx="10" fill="#ffffff" stroke="#1a2332" stroke-width="2"/>
+<text x="285" y="317" font-size="15" fill="#1a2332" text-anchor="middle">1</text>
+<rect x="250" y="330" width="70" height="34" rx="10" fill="#ffffff" stroke="#1a2332" stroke-width="2"/>
+<text x="285" y="353" font-size="15" fill="#1a2332" text-anchor="middle">0</text>
+<rect x="250" y="366" width="70" height="34" rx="10" fill="#ffffff" stroke="#1a2332" stroke-width="2"/>
+<text x="285" y="389" font-size="15" fill="#1a2332" text-anchor="middle">0</text>
+<rect x="320" y="260" width="70" height="34" rx="10" fill="#f1f5f9" stroke="#1a2332" stroke-width="2"/>
+<text x="355" y="283" font-size="15" fill="#1a2332" text-anchor="middle">초록</text>
+<rect x="320" y="294" width="70" height="34" rx="10" fill="#ffffff" stroke="#1a2332" stroke-width="2"/>
+<text x="355" y="317" font-size="15" fill="#1a2332" text-anchor="middle">0</text>
+<rect x="320" y="330" width="70" height="34" rx="10" fill="#ffffff" stroke="#1a2332" stroke-width="2"/>
+<text x="355" y="353" font-size="15" fill="#1a2332" text-anchor="middle">1</text>
+<rect x="320" y="366" width="70" height="34" rx="10" fill="#ffffff" stroke="#1a2332" stroke-width="2"/>
+<text x="355" y="389" font-size="15" fill="#1a2332" text-anchor="middle">0</text>
+<rect x="390" y="260" width="70" height="34" rx="10" fill="#f1f5f9" stroke="#1a2332" stroke-width="2"/>
+<text x="425" y="283" font-size="15" fill="#1a2332" text-anchor="middle">파랑</text>
+<rect x="390" y="294" width="70" height="34" rx="10" fill="#ffffff" stroke="#1a2332" stroke-width="2"/>
+<text x="425" y="317" font-size="15" fill="#1a2332" text-anchor="middle">0</text>
+<rect x="390" y="330" width="70" height="34" rx="10" fill="#ffffff" stroke="#1a2332" stroke-width="2"/>
+<text x="425" y="353" font-size="15" fill="#1a2332" text-anchor="middle">0</text>
+<rect x="390" y="366" width="70" height="34" rx="10" fill="#ffffff" stroke="#1a2332" stroke-width="2"/>
+<text x="425" y="389" font-size="15" fill="#1a2332" text-anchor="middle">1</text>
+<text x="470" y="330" font-size="15" fill="#1a2332" text-anchor="start">색마다 가중치 w1, w2, w3 가 따로 생깁니다</text>
+<text x="470" y="356" font-size="15" fill="#059669" text-anchor="start">색 사이에 크기·간격 관계가 없습니다</text>
+<line x1="154" y1="130" x2="226" y2="112" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="154" y1="160" x2="226" y2="320" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
+</svg>

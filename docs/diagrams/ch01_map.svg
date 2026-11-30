@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>이 교재 11개 챕터와 dl4aice 8개 챕터의 연결</title>
+<rect width="800" height="520" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+<text x="40" y="40" font-size="14" fill="#64748b" text-anchor="start" font-weight="bold">I. 준비</text>
+<text x="480" y="40" font-size="14" fill="#64748b" text-anchor="start" font-weight="bold">이어지는 dl4aice</text>
+<rect x="40" y="48" width="420" height="28" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="52" y="67" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold">Ch01</text>
+<text x="100" y="67" font-size="14" fill="#1a2332" text-anchor="start" font-weight="normal">머신러닝은 무엇을 푸는가</text>
+<rect x="480" y="48" width="280" height="28" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="492" y="67" font-size="14" fill="#1a2332" text-anchor="start" font-weight="normal">dl4aice Ch01, Ch02 2.8</text>
+<path d="M460,62 L478,62" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="40" y="80" width="420" height="28" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="52" y="99" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold">Ch02</text>
+<text x="100" y="99" font-size="14" fill="#1a2332" text-anchor="start" font-weight="normal">이 교재에 필요한 수학</text>
+<rect x="480" y="80" width="280" height="28" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="492" y="99" font-size="14" fill="#1a2332" text-anchor="start" font-weight="normal">dl4aice Ch03</text>
+<path d="M460,94 L478,94" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<text x="40" y="132" font-size="14" fill="#64748b" text-anchor="start" font-weight="bold">II. 데이터</text>
+<rect x="40" y="140" width="420" height="28" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="52" y="159" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold">Ch03</text>
+<text x="100" y="159" font-size="14" fill="#1a2332" text-anchor="start" font-weight="normal">데이터를 요약하는 통계</text>
+<rect x="480" y="140" width="280" height="28" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="492" y="159" font-size="14" fill="#1a2332" text-anchor="start" font-weight="normal">dl4aice Ch02 2.2~2.4</text>
+<path d="M460,154 L478,154" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="40" y="172" width="420" height="28" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="52" y="191" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold">Ch04</text>
+<text x="100" y="191" font-size="14" fill="#1a2332" text-anchor="start" font-weight="normal">특성 변환과 데이터 분리</text>
+<rect x="480" y="172" width="280" height="28" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="492" y="191" font-size="14" fill="#1a2332" text-anchor="start" font-weight="normal">dl4aice Ch02 2.5~2.7</text>
+<path d="M460,186 L478,186" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<text x="40" y="224" font-size="14" fill="#64748b" text-anchor="start" font-weight="bold">III. 모델과 학습</text>
+<rect x="40" y="232" width="420" height="28" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="52" y="251" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold">Ch05</text>
+<text x="100" y="251" font-size="14" fill="#1a2332" text-anchor="start" font-weight="normal">선형회귀와 손실 함수</text>
+<rect x="480" y="232" width="280" height="28" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="492" y="251" font-size="14" fill="#1a2332" text-anchor="start" font-weight="normal">dl4aice Ch05</text>
+<path d="M460,246 L478,246" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="40" y="264" width="420" height="28" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="52" y="283" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold">Ch06</text>
+<text x="100" y="283" font-size="14" fill="#1a2332" text-anchor="start" font-weight="normal">경사하강법</text>
+<rect x="480" y="264" width="280" height="28" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="492" y="283" font-size="14" fill="#1a2332" text-anchor="start" font-weight="normal">dl4aice Ch03 3.4~3.5, Ch05</text>
+<path d="M460,278 L478,278" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="40" y="296" width="420" height="28" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="52" y="315" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold">Ch07</text>
+<text x="100" y="315" font-size="14" fill="#1a2332" text-anchor="start" font-weight="normal">로지스틱 회귀와 교차 엔트로피</text>
+<rect x="480" y="296" width="280" height="28" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="492" y="315" font-size="14" fill="#1a2332" text-anchor="start" font-weight="normal">dl4aice Ch03 3.3, Ch05</text>
+<path d="M460,310 L478,310" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="40" y="328" width="420" height="28" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="52" y="347" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold">Ch08</text>
+<text x="100" y="347" font-size="14" fill="#1a2332" text-anchor="start" font-weight="normal">결정 트리와 앙상블</text>
+<rect x="480" y="328" width="280" height="28" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="492" y="347" font-size="14" fill="#1a2332" text-anchor="start" font-weight="normal">dl4aice Ch02 2.8</text>
+<path d="M460,342 L478,342" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<text x="40" y="380" font-size="14" fill="#64748b" text-anchor="start" font-weight="bold">IV. 일반화와 평가</text>
+<rect x="40" y="388" width="420" height="28" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="52" y="407" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold">Ch09</text>
+<text x="100" y="407" font-size="14" fill="#1a2332" text-anchor="start" font-weight="normal">과적합과 일반화</text>
+<rect x="480" y="388" width="280" height="28" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="492" y="407" font-size="14" fill="#1a2332" text-anchor="start" font-weight="normal">dl4aice Ch06</text>
+<path d="M460,402 L478,402" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="40" y="420" width="420" height="28" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="52" y="439" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold">Ch10</text>
+<text x="100" y="439" font-size="14" fill="#1a2332" text-anchor="start" font-weight="normal">평가지표의 정의와 해석</text>
+<rect x="480" y="420" width="280" height="28" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="492" y="439" font-size="14" fill="#1a2332" text-anchor="start" font-weight="normal">dl4aice Ch02 2.9, Ch07</text>
+<path d="M460,434 L478,434" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<text x="40" y="472" font-size="14" fill="#64748b" text-anchor="start" font-weight="bold">V. 딥러닝으로</text>
+<rect x="40" y="480" width="420" height="28" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="52" y="499" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold">Ch11</text>
+<text x="100" y="499" font-size="14" fill="#1a2332" text-anchor="start" font-weight="normal">선형 모델에서 신경망으로</text>
+<rect x="480" y="480" width="280" height="28" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="492" y="499" font-size="14" fill="#1a2332" text-anchor="start" font-weight="normal">dl4aice Ch03, Ch04</text>
+<path d="M460,494 L478,494" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+</svg>

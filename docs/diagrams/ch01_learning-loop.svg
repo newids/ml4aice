@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 340" width="800" height="340" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>예측, 손실 계산, 파라미터 수정의 반복 구조</title>
+<rect width="800" height="340" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#64748b"/></marker></defs>
+<text x="140" y="40" font-size="14" fill="#64748b" text-anchor="middle" font-weight="normal">입력 x</text>
+<text x="400" y="40" font-size="14" fill="#64748b" text-anchor="middle" font-weight="normal">정답 y</text>
+<path d="M140,48 L140,84" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M400,48 L400,84" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="40" y="88" width="200" height="84" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="140.0" y="115.5" font-size="16" fill="#1a2332" text-anchor="middle" font-weight="bold">1. 예측</text>
+<text x="140.0" y="137.5" font-size="15" fill="#1a2332" text-anchor="middle" font-weight="normal">y_hat = f(x; θ)</text>
+<text x="140.0" y="157.5" font-size="13" fill="#64748b" text-anchor="middle" font-weight="normal">현재의 θ 로 계산</text>
+<rect x="300" y="88" width="200" height="84" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="400.0" y="115.5" font-size="16" fill="#1a2332" text-anchor="middle" font-weight="bold">2. 손실 계산</text>
+<text x="400.0" y="137.5" font-size="15" fill="#1a2332" text-anchor="middle" font-weight="normal">L(θ)</text>
+<text x="400.0" y="157.5" font-size="13" fill="#64748b" text-anchor="middle" font-weight="normal">y_hat 과 y 를 비교</text>
+<rect x="560" y="88" width="200" height="84" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="660.0" y="115.5" font-size="16" fill="#1a2332" text-anchor="middle" font-weight="bold">3. 파라미터 수정</text>
+<text x="660.0" y="137.5" font-size="15" fill="#1a2332" text-anchor="middle" font-weight="normal">θ 를 조금 고친다</text>
+<text x="660.0" y="157.5" font-size="13" fill="#64748b" text-anchor="middle" font-weight="normal">L 이 줄어드는 방향</text>
+<path d="M240,130 L300,130" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M500,130 L560,130" fill="none" stroke="#64748b" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M660,172 L660,230 L140,230 L140,176" fill="none" stroke="#2563eb" stroke-width="2" marker-end="url(#ar)"/>
+<text x="400" y="220" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="bold">새 θ 로 다시 1단계부터</text>
+<rect x="40" y="262" width="720" height="44" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="400.0" y="290.0" font-size="15" fill="#1a2332" text-anchor="middle" font-weight="normal">L 이 더 줄지 않으면 반복을 멈추고, 그때의 θ 를 학습 결과 θ* 로 쓴다</text>
+</svg>

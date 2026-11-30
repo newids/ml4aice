@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>전체 데이터를 학습, 검증, 테스트 데이터로 나눈 구성과 역할</title>
+<rect width="800" height="380" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a2332"/></marker></defs>
+<text x="24" y="34" font-size="15" fill="#1a2332" text-anchor="start" font-weight="bold">예: 표본 1,000개를 6:2:2로 분리</text>
+<rect x="24" y="50" width="451.2" height="50" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="249.6" y="81" font-size="15" fill="#1a2332" text-anchor="middle">학습 600</text>
+<rect x="475.2" y="50" width="150.4" height="50" rx="4" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="550.4" y="81" font-size="15" fill="#1a2332" text-anchor="middle">검증 200</text>
+<rect x="625.6" y="50" width="150.4" height="50" rx="4" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="700.8" y="81" font-size="15" fill="#1a2332" text-anchor="middle">테스트 200</text>
+<rect x="24" y="170" width="240" height="170" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="144" y="200" font-size="16" fill="#1a2332" text-anchor="middle" font-weight="bold">학습 데이터</text>
+<text x="144" y="236" font-size="14" fill="#1a2332" text-anchor="middle">가중치 w, b를 정함</text>
+<text x="144" y="266" font-size="14" fill="#1a2332" text-anchor="middle">스케일러의 평균·표준편차를</text>
+<text x="144" y="296" font-size="14" fill="#1a2332" text-anchor="middle">계산하는 것도 여기서만</text>
+<line x1="249.6" y1="100" x2="144" y2="168" stroke="#2563eb" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="280" y="170" width="240" height="170" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="400" y="200" font-size="16" fill="#1a2332" text-anchor="middle" font-weight="bold">검증 데이터</text>
+<text x="400" y="236" font-size="14" fill="#1a2332" text-anchor="middle">하이퍼파라미터를 고름</text>
+<text x="400" y="266" font-size="14" fill="#1a2332" text-anchor="middle">학습을 멈출 시점을 고름</text>
+<text x="400" y="296" font-size="14" fill="#1a2332" text-anchor="middle">선택 때문에 여러 번 사용</text>
+<line x1="550.4" y1="100" x2="400" y2="168" stroke="#f59e0b" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="536" y="170" width="240" height="170" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="656" y="200" font-size="16" fill="#1a2332" text-anchor="middle" font-weight="bold">테스트 데이터</text>
+<text x="656" y="236" font-size="14" fill="#1a2332" text-anchor="middle">모든 선택이 끝난 뒤</text>
+<text x="656" y="266" font-size="14" fill="#1a2332" text-anchor="middle">성능을 한 번 잼</text>
+<text x="656" y="296" font-size="14" fill="#1a2332" text-anchor="middle">어떤 결정에도 쓰지 않음</text>
+<line x1="700.8" y1="100" x2="656" y2="168" stroke="#059669" stroke-width="2" marker-end="url(#ar)"/>
+</svg>

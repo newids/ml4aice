@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>정수 라벨, 원-핫 라벨, 예측 확률 행에서 손실을 읽는 방법의 대응</title>
+<rect width="800" height="380" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a2332"/></marker></defs>
+<rect x="24" y="24" width="80" height="52" rx="0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="64.0" y="56.0" font-size="15" fill="#1a2332" text-anchor="middle" >표본</text>
+<rect x="104" y="24" width="110" height="52" rx="0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="159.0" y="56.0" font-size="15" fill="#1a2332" text-anchor="middle" >정수 라벨</text>
+<rect x="214" y="24" width="150" height="52" rx="0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="289.0" y="56.0" font-size="15" fill="#1a2332" text-anchor="middle" >원-핫 라벨</text>
+<rect x="364" y="24" width="226" height="52" rx="0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="477.0" y="56.0" font-size="13" fill="#1a2332" text-anchor="middle" >예측 확률 (클래스 0, 1, 2)</text>
+<rect x="590" y="24" width="186" height="52" rx="0" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+<text x="683.0" y="56.0" font-size="13" fill="#1a2332" text-anchor="middle" >손실 -log(정답 확률)</text>
+<rect x="24" y="76" width="80" height="70" rx="0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="104" y="76" width="110" height="70" rx="0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="214" y="76" width="150" height="70" rx="0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="364" y="76" width="226" height="70" rx="0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="590" y="76" width="186" height="70" rx="0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="64.0" y="117.0" font-size="15" fill="#1a2332" text-anchor="middle" >1</text>
+<text x="159.0" y="117.0" font-size="15" fill="#1a2332" text-anchor="middle" >0</text>
+<text x="289.0" y="117.0" font-size="15" fill="#1a2332" text-anchor="middle" >[1, 0, 0]</text>
+<rect x="378" y="93" width="62" height="36" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="409.0" y="117.0" font-size="15" fill="#1a2332" text-anchor="middle" >0.7</text>
+<rect x="446" y="93" width="62" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="477.0" y="117.0" font-size="15" fill="#1a2332" text-anchor="middle" >0.2</text>
+<rect x="514" y="93" width="62" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="545.0" y="117.0" font-size="15" fill="#1a2332" text-anchor="middle" >0.1</text>
+<text x="683.0" y="117.0" font-size="15" fill="#1a2332" text-anchor="middle" >0.357</text>
+<rect x="24" y="146" width="80" height="70" rx="0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="104" y="146" width="110" height="70" rx="0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="214" y="146" width="150" height="70" rx="0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="364" y="146" width="226" height="70" rx="0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="590" y="146" width="186" height="70" rx="0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="64.0" y="187.0" font-size="15" fill="#1a2332" text-anchor="middle" >2</text>
+<text x="159.0" y="187.0" font-size="15" fill="#1a2332" text-anchor="middle" >2</text>
+<text x="289.0" y="187.0" font-size="15" fill="#1a2332" text-anchor="middle" >[0, 0, 1]</text>
+<rect x="378" y="163" width="62" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="409.0" y="187.0" font-size="15" fill="#1a2332" text-anchor="middle" >0.1</text>
+<rect x="446" y="163" width="62" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="477.0" y="187.0" font-size="15" fill="#1a2332" text-anchor="middle" >0.2</text>
+<rect x="514" y="163" width="62" height="36" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="545.0" y="187.0" font-size="15" fill="#1a2332" text-anchor="middle" >0.7</text>
+<text x="683.0" y="187.0" font-size="15" fill="#1a2332" text-anchor="middle" >0.357</text>
+<rect x="24" y="216" width="80" height="70" rx="0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="104" y="216" width="110" height="70" rx="0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="214" y="216" width="150" height="70" rx="0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="364" y="216" width="226" height="70" rx="0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<rect x="590" y="216" width="186" height="70" rx="0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+<text x="64.0" y="257.0" font-size="15" fill="#1a2332" text-anchor="middle" >3</text>
+<text x="159.0" y="257.0" font-size="15" fill="#1a2332" text-anchor="middle" >1</text>
+<text x="289.0" y="257.0" font-size="15" fill="#1a2332" text-anchor="middle" >[0, 1, 0]</text>
+<rect x="378" y="233" width="62" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="409.0" y="257.0" font-size="15" fill="#1a2332" text-anchor="middle" >0.3</text>
+<rect x="446" y="233" width="62" height="36" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="477.0" y="257.0" font-size="15" fill="#1a2332" text-anchor="middle" >0.4</text>
+<rect x="514" y="233" width="62" height="36" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="545.0" y="257.0" font-size="15" fill="#1a2332" text-anchor="middle" >0.3</text>
+<text x="683.0" y="257.0" font-size="15" fill="#1a2332" text-anchor="middle" >0.916</text>
+<text x="400.0" y="320.0" font-size="13" fill="#64748b" text-anchor="middle" >파란 칸이 정답 클래스의 확률입니다. 원-핫 라벨에서 1인 자리와 같습니다.</text>
+<text x="400.0" y="344.0" font-size="15" fill="#1a2332" text-anchor="middle" >세 손실의 평균 (0.357 + 0.357 + 0.916) / 3 = 0.543</text>
+</svg>

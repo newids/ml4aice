@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>목차 · AICE Associate 머신러닝 이론 교본</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="index" data-qcount="0">
+<header class="masthead">
+  <a class="masthead__title" href="index.html">AICE Associate 머신러닝 이론 교본</a>
+  <nav class="masthead__nav" aria-label="페이지 이동">
+    
+    <a href="index.html">목차</a>
+    
+  </nav>
+</header>
+<main class="sheet">
+<header class="cover"><p class="eyebrow">AICE Associate · 선행 과정</p><h1>AICE Associate 머신러닝 이론 교본</h1><p class="cover__sub">딥러닝 과정(dl4aice)을 시작하기 전에 읽는 선행 과정</p></header><article class="prose"><p>이 교재는 <a href="https://newids.github.io/dl4aice/">AICE Associate 딥러닝 실전 교본(dl4aice)</a>을 시작하기 전에 읽는 선행 과정입니다. dl4aice는 시험장에서 쓰는 Keras 코드 패턴을 중심으로 설명하고, 전처리와 머신러닝은 한 챕터로 줄여서 다룹니다. 이 교재는 그 코드가 왜 그렇게 생겼는지를 설명하는 이론을 맡습니다.</p>
+<p>각 챕터는 같은 순서로 진행합니다. 용어를 정의하고, 식을 세우고, 작은 숫자로 직접 계산해 본 다음, numpy로 같은 값이 나오는지 확인합니다. 챕터 끝의 개념 확인 문제는 이 페이지에서 바로 채점할 수 있고, 풀이 기록은 사용 중인 브라우저에만 저장됩니다.</p>
+<table>
+<thead>
+<tr>
+<th>이 교재에서 배우는 것</th>
+<th>dl4aice에서 쓰이는 자리</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>내적, 미분, 연쇄법칙 (Ch02)</td>
+<td>뉴런의 가중합과 역전파 (Ch03)</td>
+</tr>
+<tr>
+<td>평균·표준편차·IQR, 스케일링, 데이터 누수 (Ch03, Ch04)</td>
+<td>전처리 코드의 순서 (Ch02)</td>
+</tr>
+<tr>
+<td>평균제곱오차, 교차 엔트로피 (Ch05, Ch07)</td>
+<td><code>compile</code>의 <code>loss</code> 선택 (Ch05)</td>
+</tr>
+<tr>
+<td>경사하강법, 학습률, 미니배치 (Ch06)</td>
+<td><code>optimizer</code>, <code>epochs</code>, <code>batch_size</code> (Ch05)</td>
+</tr>
+<tr>
+<td>과적합, 검증 데이터, 정규화 (Ch09)</td>
+<td>학습 곡선, Dropout, EarlyStopping (Ch06)</td>
+</tr>
+<tr>
+<td>혼동행렬, 정밀도·재현율, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">R^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span> (Ch10)</td>
+<td><code>evaluate</code>, <code>classification_report</code> (Ch07)</td>
+</tr>
+</tbody>
+</table>
+<p>Python 기초와 고등학교 수학 정도를 전제로 합니다. 수학이 오래되어 기억나지 않는다면 Ch02부터 차례로 읽으면 됩니다. 한 챕터는 읽고 문제를 푸는 데 60~90분 정도 걸립니다.</p></article><div class="toc"><section class="toc__part"><h2>Part I. 준비</h2><ul><li class="toc__item" data-key="ch01" data-qcount="8"><a href="ch01.html"><span class="toc__no">Ch01</span><span class="toc__title">머신러닝은 무엇을 푸는가</span></a><span class="toc__bridge">dl4aice Ch01의 학습 경로와 Ch02 2.8의 머신러닝 3줄 패턴(생성, fit, predict)이 각각 무엇에 대응하는지 여기서 먼저 정리합니다.</span><span class="toc__progress" data-progress></span></li><li class="toc__item" data-key="ch02" data-qcount="8"><a href="ch02.html"><span class="toc__no">Ch02</span><span class="toc__title">이 교재에 필요한 수학</span></a><span class="toc__bridge">dl4aice Ch03에서 뉴런의 가중합 z, 가중치 행렬의 모양, 역전파가 오차로 가중치를 고치는 과정을 설명할 때 쓰는 계산이 여기서 준비하는 수학입니다.</span><span class="toc__progress" data-progress></span></li></ul></section><section class="toc__part"><h2>Part II. 데이터</h2><ul><li class="toc__item" data-key="ch03" data-qcount="8"><a href="ch03.html"><span class="toc__no">Ch03</span><span class="toc__title">데이터를 요약하는 통계</span></a><span class="toc__bridge">dl4aice Ch02 2.2~2.4에서 <code>describe</code>, <code>boxplot</code>, 결측치 대체, IQR 이상치 처리를 코드로 쓰는데, 그 값들이 무엇을 뜻하고 왜 그렇게 계산되는지를 여기서 다룹니다.</span><span class="toc__progress" data-progress></span></li><li class="toc__item" data-key="ch04" data-qcount="8"><a href="ch04.html"><span class="toc__no">Ch04</span><span class="toc__title">특성 변환과 데이터 분리의 원리</span></a><span class="toc__bridge">dl4aice Ch02 2.5~2.7에서 <code>get_dummies</code>, 스케일러의 <code>fit_transform</code>과 <code>transform</code>, <code>train_test_split(stratify=y)</code>를 정해진 순서대로 쓰라고 한 이유를 여기서 식과 숫자로 확인합니다.</span><span class="toc__progress" data-progress></span></li></ul></section><section class="toc__part"><h2>Part III. 모델과 학습</h2><ul><li class="toc__item" data-key="ch05" data-qcount="8"><a href="ch05.html"><span class="toc__no">Ch05</span><span class="toc__title">선형회귀와 손실 함수</span></a><span class="toc__bridge">dl4aice Ch05에서 회귀 문제의 손실로 <code>mse</code>를 기본으로 하고 <code>mae</code>를 함께 보라고 한 이유, 그리고 회귀 출력층이 활성화 없는 <code>Dense(1)</code>인 이유를 여기서 식으로 다룹니다.</span><span class="toc__progress" data-progress></span></li><li class="toc__item" data-key="ch06" data-qcount="8"><a href="ch06.html"><span class="toc__no">Ch06</span><span class="toc__title">경사하강법</span></a><span class="toc__bridge">dl4aice Ch03 3.4~3.5절의 역전파와 학습 루프, Ch05의 optimizer·학습률·epochs·batch_size가 모두 이 챕터의 갱신 규칙을 반복 실행하는 설정입니다.</span><span class="toc__progress" data-progress></span></li><li class="toc__item" data-key="ch07" data-qcount="7"><a href="ch07.html"><span class="toc__no">Ch07</span><span class="toc__title">로지스틱 회귀와 교차 엔트로피</span></a><span class="toc__bridge">dl4aice Ch03 3.3절의 sigmoid·softmax와 Ch05 2절의 <code>binary_crossentropy</code>·<code>categorical_crossentropy</code>·<code>sparse_categorical_crossentropy</code> 가 출력층과 짝을 이루는 이유를 여기서 식으로 확인합니다.</span><span class="toc__progress" data-progress></span></li><li class="toc__item" data-key="ch08" data-qcount="8"><a href="ch08.html"><span class="toc__no">Ch08</span><span class="toc__title">결정 트리와 앙상블</span></a><span class="toc__bridge">dl4aice Ch02 2.8의 머신러닝 3줄 패턴에서 쓰는 <code>RandomForestClassifier</code> 가 내부에서 무엇을 계산하는지, 그리고 트리 계열 모델에는 스케일링이 필요 없다는 문장의 근거를 여기서 다룹니다.</span><span class="toc__progress" data-progress></span></li></ul></section><section class="toc__part"><h2>Part IV. 일반화와 평가</h2><ul><li class="toc__item" data-key="ch09" data-qcount="8"><a href="ch09.html"><span class="toc__no">Ch09</span><span class="toc__title">과적합과 일반화</span></a><span class="toc__bridge">dl4aice Ch06에서 학습 곡선을 보고 과적합을 판단하고 Dropout과 EarlyStopping으로 대응하는 근거를, 여기서 오차의 정의와 정규화 식으로 다룹니다.</span><span class="toc__progress" data-progress></span></li><li class="toc__item" data-key="ch10" data-qcount="8"><a href="ch10.html"><span class="toc__no">Ch10</span><span class="toc__title">평가지표의 정의와 해석</span></a><span class="toc__bridge">dl4aice Ch02 2.9절의 평가지표 지도와 Ch07의 혼동 행렬·classification_report·회귀 지표가 어떤 식에서 나오고 무엇을 뜻하는지 여기서 정의부터 계산합니다.</span><span class="toc__progress" data-progress></span></li></ul></section><section class="toc__part"><h2>Part V. 딥러닝으로 넘어가기</h2><ul><li class="toc__item" data-key="ch11" data-qcount="8"><a href="ch11.html"><span class="toc__no">Ch11</span><span class="toc__title">선형 모델에서 신경망으로</span></a><span class="toc__bridge">dl4aice Ch03의 뉴런·순전파·역전파 설명, Ch04의 <code>Dense</code> 층과 <code>model.summary()</code> 의 Param # 를 이 챕터의 식과 손계산으로 다시 읽습니다.</span><span class="toc__progress" data-progress></span></li></ul></section></div>
+<nav class="pager" aria-label="이전·다음 페이지">
+  <span class="pager__prev is-empty"></span>
+  <span class="pager__next is-empty"></span>
+</nav>
+</main>
+<footer class="colophon">Claude Code가 만든 비공인 학습 자료입니다. 전문가 검수를 거치지 않았으니 보조 교재로 사용해 주세요.</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

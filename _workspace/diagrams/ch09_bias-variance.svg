@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>예측값이 정답에서 치우친 정도(편향)와 흩어진 정도(분산)를 과녁으로 나타낸 그림</title>
+<rect width="800" height="450" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a2332"/></marker></defs>
+<rect x="24" y="14" width="364" height="380" rx="10" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+<text x="206.0" y="44.0" font-size="16" fill="#f59e0b" text-anchor="middle" font-weight="bold">모델 A: 편향 큼, 분산 작음</text>
+<circle cx="206.0" cy="210.0" r="35" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<circle cx="206.0" cy="210.0" r="70" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<circle cx="206.0" cy="210.0" r="105" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<circle cx="206.0" cy="210.0" r="140" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<circle cx="206.0" cy="210.0" r="4" fill="#059669"/>
+<circle cx="136.0" cy="192.5" r="6" fill="#f59e0b" stroke="#1a2332" stroke-width="1"/>
+<circle cx="150.0" cy="220.5" r="6" fill="#f59e0b" stroke="#1a2332" stroke-width="1"/>
+<circle cx="122.0" cy="231.0" r="6" fill="#f59e0b" stroke="#1a2332" stroke-width="1"/>
+<circle cx="143.0" cy="203.0" r="6" fill="#f59e0b" stroke="#1a2332" stroke-width="1"/>
+<circle cx="129.0" cy="210.0" r="6" fill="#f59e0b" stroke="#1a2332" stroke-width="1"/>
+<text x="206.0" y="382.0" font-size="14" fill="#1a2332" text-anchor="middle">편향 제곱 1.00, 분산 0.02</text>
+<rect x="412" y="14" width="364" height="380" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
+<text x="594.0" y="44.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="bold">모델 B: 편향 작음, 분산 큼</text>
+<circle cx="594.0" cy="210.0" r="35" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<circle cx="594.0" cy="210.0" r="70" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<circle cx="594.0" cy="210.0" r="105" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<circle cx="594.0" cy="210.0" r="140" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<circle cx="594.0" cy="210.0" r="4" fill="#059669"/>
+<circle cx="524.0" cy="189.0" r="6" fill="#dc2626" stroke="#1a2332" stroke-width="1"/>
+<circle cx="664.0" cy="217.0" r="6" fill="#dc2626" stroke="#1a2332" stroke-width="1"/>
+<circle cx="629.0" cy="234.5" r="6" fill="#dc2626" stroke="#1a2332" stroke-width="1"/>
+<circle cx="559.0" cy="196.0" r="6" fill="#dc2626" stroke="#1a2332" stroke-width="1"/>
+<circle cx="594.0" cy="227.5" r="6" fill="#dc2626" stroke="#1a2332" stroke-width="1"/>
+<text x="594.0" y="382.0" font-size="14" fill="#1a2332" text-anchor="middle">편향 제곱 0.00, 분산 0.50</text>
+<text x="400.0" y="414.0" font-size="13" fill="#64748b" text-anchor="middle">초록 점은 정답 3, 원 간격은 0.5, 색 점은 학습 표본 5세트의 예측값입니다.</text>
+<text x="400.0" y="434.0" font-size="13" fill="#64748b" text-anchor="middle">가로 위치는 예측값에서 3을 뺀 값이고 세로 위치는 점이 겹치지 않게 둔 값입니다.</text>
+</svg>

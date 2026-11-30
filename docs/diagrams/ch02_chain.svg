@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>연쇄법칙의 사슬: w에서 u를 거쳐 L이 되는 과정과 각 단계의 변화율을 곱함</title>
+<rect width="800" height="400" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a2332"/></marker></defs>
+<rect x="50" y="70" width="180" height="64" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="140" y="108" font-size="15" fill="#1a2332" text-anchor="middle">w = 1</text>
+<rect x="310" y="70" width="180" height="64" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="400" y="108" font-size="15" fill="#1a2332" text-anchor="middle">u = 3 − 2w = 1</text>
+<rect x="570" y="70" width="180" height="64" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="660" y="108" font-size="15" fill="#1a2332" text-anchor="middle">L = u^2 = 1</text>
+<line x1="232" y1="102" x2="308" y2="102" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="492" y1="102" x2="568" y2="102" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
+<text x="270" y="66" font-size="14" fill="#64748b" text-anchor="middle">u = 3 − 2w</text>
+<text x="530" y="66" font-size="14" fill="#64748b" text-anchor="middle">L = u^2</text>
+<text x="400" y="40" font-size="13" fill="#64748b" text-anchor="middle">값을 구하는 방향(순서대로 계산)</text>
+<rect x="180" y="200" width="180" height="56" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="270" y="224" font-size="14" fill="#1a2332" text-anchor="middle">w가 1 늘면 u는</text>
+<text x="270" y="244" font-size="15" fill="#1a2332" text-anchor="middle">du/dw = −2</text>
+<rect x="440" y="200" width="180" height="56" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="530" y="224" font-size="14" fill="#1a2332" text-anchor="middle">u가 1 늘면 L은</text>
+<text x="530" y="244" font-size="15" fill="#1a2332" text-anchor="middle">dL/du = 2u = 2</text>
+<line x1="270" y1="200" x2="270" y2="138" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="530" y1="200" x2="530" y2="138" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 3"/>
+<line x1="270" y1="258" x2="270" y2="300" stroke="#64748b" stroke-width="1.5"/>
+<line x1="530" y1="258" x2="530" y2="300" stroke="#64748b" stroke-width="1.5"/>
+<line x1="270" y1="300" x2="530" y2="300" stroke="#64748b" stroke-width="1.5"/>
+<line x1="400" y1="300" x2="400" y2="318" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="230" y="320" width="340" height="56" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="400" y="354" font-size="16" fill="#1a2332" text-anchor="middle">dL/dw = 2 × (−2) = −4</text>
+<text x="24" y="232" font-size="13" fill="#64748b" text-anchor="start">각 단계의</text>
+<text x="24" y="250" font-size="13" fill="#64748b" text-anchor="start">변화율</text>
+</svg>

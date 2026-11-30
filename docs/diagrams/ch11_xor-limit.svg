@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>XOR 네 점과 직선 하나로 나눌 수 없는 이유</title>
+<rect width="800" height="420" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a2332"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker></defs>
+<rect x="60" y="60" width="300" height="260" rx="0" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="70.0" y1="270.0" x2="350.0" y2="270.0" stroke="#94a3b8" stroke-width="1"/>
+<line x1="110.0" y1="310.0" x2="110.0" y2="70.0" stroke="#94a3b8" stroke-width="1"/>
+<text x="348.0" y="286.0" font-size="13" fill="#64748b" text-anchor="end" >x1</text>
+<text x="118.0" y="82.0" font-size="13" fill="#64748b" text-anchor="start" >x2</text>
+<text x="110.0" y="306.0" font-size="13" fill="#64748b" text-anchor="middle" >0</text>
+<text x="280.0" y="306.0" font-size="13" fill="#64748b" text-anchor="middle" >1</text>
+<line x1="89.6" y1="195.0" x2="300.4" y2="195.0" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="195.0" y1="285.0" x2="195.0" y2="105.0" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="93.0" y1="105.0" x2="297.0" y2="285.0" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<circle cx="110.0" cy="270.0" r="11" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="110.0" y="275.0" font-size="13" fill="#2563eb" text-anchor="middle" >0</text>
+<circle cx="280.0" cy="120.0" r="11" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="280.0" y="125.0" font-size="13" fill="#2563eb" text-anchor="middle" >0</text>
+<rect x="269" y="259" width="22" height="22" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="280.0" y="275.0" font-size="13" fill="#dc2626" text-anchor="middle" >1</text>
+<rect x="99" y="109" width="22" height="22" rx="3" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="110.0" y="125.0" font-size="13" fill="#dc2626" text-anchor="middle" >1</text>
+<text x="210.0" y="346.0" font-size="13" fill="#64748b" text-anchor="middle" >점 4개와 직선 후보 3개</text>
+<text x="210.0" y="368.0" font-size="13" fill="#64748b" text-anchor="middle" >어느 직선도 0과 1을 완전히 나누지 못함</text>
+<rect x="410" y="60" width="366" height="260" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="593.0" y="90.0" font-size="14" fill="#1a2332" text-anchor="middle" >직선 하나 z = w1 x1 + w2 x2 + b 로 나누려면</text>
+<text x="434.0" y="125.0" font-size="13" fill="#64748b" text-anchor="start" >(0,0) 정답 0</text>
+<text x="752.0" y="125.0" font-size="15" fill="#1a2332" text-anchor="end" >b < 0</text>
+<text x="434.0" y="157.0" font-size="13" fill="#64748b" text-anchor="start" >(1,0) 정답 1</text>
+<text x="752.0" y="157.0" font-size="15" fill="#1a2332" text-anchor="end" >w1 + b > 0</text>
+<text x="434.0" y="189.0" font-size="13" fill="#64748b" text-anchor="start" >(0,1) 정답 1</text>
+<text x="752.0" y="189.0" font-size="15" fill="#1a2332" text-anchor="end" >w2 + b > 0</text>
+<text x="434.0" y="221.0" font-size="13" fill="#64748b" text-anchor="start" >(1,1) 정답 0</text>
+<text x="752.0" y="221.0" font-size="15" fill="#1a2332" text-anchor="end" >w1 + w2 + b < 0</text>
+<line x1="430.0" y1="238.0" x2="756.0" y2="238.0" stroke="#cbd5e1" stroke-width="1"/>
+<text x="434.0" y="262.0" font-size="13" fill="#64748b" text-anchor="start" >2번째 + 3번째 식을 더하면</text>
+<text x="752.0" y="262.0" font-size="15" fill="#1a2332" text-anchor="end" >w1 + w2 + 2b > 0</text>
+<text x="434.0" y="290.0" font-size="13" fill="#64748b" text-anchor="start" >b < 0 이므로</text>
+<text x="752.0" y="290.0" font-size="15" fill="#dc2626" text-anchor="end" >w1 + w2 + b > −b > 0</text>
+<text x="593.0" y="350.0" font-size="14" fill="#dc2626" text-anchor="middle" >4번째 식 w1 + w2 + b < 0 과 모순</text>
+</svg>

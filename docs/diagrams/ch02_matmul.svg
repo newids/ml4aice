@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>행렬 곱의 모양 규칙: (n, d) 행렬과 (d,) 벡터를 곱하면 (n,) 벡터</title>
+<rect width="800" height="430" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a2332"/></marker></defs>
+<text x="125" y="62" font-size="15" fill="#1a2332" text-anchor="middle">X : (n, d) = (2, 3)</text>
+<rect x="50" y="80" width="50" height="40" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="75.0" y="106" font-size="15" fill="#1a2332" text-anchor="middle">2</text>
+<rect x="100" y="80" width="50" height="40" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="125.0" y="106" font-size="15" fill="#1a2332" text-anchor="middle">3</text>
+<rect x="150" y="80" width="50" height="40" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="175.0" y="106" font-size="15" fill="#1a2332" text-anchor="middle">1</text>
+<rect x="50" y="120" width="50" height="40" rx="4" fill="#f8fafc" stroke="#1a2332" stroke-width="1.5"/>
+<text x="75.0" y="146" font-size="15" fill="#1a2332" text-anchor="middle">1</text>
+<rect x="100" y="120" width="50" height="40" rx="4" fill="#f8fafc" stroke="#1a2332" stroke-width="1.5"/>
+<text x="125.0" y="146" font-size="15" fill="#1a2332" text-anchor="middle">0</text>
+<rect x="150" y="120" width="50" height="40" rx="4" fill="#f8fafc" stroke="#1a2332" stroke-width="1.5"/>
+<text x="175.0" y="146" font-size="15" fill="#1a2332" text-anchor="middle">4</text>
+<text x="228" y="128" font-size="20" fill="#1a2332" text-anchor="middle">@</text>
+<text x="300" y="62" font-size="15" fill="#1a2332" text-anchor="middle">w : (d,) = (3,)</text>
+<rect x="275" y="80" width="50" height="40" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="300.0" y="106" font-size="15" fill="#1a2332" text-anchor="middle">0.5</text>
+<rect x="275" y="120" width="50" height="40" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="300.0" y="146" font-size="15" fill="#1a2332" text-anchor="middle">−1</text>
+<rect x="275" y="160" width="50" height="40" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="300.0" y="186" font-size="15" fill="#1a2332" text-anchor="middle">2</text>
+<text x="352" y="128" font-size="20" fill="#1a2332" text-anchor="middle">+</text>
+<text x="395" y="62" font-size="15" fill="#1a2332" text-anchor="middle">b</text>
+<rect x="380" y="100" width="40" height="40" rx="4" fill="#f8fafc" stroke="#1a2332" stroke-width="1.5"/>
+<text x="400" y="126" font-size="15" fill="#1a2332" text-anchor="middle">0.1</text>
+<text x="447" y="128" font-size="20" fill="#1a2332" text-anchor="middle">=</text>
+<text x="500" y="62" font-size="15" fill="#1a2332" text-anchor="middle">z : (n,) = (2,)</text>
+<rect x="475" y="80" width="50" height="40" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="500" y="106" font-size="15" fill="#1a2332" text-anchor="middle">0.1</text>
+<rect x="475" y="120" width="50" height="40" rx="4" fill="#f8fafc" stroke="#1a2332" stroke-width="1.5"/>
+<text x="500" y="146" font-size="15" fill="#1a2332" text-anchor="middle">8.6</text>
+<text x="50" y="224" font-size="13" fill="#64748b" text-anchor="start">첫 번째 행과 w의 내적에 b를 더한 값이 z의 첫 번째 칸(0.1)</text>
+<rect x="560" y="50" width="216" height="190" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="576" y="80" font-size="15" fill="#2563eb" text-anchor="start" font-weight="bold">모양 규칙</text>
+<text x="576" y="110" font-size="15" fill="#1a2332" text-anchor="start">X : (n, d)</text>
+<text x="576" y="140" font-size="15" fill="#1a2332" text-anchor="start">w : (d,)</text>
+<text x="576" y="170" font-size="15" fill="#1a2332" text-anchor="start">X @ w : (n,)</text>
+<text x="576" y="200" font-size="13" fill="#1a2332" text-anchor="start">안쪽 d가 같아야 곱할 수 있고</text>
+<text x="576" y="230" font-size="13" fill="#1a2332" text-anchor="start">바깥쪽 n만 결과에 남습니다</text>
+<rect x="50" y="262" width="700" height="150" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="66" y="292" font-size="15" fill="#1a2332" text-anchor="start">층 전체(노드 m개): W의 모양이 (d, m)이면 결과는 (n, m)</text>
+<rect x="80" y="314" width="110" height="60" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="135" y="350" font-size="15" fill="#1a2332" text-anchor="middle">X (n, d)</text>
+<text x="212" y="350" font-size="20" fill="#1a2332" text-anchor="middle">@</text>
+<rect x="235" y="314" width="110" height="60" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="290" y="350" font-size="15" fill="#1a2332" text-anchor="middle">W (d, m)</text>
+<text x="367" y="350" font-size="20" fill="#1a2332" text-anchor="middle">=</text>
+<rect x="390" y="314" width="130" height="60" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="455" y="350" font-size="15" fill="#1a2332" text-anchor="middle">결과 (n, m)</text>
+<text x="555" y="340" font-size="13" fill="#64748b" text-anchor="start">X의 열 수 d와</text>
+<text x="555" y="358" font-size="13" fill="#64748b" text-anchor="start">W의 행 수 d가 같다</text>
+<line x1="135" y1="376" x2="135" y2="392" stroke="#64748b" stroke-width="1"/>
+<line x1="135" y1="392" x2="290" y2="392" stroke="#64748b" stroke-width="1"/>
+<line x1="290" y1="392" x2="290" y2="376" stroke="#64748b" stroke-width="1"/>
+<text x="212" y="408" font-size="13" fill="#64748b" text-anchor="middle">서로 맞닿는 d</text>
+</svg>
