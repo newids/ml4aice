@@ -67,9 +67,30 @@ class Math:
         return re.sub(r"@@MATH(\d+)@@", repl, page)
 
 
+LIST_RE = re.compile(r"^(?:[-*]|\d+\.)\s+\S")
+
+
+def loosen_lists(text: str) -> str:
+    """문단 바로 다음 줄에서 시작하는 목록 앞에 빈 줄을 넣는다(python-markdown은 빈 줄이 없으면 목록으로 보지 않는다)."""
+    out: list[str] = []
+    chunks = S.FENCE_RE.split(text)
+    for i, chunk in enumerate(chunks):
+        if i % 2:
+            out.append(chunk)
+            continue
+        lines = chunk.split("\n")
+        for j, line in enumerate(lines):
+            prev = lines[j - 1] if j else ""
+            if (LIST_RE.match(line) and prev.strip() and not LIST_RE.match(prev.lstrip())
+                    and not prev.startswith((" ", "\t", "|", ">", "#", "<", ":::"))):
+                lines[j] = "\n" + line
+        out.append("\n".join(lines))
+    return "".join(out)
+
+
 def md(text: str) -> str:
     return markdown.markdown(
-        text,
+        loosen_lists(text),
         extensions=["fenced_code", "codehilite", "tables", "md_in_html", "toc", "sane_lists"],
         extension_configs={"codehilite": {"guess_lang": False, "css_class": "code"}, "toc": {"slugify": slug}},
     )
