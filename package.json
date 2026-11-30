@@ -1,0 +1,6 @@
+{
+  "name": "ml4aice",
+  "private": true,
+  "description": "빌드 시 수식을 KaTeX로 미리 렌더링하기 위한 의존성",
+  "dependencies": { "katex": "0.16.11" }
+}
