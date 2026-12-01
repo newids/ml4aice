@@ -6,6 +6,7 @@ dl4aice(AICE Associate 딥러닝 실전 교본)의 선행 과정인 『AICE Asso
 
 - `_workspace/01_curriculum.md` — 목차, 공통 표기, 챕터별 명세(단일 기준)
 - `_workspace/02_authoring_guide.md` — 원고·수식·상자·코드·도해·문제 형식과 문체 규칙
+- `_workspace/03_design_system.md` — 사이트 디자인 기준(색 토큰, 구성, 접근성 규칙)
 - `PLAN.md` — 개발 계획과 작업 배분
 
 ## 구조

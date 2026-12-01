@@ -13,9 +13,11 @@ const path = require("path");
     const ctx = await browser.newContext({ viewport: { width: 1100, height: 900 } });
     const page = await ctx.newPage();
     const errs = [];
-    page.on("console", (m) => m.type() === "error" && errs.push(m.text()));
+    page.on("console", (m) => m.type() === "error" && !/fonts\.g|ERR_|Failed to load resource/.test(m.text()) && errs.push(m.text()));
     page.on("pageerror", (e) => errs.push(String(e)));
-    page.on("requestfailed", (r) => errs.push("요청 실패 " + r.url()));
+    // 제목 글꼴(Google Fonts)은 오프라인에서 시스템 글꼴로 대신하므로 실패해도 오류로 보지 않는다
+    const FONT_HOST = /fonts\.(googleapis|gstatic)\.com/;
+    page.on("requestfailed", (r) => FONT_HOST.test(r.url()) || errs.push("요청 실패 " + r.url()));
     await page.goto("file://" + path.join(docs, name));
     await page.evaluate(async () => {
       document.querySelectorAll("img").forEach((i) => (i.loading = "eager"));
@@ -53,9 +55,28 @@ const path = require("path");
       const left = await page.evaluate(() => document.querySelectorAll(".q.is-ok, .q.is-ng").length);
       if (left) errs.push("기록 지우기가 동작하지 않음");
     }
-    // 좁은 화면에서 가로 넘침 확인
+    // 검색: 색인을 읽어 결과가 나오는지
+    await page.fill(".search__input", "기울기");
+    await page.waitForSelector(".search__item", { timeout: 5000 }).catch(() => errs.push("검색 결과가 나오지 않음"));
+    await page.keyboard.press("Escape");
+    // 화면 모드: 단추를 누르면 바뀌고 새로 고침 뒤에도 유지되는지
+    await page.click('[data-act="theme"]');
+    const theme = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
+    await page.reload();
+    if (theme !== "dark" || (await page.evaluate(() => document.documentElement.getAttribute("data-theme"))) !== "dark") errs.push("화면 모드가 유지되지 않음");
+    // 어두운 화면에서 본문 글자 대비(4.5:1 이상)
+    const ratio = await page.evaluate(() => {
+      const lum = (c) => { const v = c.match(/[\d.]+/g).slice(0, 3).map((x) => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]; };
+      const a = lum(getComputedStyle(document.body).color), b = lum(getComputedStyle(document.body).backgroundColor);
+      return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+    });
+    if (ratio < 4.5) errs.push("어두운 화면 본문 대비 " + ratio.toFixed(2));
+    // 좁은 화면에서 가로 넘침과 목차 서랍 확인
     await page.setViewportSize({ width: 390, height: 800 });
     if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)) errs.push("가로로 넘침(390px)");
+    await page.click('[data-act="menu"]');
+    await page.waitForTimeout(250);
+    if (!(await page.evaluate(() => document.getElementById("sidebar").getBoundingClientRect().left >= 0))) errs.push("좁은 화면에서 목차가 열리지 않음");
     console.log(`${errs.length ? "FAIL" : "ok  "} ${name}${info.q ? ` (문항 ${info.q})` : ""}`);
     errs.forEach((e) => console.log("     - " + e));
     if (errs.length) fails.push(name);
