@@ -212,8 +212,44 @@ def link_dl4aice(doc: str) -> str:
     return "".join(out)
 
 
+SITE: dict = {"items": [], "counts": {}}   # main()이 채운다: 옆 목차에 쓰는 전체 페이지 목록
+SEARCH: list[dict] = []                     # 절 단위 검색 색인
+
+ICON = {
+    "menu": '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+    "theme": '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg>',
+    "search": '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
+}
+
+
+def sidebar(current: str) -> str:
+    labels = {k: label for k, label, _ in SITE["items"]}
+
+    def item(k: str, text: str, no: str = "") -> str:
+        cur = ' aria-current="page"' if k == current else ""
+        return (f'<li><a class="side__link" href="{k}.html" data-key="{k}" data-qcount="{SITE["counts"].get(k, 0)}"{cur}>'
+                + (f'<span class="side__no">{no}</span>' if no else "")
+                + f'<span class="side__text">{html.escape(text)}</span><span class="side__mark" data-mark></span></a></li>')
+
+    out = ['<ul class="side__list"><li><a class="side__link" href="index.html"'
+           + (' aria-current="page"' if current == "index" else "") + '><span class="side__text">표지와 목차</span></a></li></ul>']
+    for part, keys in S.PARTS:
+        lis = [item(k, re.sub(r"^Ch\d+\s*", "", labels[k]), k[2:]) for k in keys if k in labels]
+        if lis:
+            out.append(f'<p class="side__part">{part}</p><ul class="side__list">{"".join(lis)}</ul>')
+    lis = [item(k, label) for k, label, _ in S.EXTRAS if k in labels]
+    if lis:
+        out.append(f'<p class="side__part">안내 · 점검 · 부록</p><ul class="side__list">{"".join(lis)}</ul>')
+    return "".join(out)
+
+
 def page(title: str, body: str, nav: dict, key: str, count: int = 0) -> str:
     body = link_dl4aice(body)
+    onpage = ""
+    m = re.search(r'<nav class="secnav".*?</nav>', body, re.S)
+    if m:
+        onpage, body = m.group(0), body[: m.start()] + body[m.end():]
+
     def link(item, cls, word):
         if not item:
             return f'<span class="{cls} is-empty"></span>'
@@ -221,36 +257,62 @@ def page(title: str, body: str, nav: dict, key: str, count: int = 0) -> str:
                 f'<span class="pager__title">{html.escape(item["label"])}</span></a>')
 
     prev, nxt = nav.get("prev"), nav.get("next")
+    pager = (f'<nav class="pager" aria-label="이전·다음 페이지">{link(prev, "pager__prev", "이전")}'
+             f'{link(nxt, "pager__next", "다음")}</nav>') if (prev or nxt) else ""
     return f"""<!doctype html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)} · {S.BOOK_TITLE}</title>
+<script>try{{var t=localStorage.getItem("ml4aice:theme");if(t)document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
 <link rel="stylesheet" href="assets/katex/katex.min.css">
 <link rel="stylesheet" href="assets/style.css">
 </head>
-<body data-page="{key}" data-qcount="{count}">
-<header class="masthead">
-  <a class="masthead__title" href="index.html">{S.BOOK_TITLE}</a>
-  <nav class="masthead__nav" aria-label="페이지 이동">
-    {f'<a href="{prev["href"]}">이전</a>' if prev else ''}
-    <a href="index.html">목차</a>
-    {f'<a href="{nxt["href"]}">다음</a>' if nxt else ''}
-  </nav>
+<body data-page="{key}" data-qcount="{count}" class="{'has-onpage' if onpage else 'no-onpage'}">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="topbar">
+  <button type="button" class="iconbtn topbar__menu" data-act="menu" aria-label="전체 목차 열기" aria-expanded="false" aria-controls="sidebar">{ICON["menu"]}</button>
+  <a class="topbar__title" href="index.html">{S.BOOK_TITLE}</a>
+  <div class="search" role="search">
+    <span class="search__icon">{ICON["search"]}</span>
+    <input type="search" class="search__input" placeholder="용어나 절 제목으로 찾기" aria-label="교재 안에서 찾기" autocomplete="off">
+    <div class="search__results" hidden></div>
+  </div>
+  <button type="button" class="iconbtn" data-act="theme" aria-label="밝은 화면과 어두운 화면 바꾸기">{ICON["theme"]}</button>
 </header>
-<main class="sheet">
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="전체 목차">{sidebar(key)}</nav>
+<div class="scrim" data-act="menu-close" hidden></div>
+<main class="content" id="main">
 {body}
-<nav class="pager" aria-label="이전·다음 페이지">
-  {link(prev, "pager__prev", "이전")}
-  {link(nxt, "pager__next", "다음")}
-</nav>
-</main>
+{pager}
 <footer class="colophon">Claude Code가 만든 비공인 학습 자료입니다. 전문가 검수를 거치지 않았으니 보조 교재로 사용해 주세요.</footer>
+</main>
+<aside class="onpage" aria-label="이 페이지의 절">{onpage}</aside>
+</div>
 <script src="assets/app.js"></script>
 </body>
 </html>
 """
+
+
+def index_sections(key: str, page_title: str, body_html: str) -> None:
+    """본문을 h2 절 단위로 잘라 검색 색인에 넣는다."""
+    parts = re.split(r'<h2 id="([^"]+)">(.*?)</h2>', body_html, flags=re.S)
+
+    def plain(x: str) -> str:
+        x = re.sub(r'<div class="code".*?</div>', " ", x, flags=re.S)
+        x = re.sub(r"<[^>]+>|@@MATH\d+@@", " ", x)
+        return re.sub(r"\s+", " ", html.unescape(x)).strip()
+
+    for i in range(1, len(parts), 3):
+        if parts[i] == "quiz":
+            continue
+        SEARCH.append({"p": key, "c": page_title, "id": parts[i], "h": plain(parts[i + 1]), "x": plain(parts[i + 2])})
 
 
 def section_list(body_html: str) -> str:
@@ -283,6 +345,7 @@ def build_chapter(key: str, nav: dict) -> dict | None:
         qtext = S.read_source(quiz_src)[1]
         count = len(S.parse_quiz(qtext)[1])
         quiz = f'<h2 id="quiz">개념 확인 문제</h2>\n{render_quiz(key, qtext, math)}'
+    index_sections(key, f'Ch{no} {meta.get("title", key)}', body)
     body = body + quiz
     out = page(f'Ch{no} {meta.get("title", key)}', head + section_list(body) + f'<article class="prose">{body}</article>', nav, key, count)
     (S.OUT / f"{key}.html").write_text(math.restore(out, key), encoding="utf-8")
@@ -302,6 +365,7 @@ def build_extra(key: str, label: str, kind: str, nav: dict) -> dict | None:
     else:
         text = re.sub(r"\A\s*# .*\n", "", text, count=1)
         body = render_body(text, math)
+        index_sections(key, label, body)
         body = section_list(body) + f'<article class="prose">{body}</article>'
     head = f'<header class="chapter-head"><p class="eyebrow">{"종합 점검" if kind == "exam" else "안내" if key == "bridge" else "부록"}</p><h1>{html.escape(meta.get("title", label))}</h1></header>'
     out = page(label, head + body, nav, key, count)
@@ -318,26 +382,35 @@ def build_index(infos: dict) -> None:
             info = infos.get(k)
             if not info:
                 continue
-            lis.append(f'<li class="toc__item" data-key="{k}" data-qcount="{info["count"]}"><a href="{k}.html">'
-                       f'<span class="toc__no">Ch{k[2:]}</span><span class="toc__title">{html.escape(info["title"])}</span></a>'
-                       f'<span class="toc__bridge">{md_inline(math.protect(info["bridge"]))}</span>'
-                       f'<span class="toc__progress" data-progress></span></li>')
+            lis.append(f'<li class="card" data-key="{k}" data-qcount="{info["count"]}">'
+                       f'<p class="card__head"><span class="card__no">Ch{k[2:]}</span><span class="card__progress" data-progress></span></p>'
+                       f'<a class="card__title" href="{k}.html">{html.escape(info["title"])}</a>'
+                       f'<p class="card__bridge">{md_inline(math.protect(info["bridge"]))}</p></li>')
         if lis:
-            rows.append(f'<section class="toc__part"><h2>{part}</h2><ul>{"".join(lis)}</ul></section>')
+            rows.append(f'<section class="toc__part"><h2>{part}</h2><ul class="cards">{"".join(lis)}</ul></section>')
     extra = []
     for k, label, kind in S.EXTRAS:
         info = infos.get(k)
         if info:
-            extra.append(f'<li class="toc__item" data-key="{k}" data-qcount="{info["count"]}"><a href="{k}.html">'
-                         f'<span class="toc__title">{html.escape(label)}</span></a>'
-                         f'<span class="toc__progress" data-progress></span></li>')
+            extra.append(f'<li class="card card--small" data-key="{k}" data-qcount="{info["count"]}">'
+                         f'<a class="card__title" href="{k}.html">{html.escape(label)}</a>'
+                         f'<span class="card__progress" data-progress></span></li>')
     if extra:
-        rows.append(f'<section class="toc__part"><h2>점검과 부록</h2><ul>{"".join(extra)}</ul></section>')
+        rows.append(f'<section class="toc__part"><h2>안내 · 점검 · 부록</h2><ul class="cards cards--small">{"".join(extra)}</ul></section>')
     intro_src = S.PAGES / "index.md"
     intro = render_body(S.read_source(intro_src)[1], math) if intro_src.exists() else ""
+    chapters = [k for k in S.CHAPTER_KEYS if infos.get(k)]
+    quiz_total = sum(i["count"] for i in infos.values() if i)
+    first = f"{chapters[0]}.html" if chapters else "#"
+    stats = (f'<ul class="stats"><li><strong>{len(chapters)}</strong>챕터</li>'
+             f'<li><strong>{len(list(S.DIAGRAMS.glob("*.svg")))}</strong>도해</li>'
+             f'<li><strong>{quiz_total}</strong>문항</li>'
+             f'<li><strong data-solved>0</strong>푼 문항</li></ul>')
     body = (f'<header class="cover"><p class="eyebrow">AICE Associate · 선행 과정</p><h1>{S.BOOK_TITLE}</h1>'
-            f'<p class="cover__sub">{S.BOOK_SUB}</p></header>'
-            f'<article class="prose">{intro}</article><div class="toc">{"".join(rows)}</div>')
+            f'<p class="cover__sub">{S.BOOK_SUB}</p>'
+            f'<p class="cover__actions"><a class="btn btn--lg" href="{first}">Ch01부터 읽기</a>'
+            f'<a class="btn btn--ghost btn--lg" href="bridge.html">dl4aice와 이어서 공부하기</a></p>{stats}</header>'
+            f'<article class="prose prose--intro">{intro}</article><div class="toc">{"".join(rows)}</div>')
     out = page("목차", body, {}, "index")
     (S.OUT / "index.html").write_text(math.restore(out, "index"), encoding="utf-8")
 
@@ -381,6 +454,10 @@ def main() -> None:
             "prev": {"href": f"{exists[i - 1][0]}.html", "label": exists[i - 1][1]} if i else {"href": "index.html", "label": "목차"},
             "next": {"href": f"{exists[i + 1][0]}.html", "label": exists[i + 1][1]} if i + 1 < len(exists) else None,
         }
+    SITE["items"] = exists
+    for k, _, _ in exists:
+        q = S.QUIZZES / f"{k}.md"
+        SITE["counts"][k] = len(S.parse_quiz(S.read_source(q)[1])[1]) if q.exists() else 0
     infos = {}
     for k, label, kind in exists:
         if only and k not in only:
@@ -394,6 +471,9 @@ def main() -> None:
         infos[k] = build_chapter(k, navs[k]) if kind == "chapter" else build_extra(k, label, kind, navs[k])
         print(f"built {k}.html")
     build_index(infos)
+    if not only:
+        (S.OUT / "assets" / "search-index.js").write_text(
+            "window.ML4AICE_SEARCH=" + json.dumps(SEARCH, ensure_ascii=False, separators=(",", ":")) + ";", encoding="utf-8")
     print(f"built index.html ({len(exists)} pages)")
 
 
