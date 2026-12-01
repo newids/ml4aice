@@ -4,6 +4,15 @@
 
 교재 바로가기: https://newids.github.io/ml4aice/ (저장소 Settings → Pages에서 `main` 브랜치의 `/docs` 폴더를 지정해야 열립니다)
 
+## dl4aice와의 관계
+
+| | ml4aice (이 저장소) | [dl4aice](https://newids.github.io/dl4aice/) |
+|---|---|---|
+| 다루는 것 | 머신러닝 이론: 정의, 식, 손계산 | Keras 딥러닝 코드: 시험장에서 쓰는 패턴 |
+| 읽는 시기 | 먼저 | 그다음 |
+
+dl4aice가 한 챕터로 줄인 전처리·머신러닝, 범위 밖으로 둔 역전파 유도, 표로만 제시한 손실 함수를 이 교재가 식과 손계산으로 설명합니다. 본문에서 dl4aice 챕터를 언급한 곳은 해당 챕터로 연결되고, 챕터별 대응표와 읽는 순서는 교재의 "dl4aice와 이어서 공부하기" 페이지(`docs/bridge.html`)에 있습니다. 사이트를 소개하는 공지문은 [ANNOUNCEMENT.md](ANNOUNCEMENT.md)입니다.
+
 ## 구성
 
 | Part | 챕터 | 이어지는 dl4aice 챕터 |

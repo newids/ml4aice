@@ -27,6 +27,7 @@ PARTS = [
 CHAPTER_KEYS = [k for _, ks in PARTS for k in ks]
 # (key, 목차 표시 이름, 종류) — exam은 _workspace/quizzes/, page는 _workspace/pages/ 에 원고가 있다
 EXTRAS = [
+    ("bridge", "dl4aice와 이어서 공부하기", "page"),
     ("exam01", "종합 이론 점검 1회", "exam"),
     ("exam02", "종합 이론 점검 2회", "exam"),
     ("formulas", "부록 A. 수식과 기호 정리", "page"),

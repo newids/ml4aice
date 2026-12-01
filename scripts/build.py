@@ -192,7 +192,28 @@ def render_quiz(key: str, text: str, math: Math) -> str:
     return "\n".join(out)
 
 
+DL_RE = re.compile(r"dl4aice\s+Ch(0[1-8])")
+SKIP_TAGS = ("a", "code", "pre", "annotation", "button", "h1", "h2", "h3")
+
+
+def link_dl4aice(doc: str) -> str:
+    """본문의 "dl4aice Ch05" 표기를 dl4aice 사이트의 해당 챕터 링크로 바꾼다(이미 링크·코드·제목·보기 버튼 안이면 그대로 둔다)."""
+    out, depth = [], 0
+    for part in re.split(r"(<[^>]+>)", doc):
+        if part.startswith("<"):
+            m = re.match(r"<(/?)([a-zA-Z0-9]+)", part)
+            if m and m.group(2).lower() in SKIP_TAGS and not part.endswith("/>"):
+                depth += -1 if m.group(1) else 1
+            out.append(part)
+        elif depth <= 0:
+            out.append(DL_RE.sub(lambda m: f'<a class="dl" href="{S.DL4AICE_URL}ch{m.group(1)}.html">dl4aice Ch{m.group(1)}</a>', part))
+        else:
+            out.append(part)
+    return "".join(out)
+
+
 def page(title: str, body: str, nav: dict, key: str, count: int = 0) -> str:
+    body = link_dl4aice(body)
     def link(item, cls, word):
         if not item:
             return f'<span class="{cls} is-empty"></span>'
@@ -282,7 +303,7 @@ def build_extra(key: str, label: str, kind: str, nav: dict) -> dict | None:
         text = re.sub(r"\A\s*# .*\n", "", text, count=1)
         body = render_body(text, math)
         body = section_list(body) + f'<article class="prose">{body}</article>'
-    head = f'<header class="chapter-head"><p class="eyebrow">{"종합 점검" if kind == "exam" else "부록"}</p><h1>{html.escape(meta.get("title", label))}</h1></header>'
+    head = f'<header class="chapter-head"><p class="eyebrow">{"종합 점검" if kind == "exam" else "안내" if key == "bridge" else "부록"}</p><h1>{html.escape(meta.get("title", label))}</h1></header>'
     out = page(label, head + body, nav, key, count)
     (S.OUT / f"{key}.html").write_text(math.restore(out, key), encoding="utf-8")
     return {"title": meta.get("title", label), "count": count}
