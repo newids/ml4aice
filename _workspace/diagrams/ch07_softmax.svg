@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>로짓 (2.0, 1.0, 0.1)에서 소프트맥스 확률이 나오는 계산 순서</title>
+<rect width="800" height="400" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a2332"/></marker></defs>
+<rect x="40" y="40" width="180" height="230" rx="10" fill="#ffffff" stroke="#64748b" stroke-width="2"/>
+<text x="130.0" y="68.0" font-size="15" fill="#64748b" text-anchor="middle" >로짓 z</text>
+<rect x="56" y="92" width="148" height="44" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+<text x="68.0" y="119.0" font-size="13" fill="#64748b" text-anchor="start" >k = 1</text>
+<text x="192.0" y="119.0" font-size="15" fill="#1a2332" text-anchor="end" >2.0</text>
+<rect x="56" y="148" width="148" height="44" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+<text x="68.0" y="175.0" font-size="13" fill="#64748b" text-anchor="start" >k = 2</text>
+<text x="192.0" y="175.0" font-size="15" fill="#1a2332" text-anchor="end" >1.0</text>
+<rect x="56" y="204" width="148" height="44" rx="6" fill="#f8fafc" stroke="#64748b" stroke-width="1"/>
+<text x="68.0" y="231.0" font-size="13" fill="#64748b" text-anchor="start" >k = 3</text>
+<text x="192.0" y="231.0" font-size="15" fill="#1a2332" text-anchor="end" >0.1</text>
+<rect x="310" y="40" width="180" height="230" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<text x="400.0" y="68.0" font-size="15" fill="#2563eb" text-anchor="middle" >지수 e^z</text>
+<rect x="326" y="92" width="148" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="338.0" y="119.0" font-size="13" fill="#64748b" text-anchor="start" >k = 1</text>
+<text x="462.0" y="119.0" font-size="15" fill="#1a2332" text-anchor="end" >7.389</text>
+<rect x="326" y="148" width="148" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="338.0" y="175.0" font-size="13" fill="#64748b" text-anchor="start" >k = 2</text>
+<text x="462.0" y="175.0" font-size="15" fill="#1a2332" text-anchor="end" >2.718</text>
+<rect x="326" y="204" width="148" height="44" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+<text x="338.0" y="231.0" font-size="13" fill="#64748b" text-anchor="start" >k = 3</text>
+<text x="462.0" y="231.0" font-size="15" fill="#1a2332" text-anchor="end" >1.105</text>
+<rect x="580" y="40" width="180" height="230" rx="10" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+<text x="670.0" y="68.0" font-size="15" fill="#059669" text-anchor="middle" >확률</text>
+<rect x="596" y="92" width="148" height="44" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+<text x="608.0" y="119.0" font-size="13" fill="#64748b" text-anchor="start" >k = 1</text>
+<text x="732.0" y="119.0" font-size="15" fill="#1a2332" text-anchor="end" >0.659</text>
+<rect x="596" y="148" width="148" height="44" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+<text x="608.0" y="175.0" font-size="13" fill="#64748b" text-anchor="start" >k = 2</text>
+<text x="732.0" y="175.0" font-size="15" fill="#1a2332" text-anchor="end" >0.242</text>
+<rect x="596" y="204" width="148" height="44" rx="6" fill="#d1fae5" stroke="#059669" stroke-width="1"/>
+<text x="608.0" y="231.0" font-size="13" fill="#64748b" text-anchor="start" >k = 3</text>
+<text x="732.0" y="231.0" font-size="15" fill="#1a2332" text-anchor="end" >0.099</text>
+<line x1="226.0" y1="155.0" x2="306.0" y2="155.0" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="496.0" y1="155.0" x2="576.0" y2="155.0" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
+<text x="266.0" y="140.0" font-size="13" fill="#64748b" text-anchor="middle" >e^z</text>
+<text x="536.0" y="116.0" font-size="13" fill="#64748b" text-anchor="middle" >각 값을</text>
+<text x="536.0" y="132.0" font-size="13" fill="#64748b" text-anchor="middle" >합으로 나눔</text>
+<rect x="310" y="284" width="180" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="400.0" y="307.0" font-size="15" fill="#1a2332" text-anchor="middle" >합 = 11.213</text>
+<rect x="580" y="284" width="180" height="36" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="670.0" y="307.0" font-size="15" fill="#1a2332" text-anchor="middle" >합 = 1.000</text>
+<text x="400.0" y="356.0" font-size="15" fill="#1a2332" text-anchor="middle" >정답이 1번 클래스이면 손실 = -log(0.659) = 0.417</text>
+<text x="400.0" y="380.0" font-size="13" fill="#64748b" text-anchor="middle" >기울기 y_hat - y = (-0.341, 0.242, 0.099)</text>
+</svg>

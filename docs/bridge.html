@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dl4aice와 이어서 공부하기 · AICE Associate 머신러닝 이론 교본</title>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="bridge" data-qcount="0">
+<header class="masthead">
+  <a class="masthead__title" href="index.html">AICE Associate 머신러닝 이론 교본</a>
+  <nav class="masthead__nav" aria-label="페이지 이동">
+    <a href="ch11.html">이전</a>
+    <a href="index.html">목차</a>
+    <a href="exam01.html">다음</a>
+  </nav>
+</header>
+<main class="sheet">
+<header class="chapter-head"><p class="eyebrow">안내</p><h1>dl4aice와 이어서 공부하기</h1></header><nav class="secnav" aria-label="이 페이지의 절"><p class="secnav__title">이 페이지의 절</p><ol><li><a href="#두-교재가-맡는-일">두 교재가 맡는 일</a></li><li><a href="#이-교재의-챕터가-이어지는-곳">이 교재의 챕터가 이어지는 곳</a></li><li><a href="#dl4aice를-읽다가-막혔을-때-돌아올-곳">dl4aice를 읽다가 막혔을 때 돌아올 곳</a></li><li><a href="#권장하는-순서">권장하는 순서</a></li></ol></nav><article class="prose"><p>이 교재(ml4aice)와 <a href="https://newids.github.io/dl4aice/">AICE Associate 딥러닝 실전 교본(dl4aice)</a>은 같은 시험을 준비하는 두 권의 교재입니다. 이 페이지는 두 교재가 어떻게 나뉘어 있고 어느 챕터가 어느 챕터로 이어지는지를 정리합니다.</p>
+<h2 id="두-교재가-맡는-일">두 교재가 맡는 일</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>ml4aice (이 교재)</th>
+<th>dl4aice</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>다루는 것</td>
+<td>머신러닝 이론: 정의, 식, 손계산</td>
+<td>Keras 딥러닝 코드: 시험장에서 쓰는 패턴</td>
+</tr>
+<tr>
+<td>설명 방식</td>
+<td>정의 → 식 → 작은 숫자로 계산 → numpy로 확인</td>
+<td>도해 → 한 줄 요약 → 코드</td>
+</tr>
+<tr>
+<td>수식</td>
+<td>고교 수학과 편미분·연쇄법칙까지 한 줄씩 전개</td>
+<td>최소한으로만 사용</td>
+</tr>
+<tr>
+<td>문제</td>
+<td>개념을 묻는 객관식·계산·서술 127문항</td>
+<td>코드 빈칸 실습 42문항, 14문항 모의고사 6회</td>
+</tr>
+<tr>
+<td>읽는 시기</td>
+<td>먼저</td>
+<td>그다음</td>
+</tr>
+</tbody>
+</table>
+<p>dl4aice는 시험 시간 90분 안에 코드를 완성하는 것을 목표로 하므로 "이진분류에는 sigmoid와 <code>binary_crossentropy</code>를 쓴다"처럼 무엇을 쓰는지를 알려 줍니다. 이 교재는 그 조합이 어떤 식에서 나오는지를 설명합니다. 이유를 알고 있으면 문항의 조건이 조금 바뀌었을 때 어느 줄을 고쳐야 하는지 판단하기가 수월합니다.</p>
+<p>dl4aice에서 줄이거나 넘어간 내용 가운데 이 교재가 채우는 부분은 세 군데입니다.</p>
+<ol>
+<li><a class="dl" href="https://newids.github.io/dl4aice/ch02.html">dl4aice Ch02</a>는 전처리와 머신러닝을 한 챕터로 줄였습니다. 이 교재는 같은 범위를 Ch03, Ch04, Ch08, Ch10의 네 챕터로 나누어 통계량의 정의, 스케일링 식, 데이터 누수, 트리 모델, 평가지표를 설명합니다.</li>
+<li><a class="dl" href="https://newids.github.io/dl4aice/ch03.html">dl4aice Ch03</a>은 역전파의 수식 유도를 시험 범위 밖으로 두었습니다. 이 교재는 Ch02(연쇄법칙), Ch06(경사하강법), Ch11(작은 신경망의 역전파 손계산)에서 그 계산을 직접 해 봅니다.</li>
+<li><a class="dl" href="https://newids.github.io/dl4aice/ch05.html">dl4aice Ch05</a>는 손실 함수를 문제 유형별 표로 제시합니다. 이 교재는 Ch05(평균제곱오차)와 Ch07(교차 엔트로피)에서 각 손실의 식과 기울기를 유도합니다.</li>
+</ol>
+<h2 id="이-교재의-챕터가-이어지는-곳">이 교재의 챕터가 이어지는 곳</h2>
+<table>
+<thead>
+<tr>
+<th>이 교재</th>
+<th>여기서 배우는 것</th>
+<th>이어지는 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="ch01.html">Ch01</a> 머신러닝은 무엇을 푸는가</td>
+<td>특성·정답, 회귀와 분류, 모델·손실·학습</td>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch01.html">dl4aice Ch01</a> 학습 경로, <a class="dl" href="https://newids.github.io/dl4aice/ch02.html">dl4aice Ch02</a> 2.8 머신러닝 3줄 패턴</td>
+</tr>
+<tr>
+<td><a href="ch02.html">Ch02</a> 이 교재에 필요한 수학</td>
+<td>내적, 행렬 곱의 모양, 미분, 연쇄법칙</td>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch03.html">dl4aice Ch03</a> 3.1 가중합, 3.2 가중치 행렬의 모양, 3.4 역전파</td>
+</tr>
+<tr>
+<td><a href="ch03.html">Ch03</a> 데이터를 요약하는 통계</td>
+<td>평균·중앙값, 표준편차, IQR, 상관계수</td>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch02.html">dl4aice Ch02</a> 2.2 탐색, 2.3 결측치, 2.4 이상치</td>
+</tr>
+<tr>
+<td><a href="ch04.html">Ch04</a> 특성 변환과 데이터 분리의 원리</td>
+<td>인코딩, 표준화와 MinMax, 데이터 누수, 층화 추출</td>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch02.html">dl4aice Ch02</a> 2.5 인코딩, 2.6 스케일링, 2.7 분리와 누수</td>
+</tr>
+<tr>
+<td><a href="ch05.html">Ch05</a> 선형회귀와 손실 함수</td>
+<td>잔차, MSE와 MAE, 최소제곱 해</td>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch05.html">dl4aice Ch05</a> 2절 회귀 손실, <a class="dl" href="https://newids.github.io/dl4aice/ch04.html">dl4aice Ch04</a> 4.4 회귀 출력층</td>
+</tr>
+<tr>
+<td><a href="ch06.html">Ch06</a> 경사하강법</td>
+<td>갱신 규칙, 학습률, 미니배치, step과 epoch</td>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch03.html">dl4aice Ch03</a> 3.4~3.5, <a class="dl" href="https://newids.github.io/dl4aice/ch05.html">dl4aice Ch05</a> 3절 optimizer, 4절 fit</td>
+</tr>
+<tr>
+<td><a href="ch07.html">Ch07</a> 로지스틱 회귀와 교차 엔트로피</td>
+<td>시그모이드, 소프트맥스, 교차 엔트로피</td>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch03.html">dl4aice Ch03</a> 3.3 활성화 함수, <a class="dl" href="https://newids.github.io/dl4aice/ch05.html">dl4aice Ch05</a> 2절 분류 손실</td>
+</tr>
+<tr>
+<td><a href="ch08.html">Ch08</a> 결정 트리와 앙상블</td>
+<td>불순도, 정보 이득, 배깅과 부스팅</td>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch02.html">dl4aice Ch02</a> 2.8 머신러닝 모델</td>
+</tr>
+<tr>
+<td><a href="ch09.html">Ch09</a> 과적합과 일반화</td>
+<td>편향과 분산, 학습 곡선, 교차검증, 정규화</td>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch06.html">dl4aice Ch06</a> 6.1~6.4 과적합, Dropout, EarlyStopping</td>
+</tr>
+<tr>
+<td><a href="ch10.html">Ch10</a> 평가지표의 정의와 해석</td>
+<td>혼동행렬, 정밀도·재현율, F1, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">R^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></td>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch02.html">dl4aice Ch02</a> 2.9 지표 지도, <a class="dl" href="https://newids.github.io/dl4aice/ch07.html">dl4aice Ch07</a> 7.2~7.6</td>
+</tr>
+<tr>
+<td><a href="ch11.html">Ch11</a> 선형 모델에서 신경망으로</td>
+<td>뉴런, XOR과 은닉층, 역전파, 파라미터 수</td>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch03.html">dl4aice Ch03</a> 전체, <a class="dl" href="https://newids.github.io/dl4aice/ch04.html">dl4aice Ch04</a> 4.5 summary</td>
+</tr>
+</tbody>
+</table>
+<h2 id="dl4aice를-읽다가-막혔을-때-돌아올-곳">dl4aice를 읽다가 막혔을 때 돌아올 곳</h2>
+<p>dl4aice를 먼저 읽고 있는 경우에는 아래 표에서 해당 챕터를 찾아 이 교재의 챕터로 오면 됩니다.</p>
+<table>
+<thead>
+<tr>
+<th>dl4aice에서 읽는 곳</th>
+<th>이런 의문이 들면</th>
+<th>이 교재에서 볼 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch02.html">dl4aice Ch02</a> 전처리·머신러닝</td>
+<td>이상치 기준이 왜 1.5 × IQR인가, 왜 분리한 뒤에 스케일링하는가</td>
+<td><a href="ch03.html">Ch03</a> 3.3절, <a href="ch04.html">Ch04</a> 4.6절</td>
+</tr>
+<tr>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch02.html">dl4aice Ch02</a> 2.8 머신러닝 모델</td>
+<td>랜덤 포레스트는 안에서 무엇을 계산하는가</td>
+<td><a href="ch08.html">Ch08</a></td>
+</tr>
+<tr>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch03.html">dl4aice Ch03</a> 뉴런과 층</td>
+<td><code>np.dot(w, x) + b</code>는 무슨 계산인가, 활성화 함수가 없으면 왜 안 되는가</td>
+<td><a href="ch02.html">Ch02</a> 2.1절, <a href="ch11.html">Ch11</a> 11.3절</td>
+</tr>
+<tr>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch03.html">dl4aice Ch03</a> 3.4 역전파</td>
+<td>가중치를 고칠 방향은 어떻게 구하는가</td>
+<td><a href="ch06.html">Ch06</a> 6.2절, <a href="ch11.html">Ch11</a> 11.5절</td>
+</tr>
+<tr>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch04.html">dl4aice Ch04</a> 출력층</td>
+<td>왜 이진분류는 노드 1개에 sigmoid인가</td>
+<td><a href="ch07.html">Ch07</a> 7.2절, <a href="ch11.html">Ch11</a> 11.1절</td>
+</tr>
+<tr>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch05.html">dl4aice Ch05</a> 손실 함수</td>
+<td>분류에 왜 <code>mse</code>가 아니라 교차 엔트로피를 쓰는가</td>
+<td><a href="ch07.html">Ch07</a> 7.5절</td>
+</tr>
+<tr>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch05.html">dl4aice Ch05</a> optimizer와 fit</td>
+<td>학습률이 크면 왜 손실이 커지는가, step 수는 어떻게 세는가</td>
+<td><a href="ch06.html">Ch06</a> 6.3절, 6.5절</td>
+</tr>
+<tr>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch06.html">dl4aice Ch06</a> 과적합</td>
+<td>검증 손실이 다시 오르면 왜 멈춰야 하는가</td>
+<td><a href="ch09.html">Ch09</a> 9.5절</td>
+</tr>
+<tr>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch07.html">dl4aice Ch07</a> 평가</td>
+<td>정확도가 높은데 왜 재현율을 따로 보는가, r2가 음수일 수 있는가</td>
+<td><a href="ch10.html">Ch10</a> 10.3절, 10.8절</td>
+</tr>
+</tbody>
+</table>
+<h2 id="권장하는-순서">권장하는 순서</h2>
+<p><strong>시간이 넉넉한 경우.</strong> 이 교재를 Ch01부터 Ch11까지 읽고 <a class="dl" href="https://newids.github.io/dl4aice/ch01.html">dl4aice Ch01</a>로 넘어갑니다. 이 교재의 한 챕터는 읽고 문제를 푸는 데 60~90분 정도 걸립니다.</p>
+<p><strong>시험이 가까운 경우.</strong> dl4aice를 먼저 진행하면서, 위의 "막혔을 때 돌아올 곳" 표를 보고 필요한 챕터만 읽습니다. 그중에서도 <a href="ch06.html">Ch06</a>과 <a href="ch07.html">Ch07</a>은 <a class="dl" href="https://newids.github.io/dl4aice/ch05.html">dl4aice Ch05</a>의 <code>compile</code>과 <code>fit</code>을 이해하는 데 직접 쓰이므로 먼저 읽기를 권합니다.</p>
+<p><strong>두 교재를 나란히 읽는 경우.</strong> 아래 순서로 번갈아 읽으면 이론을 본 직후에 같은 내용의 코드를 보게 됩니다.</p>
+<ol>
+<li>이 교재 Ch01~Ch04 → <a class="dl" href="https://newids.github.io/dl4aice/ch01.html">dl4aice Ch01</a>, <a class="dl" href="https://newids.github.io/dl4aice/ch02.html">dl4aice Ch02</a></li>
+<li>이 교재 Ch05~Ch07, Ch11 → <a class="dl" href="https://newids.github.io/dl4aice/ch03.html">dl4aice Ch03</a>, <a class="dl" href="https://newids.github.io/dl4aice/ch04.html">dl4aice Ch04</a>, <a class="dl" href="https://newids.github.io/dl4aice/ch05.html">dl4aice Ch05</a></li>
+<li>이 교재 Ch08~Ch10 → <a class="dl" href="https://newids.github.io/dl4aice/ch06.html">dl4aice Ch06</a>, <a class="dl" href="https://newids.github.io/dl4aice/ch07.html">dl4aice Ch07</a></li>
+<li><a class="dl" href="https://newids.github.io/dl4aice/ch08.html">dl4aice Ch08</a>과 모의고사, 이 교재의 <a href="exam01.html">종합 이론 점검</a></li>
+</ol>
+<p>이 교재 본문에서 "<a class="dl" href="https://newids.github.io/dl4aice/ch05.html">dl4aice Ch05</a>"처럼 적힌 곳은 dl4aice의 해당 챕터로 연결되는 링크입니다. 식과 기호를 한곳에서 찾으려면 <a href="formulas.html">부록 A</a>를 보면 됩니다.</p></article>
+<nav class="pager" aria-label="이전·다음 페이지">
+  <a class="pager__prev" href="ch11.html"><span class="pager__word">이전</span><span class="pager__title">Ch11 선형 모델에서 신경망으로</span></a>
+  <a class="pager__next" href="exam01.html"><span class="pager__word">다음</span><span class="pager__title">종합 이론 점검 1회</span></a>
+</nav>
+</main>
+<footer class="colophon">Claude Code가 만든 비공인 학습 자료입니다. 전문가 검수를 거치지 않았으니 보조 교재로 사용해 주세요.</footer>
+<script src="assets/app.js"></script>
+</body>
+</html>

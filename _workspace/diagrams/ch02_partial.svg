@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 430" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>2변수 함수의 편미분: 한 변수만 움직이고 나머지는 고정한 단면의 기울기</title>
+<rect width="800" height="430" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a2332"/></marker></defs>
+<text x="400" y="40" font-size="15" fill="#1a2332" text-anchor="middle">f(w1, w2) = w1^2 + 3 w1 w2 + 2 w2^2,  점 (1, 2)에서 f = 15</text>
+<rect x="40" y="60" width="360" height="350" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="56" y="88" font-size="15" fill="#2563eb" text-anchor="start" font-weight="bold">w2 = 2 로 고정하고 w1만 움직임</text>
+<text x="56" y="110" font-size="13" fill="#64748b" text-anchor="start">곡선: f(w1, 2) = w1^2 + 6 w1 + 8</text>
+<line x1="80" y1="360" x2="390" y2="360" stroke="#64748b" stroke-width="1.5"/>
+<line x1="80" y1="360" x2="80" y2="140" stroke="#64748b" stroke-width="1.5"/>
+<line x1="122.85714285714286" y1="360" x2="122.85714285714286" y2="366" stroke="#64748b" stroke-width="1"/>
+<text x="122.85714285714286" y="384" font-size="13" fill="#64748b" text-anchor="middle">0</text>
+<line x1="208.57142857142856" y1="360" x2="208.57142857142856" y2="366" stroke="#64748b" stroke-width="1"/>
+<text x="208.57142857142856" y="384" font-size="13" fill="#64748b" text-anchor="middle">1</text>
+<line x1="294.2857142857143" y1="360" x2="294.2857142857143" y2="366" stroke="#64748b" stroke-width="1"/>
+<text x="294.2857142857143" y="384" font-size="13" fill="#64748b" text-anchor="middle">2</text>
+<line x1="380.0" y1="360" x2="380.0" y2="366" stroke="#64748b" stroke-width="1"/>
+<text x="380.0" y="384" font-size="13" fill="#64748b" text-anchor="middle">3</text>
+<line x1="74" y1="360.0" x2="80" y2="360.0" stroke="#64748b" stroke-width="1"/>
+<text x="70" y="364.0" font-size="13" fill="#64748b" text-anchor="end">0</text>
+<line x1="74" y1="293.3333333333333" x2="80" y2="293.3333333333333" stroke="#64748b" stroke-width="1"/>
+<text x="70" y="297.3333333333333" font-size="13" fill="#64748b" text-anchor="end">10</text>
+<line x1="74" y1="226.66666666666666" x2="80" y2="226.66666666666666" stroke="#64748b" stroke-width="1"/>
+<text x="70" y="230.66666666666666" font-size="13" fill="#64748b" text-anchor="end">20</text>
+<line x1="74" y1="160.0" x2="80" y2="160.0" stroke="#64748b" stroke-width="1"/>
+<text x="70" y="164.0" font-size="13" fill="#64748b" text-anchor="end">30</text>
+<path d="M80.0,325.0 L83.8,323.5 L87.5,322.0 L91.2,320.5 L95.0,319.0 L98.8,317.4 L102.5,315.8 L106.2,314.2 L110.0,312.5 L113.8,310.8 L117.5,309.1 L121.2,307.4 L125.0,305.7 L128.8,303.9 L132.5,302.1 L136.2,300.3 L140.0,298.4 L143.8,296.5 L147.5,294.6 L151.2,292.7 L155.0,290.7 L158.8,288.7 L162.5,286.7 L166.2,284.7 L170.0,282.6 L173.8,280.6 L177.5,278.5 L181.2,276.3 L185.0,274.2 L188.8,272.0 L192.5,269.8 L196.2,267.5 L200.0,265.3 L203.8,263.0 L207.5,260.7 L211.2,258.3 L215.0,256.0 L218.7,253.6 L222.5,251.2 L226.2,248.7 L230.0,246.2 L233.7,243.8 L237.5,241.2 L241.2,238.7 L245.0,236.1 L248.8,233.5 L252.5,230.9 L256.2,228.3 L260.0,225.6 L263.8,222.9 L267.5,220.2 L271.2,217.4 L275.0,214.7 L278.8,211.9 L282.5,209.0 L286.2,206.2 L290.0,203.3 L293.8,200.4 L297.5,197.5 L301.2,194.5 L305.0,191.6 L308.8,188.6 L312.5,185.5 L316.2,182.5 L320.0,179.4 L323.8,176.3 L327.5,173.2 L331.2,170.0 L335.0,166.8 L338.7,163.6 L342.5,160.4 L346.2,157.1 L350.0,153.8 L353.8,150.5 L357.5,147.2 L361.2,143.8 L365.0,140.5 L368.8,137.1 L372.5,133.6 L376.2,130.2 L380.0,126.7" fill="none" stroke="#2563eb" stroke-width="3"/>
+<path d="M131.4,308.0 L285.7,212.0" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="208.6" cy="260.0" r="6" fill="#f59e0b" stroke="#1a2332" stroke-width="1.5"/>
+<text x="248.57142857142856" y="266.0" font-size="14" fill="#1a2332" text-anchor="start">기울기 8</text>
+<text x="80" y="404" font-size="13" fill="#1a2332" text-anchor="start">w1 방향 편미분 = 2 w1 + 3 w2 = 2 + 6 = 8</text>
+<rect x="430" y="60" width="360" height="350" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="446" y="88" font-size="15" fill="#2563eb" text-anchor="start" font-weight="bold">w1 = 1 로 고정하고 w2만 움직임</text>
+<text x="446" y="110" font-size="13" fill="#64748b" text-anchor="start">곡선: f(1, w2) = 2 w2^2 + 3 w2 + 1</text>
+<line x1="470" y1="360" x2="780" y2="360" stroke="#64748b" stroke-width="1.5"/>
+<line x1="470" y1="360" x2="470" y2="140" stroke="#64748b" stroke-width="1.5"/>
+<line x1="470.0" y1="360" x2="470.0" y2="366" stroke="#64748b" stroke-width="1"/>
+<text x="470.0" y="384" font-size="13" fill="#64748b" text-anchor="middle">0</text>
+<line x1="570.0" y1="360" x2="570.0" y2="366" stroke="#64748b" stroke-width="1"/>
+<text x="570.0" y="384" font-size="13" fill="#64748b" text-anchor="middle">1</text>
+<line x1="670.0" y1="360" x2="670.0" y2="366" stroke="#64748b" stroke-width="1"/>
+<text x="670.0" y="384" font-size="13" fill="#64748b" text-anchor="middle">2</text>
+<line x1="770.0" y1="360" x2="770.0" y2="366" stroke="#64748b" stroke-width="1"/>
+<text x="770.0" y="384" font-size="13" fill="#64748b" text-anchor="middle">3</text>
+<line x1="464" y1="360.0" x2="470" y2="360.0" stroke="#64748b" stroke-width="1"/>
+<text x="460" y="364.0" font-size="13" fill="#64748b" text-anchor="end">0</text>
+<line x1="464" y1="293.3333333333333" x2="470" y2="293.3333333333333" stroke="#64748b" stroke-width="1"/>
+<text x="460" y="297.3333333333333" font-size="13" fill="#64748b" text-anchor="end">10</text>
+<line x1="464" y1="226.66666666666666" x2="470" y2="226.66666666666666" stroke="#64748b" stroke-width="1"/>
+<text x="460" y="230.66666666666666" font-size="13" fill="#64748b" text-anchor="end">20</text>
+<line x1="464" y1="160.0" x2="470" y2="160.0" stroke="#64748b" stroke-width="1"/>
+<text x="460" y="164.0" font-size="13" fill="#64748b" text-anchor="end">30</text>
+<path d="M470.0,353.3 L473.8,352.6 L477.5,351.8 L481.2,350.9 L485.0,350.0 L488.8,349.1 L492.5,348.2 L496.2,347.2 L500.0,346.1 L503.8,345.1 L507.5,344.0 L511.2,342.8 L515.0,341.6 L518.8,340.4 L522.5,339.2 L526.2,337.9 L530.0,336.5 L533.8,335.2 L537.5,333.8 L541.2,332.3 L545.0,330.8 L548.8,329.3 L552.5,327.8 L556.2,326.2 L560.0,324.5 L563.8,322.9 L567.5,321.2 L571.2,319.4 L575.0,317.6 L578.8,315.8 L582.5,314.0 L586.2,312.1 L590.0,310.1 L593.8,308.2 L597.5,306.2 L601.2,304.1 L605.0,302.0 L608.8,299.9 L612.5,297.8 L616.2,295.6 L620.0,293.3 L623.8,291.1 L627.5,288.8 L631.2,286.4 L635.0,284.0 L638.8,281.6 L642.5,279.2 L646.2,276.7 L650.0,274.1 L653.8,271.6 L657.5,269.0 L661.2,266.3 L665.0,263.6 L668.8,260.9 L672.5,258.2 L676.2,255.4 L680.0,252.5 L683.8,249.7 L687.5,246.8 L691.2,243.8 L695.0,240.8 L698.8,237.8 L702.5,234.8 L706.2,231.7 L710.0,228.5 L713.8,225.4 L717.5,222.2 L721.2,218.9 L725.0,215.6 L728.8,212.3 L732.5,209.0 L736.2,205.6 L740.0,202.1 L743.8,198.7 L747.5,195.2 L751.2,191.6 L755.0,188.0 L758.8,184.4 L762.5,180.8 L766.2,177.1 L770.0,173.3" fill="none" stroke="#2563eb" stroke-width="3"/>
+<path d="M580.0,326.0 L760.0,194.0" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 4"/>
+<circle cx="670.0" cy="260.0" r="6" fill="#f59e0b" stroke="#1a2332" stroke-width="1.5"/>
+<text x="710.0" y="266.0" font-size="14" fill="#1a2332" text-anchor="start">기울기 11</text>
+<text x="470" y="404" font-size="13" fill="#1a2332" text-anchor="start">w2 방향 편미분 = 3 w1 + 4 w2 = 3 + 8 = 11</text>
+</svg>

@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>스케일러를 맞추는 시점에 따른 데이터 누수: 틀린 순서와 옳은 순서</title>
+<rect width="800" height="440" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a2332"/></marker></defs>
+<text x="24" y="38" font-size="16" fill="#dc2626" text-anchor="start" font-weight="bold">틀린 순서</text>
+<rect x="24" y="50" width="150" height="92" rx="10" fill="#f8fafc" stroke="#1a2332" stroke-width="2"/>
+<text x="99.0" y="102" font-size="15" fill="#1a2332" text-anchor="middle">전체 데이터</text>
+<line x1="174" y1="96" x2="213" y2="96" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="219" y="50" width="150" height="92" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="294.0" y="88" font-size="15" fill="#1a2332" text-anchor="middle">전체로 mu, sigma</text>
+<text x="294.0" y="112" font-size="15" fill="#1a2332" text-anchor="middle">계산(fit)</text>
+<line x1="369" y1="96" x2="408" y2="96" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="414" y="50" width="150" height="92" rx="10" fill="#f8fafc" stroke="#1a2332" stroke-width="2"/>
+<text x="489.0" y="88" font-size="15" fill="#1a2332" text-anchor="middle">학습 / 테스트</text>
+<text x="489.0" y="112" font-size="15" fill="#1a2332" text-anchor="middle">분리</text>
+<line x1="564" y1="96" x2="603" y2="96" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="609" y="50" width="150" height="92" rx="10" fill="#f8fafc" stroke="#1a2332" stroke-width="2"/>
+<text x="684.0" y="88" font-size="15" fill="#1a2332" text-anchor="middle">학습·테스트</text>
+<text x="684.0" y="112" font-size="15" fill="#1a2332" text-anchor="middle">변환</text>
+<text x="24" y="170" font-size="13" fill="#dc2626" text-anchor="start">테스트 값이 mu, sigma 에 들어가서 학습 데이터의 변환값이 테스트 값에 따라 달라집니다</text>
+<line x1="24" y1="200" x2="776" y2="200" stroke="#cbd5e1" stroke-width="1"/>
+<text x="24" y="250" font-size="16" fill="#059669" text-anchor="start" font-weight="bold">옳은 순서</text>
+<rect x="24" y="262" width="150" height="92" rx="10" fill="#f8fafc" stroke="#1a2332" stroke-width="2"/>
+<text x="99.0" y="314" font-size="15" fill="#1a2332" text-anchor="middle">전체 데이터</text>
+<line x1="174" y1="308" x2="213" y2="308" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="219" y="262" width="150" height="92" rx="10" fill="#f8fafc" stroke="#1a2332" stroke-width="2"/>
+<text x="294.0" y="300" font-size="15" fill="#1a2332" text-anchor="middle">학습 / 테스트</text>
+<text x="294.0" y="324" font-size="15" fill="#1a2332" text-anchor="middle">분리</text>
+<line x1="369" y1="308" x2="408" y2="308" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="414" y="262" width="150" height="92" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="489.0" y="292" font-size="15" fill="#1a2332" text-anchor="middle">학습으로만</text>
+<text x="489.0" y="316" font-size="15" fill="#1a2332" text-anchor="middle">mu_tr, sigma_tr</text>
+<text x="489.0" y="340" font-size="15" fill="#1a2332" text-anchor="middle">계산 후 변환</text>
+<line x1="564" y1="308" x2="603" y2="308" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="609" y="262" width="150" height="92" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="684.0" y="292" font-size="15" fill="#1a2332" text-anchor="middle">테스트는 저장된</text>
+<text x="684.0" y="316" font-size="15" fill="#1a2332" text-anchor="middle">mu_tr, sigma_tr</text>
+<text x="684.0" y="340" font-size="15" fill="#1a2332" text-anchor="middle">로 변환만</text>
+<text x="24" y="388" font-size="13" fill="#64748b" text-anchor="start">mu_tr, sigma_tr 은 학습 데이터에서 구한 평균과 표준편차입니다. 검증 데이터도 테스트와 같은 방식으로 변환합니다.</text>
+<text x="24" y="412" font-size="13" fill="#64748b" text-anchor="start">MinMax를 쓸 때는 mu, sigma 자리에 최솟값과 최댓값이 들어갑니다.</text>
+</svg>

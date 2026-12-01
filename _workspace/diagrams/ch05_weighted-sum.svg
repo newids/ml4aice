@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 380" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>특성이 여러 개인 선형회귀: 특성마다 가중치를 곱해 더하고 편향을 더하는 계산 예</title>
+<rect width="800" height="380" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a2332"/></marker></defs>
+<text x="40.0" y="52.0" font-size="14" fill="#64748b" text-anchor="start" >특성 (입력)</text>
+<text x="250.0" y="52.0" font-size="14" fill="#64748b" text-anchor="start" >가중치를 곱함</text>
+<text x="470.0" y="52.0" font-size="14" fill="#64748b" text-anchor="start" >더함</text>
+<text x="640.0" y="52.0" font-size="14" fill="#64748b" text-anchor="start" >예측값</text>
+<rect x="40" y="80" width="160" height="56" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="120.0" y="114.0" font-size="15" fill="#1a2332" text-anchor="middle" >x1 면적 60</text>
+<line x1="200.0" y1="108.0" x2="244.0" y2="108.0" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="250" y="80" width="170" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="335.0" y="104.0" font-size="14" fill="#64748b" text-anchor="middle" >w1 = 0.5</text>
+<text x="335.0" y="125.0" font-size="14" fill="#1a2332" text-anchor="middle" >0.5 × 60 = 30</text>
+<line x1="420.0" y1="108.0" x2="490.0" y2="200.0" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="40" y="170" width="160" height="56" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="120.0" y="204.0" font-size="15" fill="#1a2332" text-anchor="middle" >x2 연식 10</text>
+<line x1="200.0" y1="198.0" x2="244.0" y2="198.0" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="250" y="170" width="170" height="56" rx="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="335.0" y="194.0" font-size="14" fill="#64748b" text-anchor="middle" >w2 = −0.2</text>
+<text x="335.0" y="215.0" font-size="14" fill="#1a2332" text-anchor="middle" >−0.2 × 10 = −2</text>
+<line x1="420.0" y1="198.0" x2="490.0" y2="200.0" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="255" y="260" width="160" height="56" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="335.0" y="284.0" font-size="15" fill="#1a2332" text-anchor="middle" >편향 b = 3</text>
+<text x="335.0" y="305.0" font-size="13" fill="#64748b" text-anchor="middle" >입력과 무관한 값</text>
+<line x1="420.0" y1="288.0" x2="490.0" y2="214.0" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="494" y="170" width="120" height="60" rx="10" fill="#ffffff" stroke="#1a2332" stroke-width="2"/>
+<text x="554.0" y="196.0" font-size="14" fill="#1a2332" text-anchor="middle" >30 − 2 + 3</text>
+<text x="554.0" y="217.0" font-size="15" fill="#1a2332" text-anchor="middle" >= 31</text>
+<line x1="614.0" y1="200.0" x2="650.0" y2="200.0" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
+<rect x="654" y="170" width="120" height="60" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="714.0" y="196.0" font-size="15" fill="#1a2332" text-anchor="middle" >y_hat</text>
+<text x="714.0" y="217.0" font-size="15" fill="#1a2332" text-anchor="middle" >= 31</text>
+<text x="40.0" y="352.0" font-size="14" fill="#1a2332" text-anchor="start" >y_hat = w1 x1 + w2 x2 + b   (특성이 d개이면 d개의 곱을 모두 더함)</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>이상치 점 (5, 16) 을 더했을 때 MSE 최소 직선과 MAE 최소 직선 중 하나의 위치 비교</title>
+<rect width="800" height="420" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a2332"/></marker></defs>
+<line x1="70.0" y1="340.0" x2="70.0" y2="340.0" stroke="#64748b" stroke-width="0"/>
+<line x1="70.0" y1="340.0" x2="70.0" y2="40.0" stroke="#64748b" stroke-width="1.5"/>
+<line x1="70.0" y1="285.5" x2="500.0" y2="285.5" stroke="#64748b" stroke-width="1.5"/>
+<line x1="70.0" y1="285.5" x2="70.0" y2="291.5" stroke="#64748b" stroke-width="1"/>
+<text x="70.0" y="307.5" font-size="13" fill="#64748b" text-anchor="middle" >0</text>
+<line x1="141.7" y1="285.5" x2="141.7" y2="291.5" stroke="#64748b" stroke-width="1"/>
+<text x="141.7" y="307.5" font-size="13" fill="#64748b" text-anchor="middle" >1</text>
+<line x1="213.3" y1="285.5" x2="213.3" y2="291.5" stroke="#64748b" stroke-width="1"/>
+<text x="213.3" y="307.5" font-size="13" fill="#64748b" text-anchor="middle" >2</text>
+<line x1="285.0" y1="285.5" x2="285.0" y2="291.5" stroke="#64748b" stroke-width="1"/>
+<text x="285.0" y="307.5" font-size="13" fill="#64748b" text-anchor="middle" >3</text>
+<line x1="356.7" y1="285.5" x2="356.7" y2="291.5" stroke="#64748b" stroke-width="1"/>
+<text x="356.7" y="307.5" font-size="13" fill="#64748b" text-anchor="middle" >4</text>
+<line x1="428.3" y1="285.5" x2="428.3" y2="291.5" stroke="#64748b" stroke-width="1"/>
+<text x="428.3" y="307.5" font-size="13" fill="#64748b" text-anchor="middle" >5</text>
+<line x1="500.0" y1="285.5" x2="500.0" y2="291.5" stroke="#64748b" stroke-width="1"/>
+<text x="500.0" y="307.5" font-size="13" fill="#64748b" text-anchor="middle" >6</text>
+<line x1="64.0" y1="285.5" x2="70.0" y2="285.5" stroke="#64748b" stroke-width="1"/>
+<text x="60.0" y="289.5" font-size="13" fill="#64748b" text-anchor="end" >0</text>
+<line x1="64.0" y1="230.9" x2="70.0" y2="230.9" stroke="#64748b" stroke-width="1"/>
+<text x="60.0" y="234.9" font-size="13" fill="#64748b" text-anchor="end" >4</text>
+<line x1="64.0" y1="176.4" x2="70.0" y2="176.4" stroke="#64748b" stroke-width="1"/>
+<text x="60.0" y="180.4" font-size="13" fill="#64748b" text-anchor="end" >8</text>
+<line x1="64.0" y1="121.8" x2="70.0" y2="121.8" stroke="#64748b" stroke-width="1"/>
+<text x="60.0" y="125.8" font-size="13" fill="#64748b" text-anchor="end" >12</text>
+<line x1="64.0" y1="67.3" x2="70.0" y2="67.3" stroke="#64748b" stroke-width="1"/>
+<text x="60.0" y="71.3" font-size="13" fill="#64748b" text-anchor="end" >16</text>
+<text x="506.0" y="290.5" font-size="13" fill="#64748b" text-anchor="start" >x</text>
+<text x="62.0" y="34.0" font-size="13" fill="#64748b" text-anchor="end" >y</text>
+<path d="M70.0,325.0 L500.0,71.4" fill="none" stroke="#dc2626" stroke-width="3"/>
+<path d="M70.0,278.6 L500.0,155.9" fill="none" stroke="#2563eb" stroke-width="3"/>
+<circle cx="141.7" cy="258.2" r="6" fill="#1a2332" stroke="#1a2332" stroke-width="1.5"/>
+<circle cx="213.3" cy="244.5" r="6" fill="#1a2332" stroke="#1a2332" stroke-width="1.5"/>
+<circle cx="285.0" cy="217.3" r="6" fill="#1a2332" stroke="#1a2332" stroke-width="1.5"/>
+<circle cx="356.7" cy="203.6" r="6" fill="#1a2332" stroke="#1a2332" stroke-width="1.5"/>
+<circle cx="428.3" cy="67.3" r="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="2.5"/>
+<text x="414.3" y="72.3" font-size="14" fill="#1a2332" text-anchor="end" >이상치</text>
+<rect x="530" y="60" width="246" height="290" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="548.0" y1="92.0" x2="588.0" y2="92.0" stroke="#dc2626" stroke-width="3"/>
+<text x="598.0" y="97.0" font-size="14" fill="#dc2626" text-anchor="start" >MSE 최소 직선</text>
+<text x="548.0" y="124.0" font-size="14" fill="#1a2332" text-anchor="start" >w = 3.1, b = −2.9</text>
+<text x="548.0" y="148.0" font-size="13" fill="#64748b" text-anchor="start" >이상치 쪽으로 크게 이동</text>
+<line x1="548.0" y1="190.0" x2="588.0" y2="190.0" stroke="#2563eb" stroke-width="3"/>
+<text x="598.0" y="195.0" font-size="14" fill="#2563eb" text-anchor="start" >MAE 최소 직선(한 예)</text>
+<text x="548.0" y="222.0" font-size="14" fill="#1a2332" text-anchor="start" >w = 1.5, b = 0.5</text>
+<text x="548.0" y="246.0" font-size="13" fill="#64748b" text-anchor="start" >원래 점 4개 가까이에 남음</text>
+<text x="548.0" y="280.0" font-size="13" fill="#1a2332" text-anchor="start" >이상치 없을 때 MSE 직선:</text>
+<text x="548.0" y="300.0" font-size="13" fill="#1a2332" text-anchor="start" >w = 1.4, b = 0.5</text>
+<text x="548.0" y="326.0" font-size="13" fill="#64748b" text-anchor="start" >MAE 1.8 인 직선은 w = 1.5~2.0</text>
+</svg>

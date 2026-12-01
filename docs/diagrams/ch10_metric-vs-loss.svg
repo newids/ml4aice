@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 360" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>학습에 쓰는 손실 함수와 보고하는 평가지표의 위치 비교</title>
+<rect width="800" height="360" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a2332"/></marker></defs>
+<rect x="24" y="140" width="150" height="80" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<text x="99.0" y="176.0" font-size="15" fill="#1a2332" text-anchor="middle">모델의 예측</text>
+<text x="99.0" y="198.0" font-size="13" fill="#64748b" text-anchor="middle">y_hat</text>
+<text x="230.0" y="38.0" font-size="15" fill="#2563eb" text-anchor="start">학습 단계: 손실 함수</text>
+<rect x="230" y="50" width="250" height="76" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="355.0" y="80.0" font-size="15" fill="#1a2332" text-anchor="middle">손실 함수 L</text>
+<text x="355.0" y="104.0" font-size="13" fill="#64748b" text-anchor="middle">미분 가능해야 함</text>
+<rect x="540" y="50" width="236" height="76" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="2"/>
+<text x="658.0" y="80.0" font-size="15" fill="#1a2332" text-anchor="middle">기울기로 w, b 갱신</text>
+<text x="658.0" y="104.0" font-size="13" fill="#64748b" text-anchor="middle">값이 줄어드는 방향으로</text>
+<line x1="174.0" y1="170.0" x2="230.0" y2="100.0" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="480.0" y1="88.0" x2="540.0" y2="88.0" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
+<text x="230.0" y="248.0" font-size="15" fill="#059669" text-anchor="start">평가 단계: 평가지표</text>
+<rect x="230" y="260" width="250" height="76" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="355.0" y="290.0" font-size="15" fill="#1a2332" text-anchor="middle">평가지표</text>
+<text x="355.0" y="314.0" font-size="13" fill="#64748b" text-anchor="middle">정밀도, 재현율, F1, R2</text>
+<rect x="540" y="260" width="236" height="76" rx="10" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+<text x="658.0" y="290.0" font-size="15" fill="#1a2332" text-anchor="middle">사람이 읽는 보고 값</text>
+<text x="658.0" y="314.0" font-size="13" fill="#64748b" text-anchor="middle">미분할 필요 없음</text>
+<line x1="174.0" y1="190.0" x2="230.0" y2="298.0" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="480.0" y1="298.0" x2="540.0" y2="298.0" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
+</svg>

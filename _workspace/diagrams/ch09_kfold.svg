@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 414" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>5-겹 교차검증에서 묶음마다 한 번씩 검증에 쓰는 구조와 점수 평균</title>
+<rect width="800" height="414" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a2332"/></marker></defs>
+<text x="210.0" y="40.0" font-size="14" fill="#64748b" text-anchor="middle">묶음 1</text>
+<text x="298.0" y="40.0" font-size="14" fill="#64748b" text-anchor="middle">묶음 2</text>
+<text x="386.0" y="40.0" font-size="14" fill="#64748b" text-anchor="middle">묶음 3</text>
+<text x="474.0" y="40.0" font-size="14" fill="#64748b" text-anchor="middle">묶음 4</text>
+<text x="562.0" y="40.0" font-size="14" fill="#64748b" text-anchor="middle">묶음 5</text>
+<text x="680.0" y="40.0" font-size="14" fill="#64748b" text-anchor="middle">검증 점수</text>
+<text x="150.0" y="81.0" font-size="14" fill="#1a2332" text-anchor="end">1번째 학습</text>
+<rect x="170" y="56" width="80" height="38" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="210.0" y="80.0" font-size="14" fill="#2563eb" text-anchor="middle">검증</text>
+<rect x="258" y="56" width="80" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="298.0" y="80.0" font-size="14" fill="#64748b" text-anchor="middle">학습</text>
+<rect x="346" y="56" width="80" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="386.0" y="80.0" font-size="14" fill="#64748b" text-anchor="middle">학습</text>
+<rect x="434" y="56" width="80" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="474.0" y="80.0" font-size="14" fill="#64748b" text-anchor="middle">학습</text>
+<rect x="522" y="56" width="80" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="562.0" y="80.0" font-size="14" fill="#64748b" text-anchor="middle">학습</text>
+<text x="680.0" y="81.0" font-size="15" fill="#1a2332" text-anchor="middle">0.82</text>
+<text x="150.0" y="131.0" font-size="14" fill="#1a2332" text-anchor="end">2번째 학습</text>
+<rect x="170" y="106" width="80" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="210.0" y="130.0" font-size="14" fill="#64748b" text-anchor="middle">학습</text>
+<rect x="258" y="106" width="80" height="38" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="298.0" y="130.0" font-size="14" fill="#2563eb" text-anchor="middle">검증</text>
+<rect x="346" y="106" width="80" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="386.0" y="130.0" font-size="14" fill="#64748b" text-anchor="middle">학습</text>
+<rect x="434" y="106" width="80" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="474.0" y="130.0" font-size="14" fill="#64748b" text-anchor="middle">학습</text>
+<rect x="522" y="106" width="80" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="562.0" y="130.0" font-size="14" fill="#64748b" text-anchor="middle">학습</text>
+<text x="680.0" y="131.0" font-size="15" fill="#1a2332" text-anchor="middle">0.78</text>
+<text x="150.0" y="181.0" font-size="14" fill="#1a2332" text-anchor="end">3번째 학습</text>
+<rect x="170" y="156" width="80" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="210.0" y="180.0" font-size="14" fill="#64748b" text-anchor="middle">학습</text>
+<rect x="258" y="156" width="80" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="298.0" y="180.0" font-size="14" fill="#64748b" text-anchor="middle">학습</text>
+<rect x="346" y="156" width="80" height="38" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="386.0" y="180.0" font-size="14" fill="#2563eb" text-anchor="middle">검증</text>
+<rect x="434" y="156" width="80" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="474.0" y="180.0" font-size="14" fill="#64748b" text-anchor="middle">학습</text>
+<rect x="522" y="156" width="80" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="562.0" y="180.0" font-size="14" fill="#64748b" text-anchor="middle">학습</text>
+<text x="680.0" y="181.0" font-size="15" fill="#1a2332" text-anchor="middle">0.85</text>
+<text x="150.0" y="231.0" font-size="14" fill="#1a2332" text-anchor="end">4번째 학습</text>
+<rect x="170" y="206" width="80" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="210.0" y="230.0" font-size="14" fill="#64748b" text-anchor="middle">학습</text>
+<rect x="258" y="206" width="80" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="298.0" y="230.0" font-size="14" fill="#64748b" text-anchor="middle">학습</text>
+<rect x="346" y="206" width="80" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="386.0" y="230.0" font-size="14" fill="#64748b" text-anchor="middle">학습</text>
+<rect x="434" y="206" width="80" height="38" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="474.0" y="230.0" font-size="14" fill="#2563eb" text-anchor="middle">검증</text>
+<rect x="522" y="206" width="80" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="562.0" y="230.0" font-size="14" fill="#64748b" text-anchor="middle">학습</text>
+<text x="680.0" y="231.0" font-size="15" fill="#1a2332" text-anchor="middle">0.80</text>
+<text x="150.0" y="281.0" font-size="14" fill="#1a2332" text-anchor="end">5번째 학습</text>
+<rect x="170" y="256" width="80" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="210.0" y="280.0" font-size="14" fill="#64748b" text-anchor="middle">학습</text>
+<rect x="258" y="256" width="80" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="298.0" y="280.0" font-size="14" fill="#64748b" text-anchor="middle">학습</text>
+<rect x="346" y="256" width="80" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="386.0" y="280.0" font-size="14" fill="#64748b" text-anchor="middle">학습</text>
+<rect x="434" y="256" width="80" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="474.0" y="280.0" font-size="14" fill="#64748b" text-anchor="middle">학습</text>
+<rect x="522" y="256" width="80" height="38" rx="6" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="562.0" y="280.0" font-size="14" fill="#2563eb" text-anchor="middle">검증</text>
+<text x="680.0" y="281.0" font-size="15" fill="#1a2332" text-anchor="middle">0.75</text>
+<rect x="170" y="320" width="432" height="44" rx="8" fill="#ffffff" stroke="#1a2332" stroke-width="1"/>
+<text x="386.0" y="348.0" font-size="15" fill="#1a2332" text-anchor="middle">평균 0.80, 표준편차 0.034 (분모 n)</text>
+<text x="400.0" y="396.0" font-size="13" fill="#64748b" text-anchor="middle">표본을 5개 묶음으로 나누고, 묶음마다 한 번씩 검증에 쓰며 나머지 4개로 학습합니다.</text>
+</svg>

@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>무작위 분리에서 테스트 데이터의 양성 수 분포와 층화 분리의 결과</title>
+<rect width="800" height="470" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a2332"/></marker></defs>
+<text x="24" y="34" font-size="15" fill="#1a2332" text-anchor="start" font-weight="bold">전체 20개: 양성 4개</text>
+<circle cx="44" cy="64" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<circle cx="82" cy="64" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<circle cx="120" cy="64" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<circle cx="158" cy="64" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<circle cx="196" cy="64" r="13" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="44" cy="102" r="13" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="82" cy="102" r="13" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="120" cy="102" r="13" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="158" cy="102" r="13" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="196" cy="102" r="13" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="44" cy="140" r="13" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="82" cy="140" r="13" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="120" cy="140" r="13" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="158" cy="140" r="13" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="196" cy="140" r="13" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="44" cy="178" r="13" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="82" cy="178" r="13" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="120" cy="178" r="13" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="158" cy="178" r="13" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="196" cy="178" r="13" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="24" y="232" font-size="13" fill="#64748b" text-anchor="start">파란 원은 양성, 흰 원은 음성</text>
+<text x="300" y="34" font-size="15" fill="#1a2332" text-anchor="start" font-weight="bold">무작위로 5개를 테스트에 보낼 때 양성 수의 확률</text>
+<line x1="330" y1="250.0" x2="770" y2="250.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="322" y="254.0" font-size="13" fill="#64748b" text-anchor="end">0</text>
+<line x1="330" y1="215.0" x2="770" y2="215.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="322" y="219.0" font-size="13" fill="#64748b" text-anchor="end">0.1</text>
+<line x1="330" y1="180.0" x2="770" y2="180.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="322" y="184.0" font-size="13" fill="#64748b" text-anchor="end">0.2</text>
+<line x1="330" y1="145.0" x2="770" y2="145.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="322" y="149.0" font-size="13" fill="#64748b" text-anchor="end">0.3</text>
+<line x1="330" y1="110.0" x2="770" y2="110.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="322" y="114.0" font-size="13" fill="#64748b" text-anchor="end">0.4</text>
+<line x1="330" y1="75.0" x2="770" y2="75.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="322" y="79.0" font-size="13" fill="#64748b" text-anchor="end">0.5</text>
+<rect x="350" y="151.4" width="56" height="98.6" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="378" y="145.4" font-size="13" fill="#1a2332" text-anchor="middle">0.2817</text>
+<text x="378" y="272" font-size="13" fill="#64748b" text-anchor="middle">0개</text>
+<rect x="434" y="85.7" width="56" height="164.3" rx="2" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+<text x="462" y="79.7" font-size="13" fill="#1a2332" text-anchor="middle">0.4696</text>
+<text x="462" y="272" font-size="13" fill="#64748b" text-anchor="middle">1개</text>
+<rect x="518" y="174.1" width="56" height="75.9" rx="2" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="546" y="168.1" font-size="13" fill="#1a2332" text-anchor="middle">0.2167</text>
+<text x="546" y="272" font-size="13" fill="#64748b" text-anchor="middle">2개</text>
+<rect x="602" y="239.2" width="56" height="10.8" rx="2" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="630" y="233.2" font-size="13" fill="#1a2332" text-anchor="middle">0.0310</text>
+<text x="630" y="272" font-size="13" fill="#64748b" text-anchor="middle">3개</text>
+<rect x="686" y="249.6" width="56" height="0.4" rx="2" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="714" y="243.6" font-size="13" fill="#1a2332" text-anchor="middle">0.0010</text>
+<text x="714" y="272" font-size="13" fill="#64748b" text-anchor="middle">4개</text>
+<text x="350" y="296" font-size="13" fill="#dc2626" text-anchor="start">0개: 양성 평가가 불가능</text>
+<text x="560" y="296" font-size="13" fill="#059669" text-anchor="start">1개: 원래 비율 20%와 같음(47%)</text>
+<line x1="24" y1="318" x2="776" y2="318" stroke="#cbd5e1" stroke-width="1"/>
+<text x="24" y="350" font-size="15" fill="#1a2332" text-anchor="start" font-weight="bold">층화 분리(stratify): 클래스마다 25%씩 테스트로</text>
+<text x="24" y="388" font-size="15" fill="#1a2332" text-anchor="start">학습 15개</text>
+<circle cx="150" cy="384" r="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<circle cx="176" cy="384" r="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<circle cx="202" cy="384" r="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<circle cx="228" cy="384" r="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="254" cy="384" r="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="280" cy="384" r="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="306" cy="384" r="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="332" cy="384" r="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="358" cy="384" r="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="384" cy="384" r="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="410" cy="384" r="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="436" cy="384" r="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="462" cy="384" r="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="488" cy="384" r="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="514" cy="384" r="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="560" y="389" font-size="15" fill="#059669" text-anchor="start">양성 3개 = 20%</text>
+<text x="24" y="438" font-size="15" fill="#1a2332" text-anchor="start">테스트 5개</text>
+<circle cx="150" cy="434" r="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<circle cx="176" cy="434" r="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="202" cy="434" r="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="228" cy="434" r="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<circle cx="254" cy="434" r="10" fill="#ffffff" stroke="#94a3b8" stroke-width="2"/>
+<text x="560" y="439" font-size="15" fill="#059669" text-anchor="start">양성 1개 = 20%</text>
+</svg>
