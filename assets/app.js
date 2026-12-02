@@ -3,6 +3,7 @@
   "use strict";
   var PREFIX = "ml4aice:v1:";
   var page = document.body.getAttribute("data-page");
+  var REDUCED = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function load(key) {
     try { return JSON.parse(localStorage.getItem(PREFIX + key) || "{}"); } catch (e) { return {}; }
@@ -53,6 +54,11 @@
       show(q, state[q.dataset.qid]);
       summary();
       initProgress();
+      // 방금 채점한 문항에만 반응 효과를 준다
+      var cls = state[q.dataset.qid] === "ok" ? "just-ok" : "just-ng";
+      q.classList.remove("just-ok", "just-ng");
+      void q.offsetWidth;
+      q.classList.add(cls);
     }
 
     items.forEach(function (q) { show(q, state[q.dataset.qid]); });
@@ -141,7 +147,8 @@
         ? root.getAttribute("data-theme") === "dark"
         : window.matchMedia("(prefers-color-scheme: dark)").matches;
       var next = dark ? "light" : "dark";
-      root.setAttribute("data-theme", next);
+      function apply() { root.setAttribute("data-theme", next); }
+      if (document.startViewTransition && !REDUCED) document.startViewTransition(apply); else apply();
       try { localStorage.setItem("ml4aice:theme", next); } catch (e) { /* 저장 불가 환경 */ }
     });
   }
@@ -255,10 +262,129 @@
     });
   }
 
+
+  // ---------- 시각 효과 (움직임 줄이기 설정이면 건너뛴다) ----------
+
+  // 스크롤하면 나타나기: 화면 아래에 있는 그림·상자·문항·카드에만 붙인다
+  function initReveal() {
+    if (REDUCED || !("IntersectionObserver" in window)) return;
+    var els = document.querySelectorAll(".diagram, .callout, .q, .card, .stats li, .prose > .code, .prose > table");
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        en.target.classList.add("is-in");
+        io.unobserve(en.target);
+      });
+    }, { rootMargin: "0px 0px -6% 0px" });
+    var row = 0, lastTop = null;
+    els.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.92) return;       // 처음부터 보이는 것은 그대로 둔다
+      if (el.matches(".card, .stats li")) {                  // 같은 줄의 카드는 차례로 나타난다
+        row = lastTop !== null && Math.abs(r.top - lastTop) < 4 ? row + 1 : 0;
+        lastTop = r.top;
+        el.style.setProperty("--delay", row * 70 + "ms");
+      }
+      el.classList.add("reveal");
+      io.observe(el);
+    });
+    // 주소의 #위치로 바로 들어온 경우 등, 혹시 남은 요소는 잠시 뒤 모두 보이게 한다
+    window.addEventListener("load", function () {
+      setTimeout(function () {
+        document.querySelectorAll(".reveal:not(.is-in)").forEach(function (el) {
+          if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("is-in");
+        });
+      }, 300);
+    });
+  }
+
+  // 표지의 숫자를 0에서부터 올린다
+  function initCountUp() {
+    if (REDUCED) return;
+    document.querySelectorAll(".stats strong").forEach(function (el) {
+      var target = parseInt(el.textContent, 10);
+      if (!target) return;
+      var start = null;
+      function tick(t) {
+        if (start === null) start = t;
+        var k = Math.min(1, (t - start) / 700);
+        el.textContent = Math.round(target * (1 - Math.pow(1 - k, 3)));
+        if (k < 1) requestAnimationFrame(tick);
+      }
+      el.textContent = "0";
+      requestAnimationFrame(tick);
+    });
+  }
+
+  // 읽은 정도를 고리로 보여 주는 "맨 위로" 단추와 위쪽 막대 그림자
+  function initScrollChrome() {
+    var C = 2 * Math.PI * 20;
+    var btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "totop";
+    btn.setAttribute("aria-label", "맨 위로");
+    btn.innerHTML = '<svg class="totop__ring" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">' +
+      '<defs><linearGradient id="totop-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--brand)"/><stop offset="1" stop-color="var(--accent)"/></linearGradient></defs>' +
+      '<circle class="totop__track" cx="24" cy="24" r="20"/><circle class="totop__bar" cx="24" cy="24" r="20" stroke-dasharray="' + C + '" stroke-dashoffset="' + C + '"/></svg>' +
+      '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    document.body.appendChild(btn);
+    var bar = btn.querySelector(".totop__bar");
+    btn.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: REDUCED ? "auto" : "smooth" }); });
+    var ticking = false;
+    function update() {
+      ticking = false;
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      var k = max > 0 ? Math.min(1, window.scrollY / max) : 0;
+      bar.setAttribute("stroke-dashoffset", C * (1 - k));
+      btn.classList.toggle("is-on", window.scrollY > 500);
+      document.body.classList.toggle("is-scrolled", window.scrollY > 8);
+    }
+    window.addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    update();
+  }
+
+  // 도해를 누르면 크게 본다
+  function initLightbox() {
+    var box = null, last = null;
+    function close() {
+      if (!box) return;
+      box.remove(); box = null;
+      if (last) last.focus();
+    }
+    function open(img) {
+      last = img;
+      box = document.createElement("div");
+      box.className = "lightbox";
+      box.setAttribute("role", "dialog");
+      box.setAttribute("aria-modal", "true");
+      box.setAttribute("aria-label", "그림 크게 보기. 누르거나 Esc 키로 닫습니다.");
+      box.tabIndex = -1;
+      var big = document.createElement("img");
+      big.src = img.currentSrc || img.src;
+      big.alt = img.alt;
+      box.appendChild(big);
+      box.addEventListener("click", close);
+      document.body.appendChild(box);
+      box.focus();
+    }
+    document.querySelectorAll(".diagram img").forEach(function (img) {
+      img.tabIndex = 0;
+      img.setAttribute("role", "button");
+      img.setAttribute("aria-label", (img.alt || "그림") + " (크게 보기)");
+      img.addEventListener("click", function () { open(img); });
+      img.addEventListener("keydown", function (ev) { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); open(img); } });
+    });
+    document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") close(); });
+  }
+
   document.querySelectorAll(".quiz").forEach(initQuiz);
   initProgress();
   initTheme();
   initMenu();
   initScrollSpy();
   initSearch();
+  initReveal();
+  initCountUp();
+  initScrollChrome();
+  initLightbox();
 })();

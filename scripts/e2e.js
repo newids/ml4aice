@@ -61,6 +61,7 @@ const path = require("path");
     await page.keyboard.press("Escape");
     // 화면 모드: 단추를 누르면 바뀌고 새로 고침 뒤에도 유지되는지
     await page.click('[data-act="theme"]');
+    await page.waitForFunction(() => document.documentElement.hasAttribute("data-theme"), null, { timeout: 3000 }).catch(() => {});
     const theme = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
     await page.reload();
     if (theme !== "dark" || (await page.evaluate(() => document.documentElement.getAttribute("data-theme"))) !== "dark") errs.push("화면 모드가 유지되지 않음");
@@ -71,6 +72,22 @@ const path = require("path");
       return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
     });
     if (ratio < 4.5) errs.push("어두운 화면 본문 대비 " + ratio.toFixed(2));
+    // 효과: 맨 아래까지 내려도 숨은 채 남는 요소가 없는지, 도해 크게 보기가 열리고 닫히는지
+    await page.evaluate(async () => {
+      for (let y = 0; y < document.documentElement.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 30)); }
+      window.scrollTo(0, document.documentElement.scrollHeight);
+      await new Promise((r) => setTimeout(r, 700));
+    });
+    const hiddenLeft = await page.evaluate(() => [...document.querySelectorAll(".reveal")].filter((e) => getComputedStyle(e).opacity !== "1").length);
+    if (hiddenLeft) errs.push("스크롤 뒤에도 보이지 않는 요소 " + hiddenLeft + "개");
+    if (!(await page.evaluate(() => document.querySelector(".totop").classList.contains("is-on"))) && (await page.evaluate(() => document.documentElement.scrollHeight > 2000))) errs.push("맨 위로 단추가 나타나지 않음");
+    if (await page.$(".diagram img")) {
+      await page.evaluate(() => document.querySelector(".diagram img").click());
+      if (!(await page.$(".lightbox"))) errs.push("도해 크게 보기가 열리지 않음");
+      await page.keyboard.press("Escape");
+      if (await page.$(".lightbox")) errs.push("도해 크게 보기가 닫히지 않음");
+    }
+    await page.evaluate(() => window.scrollTo(0, 0));
     // 좁은 화면에서 가로 넘침과 목차 서랍 확인
     await page.setViewportSize({ width: 390, height: 800 });
     if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)) errs.push("가로로 넘침(390px)");
