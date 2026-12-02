@@ -324,6 +324,7 @@
     btn.className = "totop";
     btn.setAttribute("aria-label", "맨 위로");
     btn.innerHTML = '<svg class="totop__ring" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true">' +
+      '<defs><linearGradient id="totop-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--brand)"/><stop offset="1" stop-color="var(--accent)"/></linearGradient></defs>' +
       '<circle class="totop__track" cx="24" cy="24" r="20"/><circle class="totop__bar" cx="24" cy="24" r="20" stroke-dasharray="' + C + '" stroke-dashoffset="' + C + '"/></svg>' +
       '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V6M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     document.body.appendChild(btn);

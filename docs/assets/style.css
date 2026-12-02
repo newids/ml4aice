@@ -21,6 +21,10 @@
   --link-border: #a7f3d0;
   --brand: #059669;
   --brand-2: #0d9488;
+  /* 보조색: 녹색(색상 약 160도)의 보색인 붉은 자주(약 335도). 강조에만 조금 쓴다. */
+  --accent: #be185d;
+  --accent-soft: #fdf2f8;
+  --accent-border: #f9a8d4;
   --ok: #047857;
   --ok-soft: #ecfdf5;
   --ok-border: #6ee7b7;
@@ -39,7 +43,7 @@
   --shadow-brand: 0 16px 36px -18px rgba(5, 150, 105, 0.45);
   --aurora-1: rgba(16, 185, 129, 0.20);
   --aurora-2: rgba(13, 148, 136, 0.14);
-  --aurora-3: rgba(132, 204, 22, 0.12);
+  --aurora-3: rgba(219, 39, 119, 0.10);
   --dot: rgba(4, 120, 87, 0.13);
 
   --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
@@ -59,22 +63,22 @@
     color-scheme: dark;
     --bg: #08130e; --surface: #0f1d16; --surface-2: #162a20; --fg: #d9e8df; --fg-strong: #f0f7f3; --muted: #93aa9e;
     --border: #1e3529; --border-strong: #2d4c3c; --link: #6ee7b7; --link-soft: #0e2a20; --link-border: #1d5a45;
-    --brand: #34d399; --brand-2: #2dd4bf; --ok: #4ade80; --ok-soft: #0f2a1c; --ok-border: #1d5a3a;
+    --brand: #34d399; --brand-2: #2dd4bf; --accent: #f472b6; --accent-soft: #33122a; --accent-border: #7a2457; --ok: #4ade80; --ok-soft: #0f2a1c; --ok-border: #1d5a3a;
     --bad: #f87171; --bad-soft: #2d1518; --bad-border: #6b2a2f; --warn: #fbbf24; --warn-soft: #2a2110; --warn-border: #6b5417;
     --on-solid: #06120c; --code-bg: #060f0b; --inline-code: #173024; --topbar: rgba(8, 19, 14, 0.86);
     --shadow: 0 14px 34px -16px rgba(0, 0, 0, 0.75); --shadow-brand: 0 16px 36px -18px rgba(52, 211, 153, 0.35);
-    --aurora-1: rgba(52, 211, 153, 0.22); --aurora-2: rgba(45, 212, 191, 0.16); --aurora-3: rgba(163, 230, 53, 0.10); --dot: rgba(110, 231, 183, 0.14);
+    --aurora-1: rgba(52, 211, 153, 0.22); --aurora-2: rgba(45, 212, 191, 0.16); --aurora-3: rgba(244, 114, 182, 0.12); --dot: rgba(110, 231, 183, 0.14);
   }
 }
 :root[data-theme="dark"] {
     color-scheme: dark;
     --bg: #08130e; --surface: #0f1d16; --surface-2: #162a20; --fg: #d9e8df; --fg-strong: #f0f7f3; --muted: #93aa9e;
     --border: #1e3529; --border-strong: #2d4c3c; --link: #6ee7b7; --link-soft: #0e2a20; --link-border: #1d5a45;
-    --brand: #34d399; --brand-2: #2dd4bf; --ok: #4ade80; --ok-soft: #0f2a1c; --ok-border: #1d5a3a;
+    --brand: #34d399; --brand-2: #2dd4bf; --accent: #f472b6; --accent-soft: #33122a; --accent-border: #7a2457; --ok: #4ade80; --ok-soft: #0f2a1c; --ok-border: #1d5a3a;
     --bad: #f87171; --bad-soft: #2d1518; --bad-border: #6b2a2f; --warn: #fbbf24; --warn-soft: #2a2110; --warn-border: #6b5417;
     --on-solid: #06120c; --code-bg: #060f0b; --inline-code: #173024; --topbar: rgba(8, 19, 14, 0.86);
     --shadow: 0 14px 34px -16px rgba(0, 0, 0, 0.75); --shadow-brand: 0 16px 36px -18px rgba(52, 211, 153, 0.35);
-    --aurora-1: rgba(52, 211, 153, 0.22); --aurora-2: rgba(45, 212, 191, 0.16); --aurora-3: rgba(163, 230, 53, 0.10); --dot: rgba(110, 231, 183, 0.14);
+    --aurora-1: rgba(52, 211, 153, 0.22); --aurora-2: rgba(45, 212, 191, 0.16); --aurora-3: rgba(244, 114, 182, 0.12); --dot: rgba(110, 231, 183, 0.14);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -361,6 +365,25 @@ pre { overflow-x: auto; }
 
 /* 화면 모드를 바꿀 때 부드럽게 넘어간다(지원하는 브라우저만) */
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 320ms; }
+
+/* ---------- 보조색(붉은 자주)을 쓰는 곳 ----------
+   면적은 작게 유지한다: 꼬리표 글자, 번호, 핵심 식, 문항 유형, 검색어 표시, 올렸을 때의 링크.
+   틀림을 뜻하는 빨강(--bad)과 섞이지 않도록 채점 결과에는 쓰지 않는다. */
+::selection { background: var(--accent-soft); color: var(--fg-strong); }
+.eyebrow, .card__no, .fig-no { color: var(--accent); }
+.prose a:hover, .q a:hover, .card__bridge a:hover { color: var(--accent); }
+.badge--key, .badge--q { background: var(--accent); border-color: var(--accent); color: var(--on-solid); }
+.callout--key { background: var(--surface); border-color: var(--accent-border); } /* 흔한 오해 상자(옅은 빨강)와 헷갈리지 않게 바탕은 희게 둔다 */
+.search__snip mark { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+.side__mark { color: var(--accent); }
+.side__mark.is-done { color: var(--ok); }
+.card__progress { color: var(--muted); }
+.stats li:last-child strong { color: var(--accent); }
+.cover h1 { background-image: linear-gradient(100deg, var(--fg-strong) 15%, var(--brand) 62%, var(--accent) 108%); }
+.totop__bar { stroke: url(#totop-grad); }
+.pager a:hover .pager__word { color: var(--accent); }
+.btn--ghost:hover { border-color: var(--accent-border); color: var(--accent); }
+.opt:hover .opt__n { border-color: var(--accent-border); color: var(--accent); }
 
 /* ---------- 좁은 화면 ---------- */
 @media (max-width: 1180px) {
