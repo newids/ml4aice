@@ -16,13 +16,13 @@
 <line x1="512.0" y1="102" x2="554.0" y2="102" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
 <text x="24" y="205" font-size="14" fill="#1a2332" text-anchor="start">역전파</text>
 <rect x="30.0" y="225" width="220" height="64" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
-<text x="140" y="253" font-size="15" fill="#1a2332" text-anchor="middle">delta[l] = dL/dz[l]</text>
+<text x="140" y="253" font-size="15" fill="#1a2332" text-anchor="middle">δ[l] = dL/dz[l]</text>
 <text x="140" y="275" font-size="13" fill="#64748b" text-anchor="middle">층 l 의 오차 신호</text>
 <rect x="290.0" y="225" width="220" height="64" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
 <text x="400" y="253" font-size="15" fill="#1a2332" text-anchor="middle">dL/da[l]</text>
-<text x="400" y="275" font-size="13" fill="#64748b" text-anchor="middle">= W[l+1] 의 전치 × delta[l+1]</text>
+<text x="400" y="275" font-size="13" fill="#64748b" text-anchor="middle">= W[l+1] 의 전치 × δ[l+1]</text>
 <rect x="550.0" y="225" width="220" height="64" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
-<text x="660" y="253" font-size="15" fill="#1a2332" text-anchor="middle">delta[l+1] = dL/dz[l+1]</text>
+<text x="660" y="253" font-size="15" fill="#1a2332" text-anchor="middle">δ[l+1] = dL/dz[l+1]</text>
 <text x="660" y="275" font-size="13" fill="#64748b" text-anchor="middle">이미 구한 값</text>
 <line x1="288.0" y1="257" x2="246.0" y2="257" stroke="#f59e0b" stroke-width="2" marker-end="url(#ar2)"/>
 <line x1="548.0" y1="257" x2="506.0" y2="257" stroke="#f59e0b" stroke-width="2" marker-end="url(#ar2)"/>
@@ -31,5 +31,5 @@
 <line x1="140" y1="136" x2="140" y2="223" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
 <text x="148" y="186" font-size="12" fill="#64748b" text-anchor="start">f'(z[l]) 에 쓰임</text>
 <rect x="60" y="348" width="680" height="36" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
-<text x="400" y="371" font-size="13" fill="#1a2332" text-anchor="middle">delta[l] = ( W[l+1] 의 전치 × delta[l+1] ) 를 f'(z[l]) 와 원소별로 곱한 값</text>
+<text x="400" y="371" font-size="13" fill="#1a2332" text-anchor="middle">δ[l] = ( W[l+1] 의 전치 × δ[l+1] ) 를 f'(z[l]) 와 원소별로 곱한 값</text>
 </svg>

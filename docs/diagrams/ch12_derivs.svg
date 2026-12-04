@@ -38,7 +38,7 @@
 <text x="268.0" y="279.00128291929866" font-size="12" fill="#1a2332" text-anchor="start">z = 2: 0.105</text>
 <text x="331.0" y="296.670388665842" font-size="12" fill="#1a2332" text-anchor="middle">z = 5: 0.0066</text>
 <text x="620.0" y="56" font-size="15" fill="#1a2332" text-anchor="middle">ReLU의 미분</text>
-<text x="620.0" y="76" font-size="13" fill="#64748b" text-anchor="middle">z > 0 이면 1, z < 0 이면 0</text>
+<text x="620.0" y="76" font-size="13" fill="#64748b" text-anchor="middle">z &gt; 0 이면 1, z &lt; 0 이면 0</text>
 <line x1="470.0" y1="310.0" x2="770.0" y2="310.0" stroke="#e2e8f0" stroke-width="1"/>
 <text x="462.0" y="315.0" font-size="12" fill="#64748b" text-anchor="end">0</text>
 <line x1="470.0" y1="260.0" x2="770.0" y2="260.0" stroke="#e2e8f0" stroke-width="1"/>
