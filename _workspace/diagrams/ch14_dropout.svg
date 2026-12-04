@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>드롭아웃: 학습 때는 노드 일부를 끄고 남은 값을 1/(1-p)배로 키우며, 예측 때는 모든 노드를 그대로 씁니다</title>
+<rect width="800" height="420" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a2332"/></marker></defs>
+<rect x="24" y="24" width="360" height="372" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="204" y="54" font-size="16" fill="#1a2332" text-anchor="middle" font-weight="bold">학습 때 (p = 0.5, 마스크 하나)</text>
+<line x1="238" y1="115" x2="316" y2="207" stroke="#64748b" stroke-width="2"/>
+<circle cx="214" cy="115" r="22" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="214" y="120" font-size="16" fill="#1a2332" text-anchor="middle">2</text>
+<text x="184" y="120" font-size="14" fill="#1a2332" text-anchor="end">2 × 1/(1−0.5) = 4</text>
+<line x1="238" y1="178" x2="316" y2="207" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="214" cy="178" r="22" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="214" y="183" font-size="16" fill="#64748b" text-anchor="middle">0</text>
+<text x="184" y="183" font-size="14" fill="#64748b" text-anchor="end">1 × 0 = 0</text>
+<line x1="238" y1="241" x2="316" y2="207" stroke="#64748b" stroke-width="2"/>
+<circle cx="214" cy="241" r="22" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="214" y="246" font-size="16" fill="#1a2332" text-anchor="middle">3</text>
+<text x="184" y="246" font-size="14" fill="#1a2332" text-anchor="end">3 × 1/(1−0.5) = 6</text>
+<line x1="238" y1="304" x2="316" y2="207" stroke="#cbd5e1" stroke-width="1" stroke-dasharray="4 4"/>
+<circle cx="214" cy="304" r="22" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2" stroke-dasharray="4 4"/>
+<text x="214" y="309" font-size="16" fill="#64748b" text-anchor="middle">0</text>
+<text x="184" y="309" font-size="14" fill="#64748b" text-anchor="end">4 × 0 = 0</text>
+<text x="204" y="78" font-size="13" fill="#64748b" text-anchor="middle">다음 층 가중치 w = (0.5, −1, 2, 1)</text>
+<circle cx="342" cy="207" r="26" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="342" y="212" font-size="16" fill="#1a2332" text-anchor="middle">z</text>
+<text x="204" y="356" font-size="15" fill="#1a2332" text-anchor="middle">z = 0.5×4 + 2×6 = 14</text>
+<text x="204" y="380" font-size="13" fill="#64748b" text-anchor="middle">마스크가 바뀔 때마다 z가 흔들립니다</text>
+<rect x="416" y="24" width="360" height="372" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="596" y="54" font-size="16" fill="#1a2332" text-anchor="middle" font-weight="bold">예측 때 (끄지 않음)</text>
+<line x1="630" y1="115" x2="708" y2="207" stroke="#64748b" stroke-width="2"/>
+<circle cx="606" cy="115" r="22" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="606" y="120" font-size="16" fill="#1a2332" text-anchor="middle">2</text>
+<text x="576" y="120" font-size="14" fill="#1a2332" text-anchor="end">a = 2</text>
+<line x1="630" y1="178" x2="708" y2="207" stroke="#64748b" stroke-width="2"/>
+<circle cx="606" cy="178" r="22" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="606" y="183" font-size="16" fill="#1a2332" text-anchor="middle">1</text>
+<text x="576" y="183" font-size="14" fill="#1a2332" text-anchor="end">a = 1</text>
+<line x1="630" y1="241" x2="708" y2="207" stroke="#64748b" stroke-width="2"/>
+<circle cx="606" cy="241" r="22" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="606" y="246" font-size="16" fill="#1a2332" text-anchor="middle">3</text>
+<text x="576" y="246" font-size="14" fill="#1a2332" text-anchor="end">a = 3</text>
+<line x1="630" y1="304" x2="708" y2="207" stroke="#64748b" stroke-width="2"/>
+<circle cx="606" cy="304" r="22" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="606" y="309" font-size="16" fill="#1a2332" text-anchor="middle">4</text>
+<text x="576" y="309" font-size="14" fill="#1a2332" text-anchor="end">a = 4</text>
+<text x="596" y="78" font-size="13" fill="#64748b" text-anchor="middle">다음 층 가중치 w = (0.5, −1, 2, 1)</text>
+<circle cx="734" cy="207" r="26" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="734" y="212" font-size="16" fill="#1a2332" text-anchor="middle">z</text>
+<text x="596" y="356" font-size="15" fill="#1a2332" text-anchor="middle">z = 0.5×2 − 1×1 + 2×3 + 1×4 = 10</text>
+<text x="596" y="380" font-size="13" fill="#64748b" text-anchor="middle">모든 마스크에서 z를 평균한 값과 같습니다</text>
+</svg>
