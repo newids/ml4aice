@@ -23,13 +23,29 @@ PARTS = [
     ("Part III. 모델과 학습", ["ch05", "ch06", "ch07", "ch08"]),
     ("Part IV. 일반화와 평가", ["ch09", "ch10"]),
     ("Part V. 딥러닝으로 넘어가기", ["ch11"]),
+    ("Part VI. 딥러닝 이론", ["ch12", "ch13", "ch14"]),
 ]
 CHAPTER_KEYS = [k for _, ks in PARTS for k in ks]
 # (key, 목차 표시 이름, 종류) — exam은 _workspace/quizzes/, page는 _workspace/pages/ 에 원고가 있다
-EXTRAS = [
+# 주간 스터디: (주차, 제목, 읽을 챕터, 함께 푸는 종합 점검). 주차별 진행 자료는 _workspace/pages/weekNN.md
+WEEKS = [
+    (1, "문제 설정과 수학 도구", ["ch01", "ch02"], None),
+    (2, "데이터를 요약하고 변환하기", ["ch03", "ch04"], None),
+    (3, "선형회귀와 경사하강법", ["ch05", "ch06"], None),
+    (4, "로지스틱 회귀와 교차 엔트로피", ["ch07"], None),
+    (5, "결정 트리와 앙상블", ["ch08"], None),
+    (6, "과적합과 평가지표", ["ch09", "ch10"], None),
+    (7, "신경망으로 넘어가기와 중간 점검", ["ch11"], "exam01"),
+    (8, "층이 여럿인 신경망의 역전파", ["ch12"], None),
+    (9, "최적화와 과적합 대응", ["ch13", "ch14"], None),
+    (10, "종합 점검과 dl4aice 준비", [], "exam02"),
+]
+STUDY = [("study", "주간 스터디 안내", "page")] + [(f"week{n:02d}", f"{n}주차 {t}", "page") for n, t, _, _ in WEEKS]
+EXTRAS = STUDY + [
     ("bridge", "dl4aice와 이어서 공부하기", "page"),
     ("exam01", "종합 이론 점검 1회", "exam"),
     ("exam02", "종합 이론 점검 2회", "exam"),
+    ("exam03", "딥러닝 이론 점검", "exam"),
     ("formulas", "부록 A. 수식과 기호 정리", "page"),
     ("glossary", "부록 B. 용어집", "page"),
 ]

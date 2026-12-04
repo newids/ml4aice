@@ -237,7 +237,11 @@ def sidebar(current: str) -> str:
         lis = [item(k, re.sub(r"^Ch\d+\s*", "", labels[k]), k[2:]) for k in keys if k in labels]
         if lis:
             out.append(f'<p class="side__part">{part}</p><ul class="side__list">{"".join(lis)}</ul>')
-    lis = [item(k, label) for k, label, _ in S.EXTRAS if k in labels]
+    study = {k for k, _, _ in S.STUDY}
+    lis = [item(k, re.sub(r"주차 .*", "주차", label), "") if k.startswith("week") else item(k, label) for k, label, _ in S.STUDY if k in labels]
+    if lis:
+        out.append(f'<p class="side__part">주간 스터디</p><ul class="side__list side__list--weeks">{"".join(lis)}</ul>')
+    lis = [item(k, label) for k, label, _ in S.EXTRAS if k in labels and k not in study]
     if lis:
         out.append(f'<p class="side__part">안내 · 점검 · 부록</p><ul class="side__list">{"".join(lis)}</ul>')
     return "".join(out)
@@ -323,6 +327,13 @@ def section_list(body_html: str) -> str:
     return f'<nav class="secnav" aria-label="이 페이지의 절"><p class="secnav__title">이 페이지의 절</p><ol>{lis}</ol></nav>'
 
 
+def week_tag(key: str) -> str:
+    for n, _, chapters, exam in S.WEEKS:
+        if key in chapters or key == exam:
+            return f' · <a class="weektag" href="week{n:02d}.html">스터디 {n}주차</a>'
+    return ""
+
+
 def build_chapter(key: str, nav: dict) -> dict | None:
     src = S.CHAPTERS / f"{key}.md"
     if not src.exists():
@@ -334,7 +345,7 @@ def build_chapter(key: str, nav: dict) -> dict | None:
     body = render_body(text, math, no)
     objectives = "".join(f"<li>{md_inline(math.protect(o))}</li>" for o in meta.get("objectives", []))
     bridge = meta.get("dl4aice", "")
-    head = (f'<header class="chapter-head"><p class="eyebrow">Ch{no} · {html.escape(meta.get("part", ""))}</p>'
+    head = (f'<header class="chapter-head"><p class="eyebrow">Ch{no} · {html.escape(meta.get("part", ""))}{week_tag(key)}</p>'
             f'<h1>{html.escape(meta.get("title", key))}</h1>'
             f'<div class="objectives"><p class="objectives__title">학습 목표</p><ol>{objectives}</ol></div>'
             + (f'<p class="bridge"><span class="badge badge--link">딥러닝 과정과의 연결</span> {md_inline(math.protect(bridge))}</p>' if bridge else "")
@@ -367,7 +378,7 @@ def build_extra(key: str, label: str, kind: str, nav: dict) -> dict | None:
         body = render_body(text, math)
         index_sections(key, label, body)
         body = section_list(body) + f'<article class="prose">{body}</article>'
-    head = f'<header class="chapter-head"><p class="eyebrow">{"종합 점검" if kind == "exam" else "안내" if key == "bridge" else "부록"}</p><h1>{html.escape(meta.get("title", label))}</h1></header>'
+    head = f'<header class="chapter-head"><p class="eyebrow">{"종합 점검" if kind == "exam" else "주간 스터디" if key.startswith(("week", "study")) else "안내" if key == "bridge" else "부록"}</p><h1>{html.escape(meta.get("title", label))}</h1></header>'
     out = page(label, head + body, nav, key, count)
     (S.OUT / f"{key}.html").write_text(math.restore(out, key), encoding="utf-8")
     return {"title": meta.get("title", label), "count": count}
@@ -388,10 +399,18 @@ def build_index(infos: dict) -> None:
                        f'<p class="card__bridge">{md_inline(math.protect(info["bridge"]))}</p></li>')
         if lis:
             rows.append(f'<section class="toc__part"><h2>{part}</h2><ul class="cards">{"".join(lis)}</ul></section>')
+    study_keys = {k for k, _, _ in S.STUDY}
+    weeks = []
+    for k, label, kind in S.STUDY:
+        if infos.get(k):
+            weeks.append(f'<li class="card card--small" data-key="{k}" data-qcount="0">'
+                         f'<a class="card__title" href="{k}.html">{html.escape(label)}</a></li>')
+    if weeks:
+        rows.insert(0, f'<section class="toc__part"><h2>주간 스터디 (10주)</h2><ul class="cards cards--small">{"".join(weeks)}</ul></section>')
     extra = []
     for k, label, kind in S.EXTRAS:
         info = infos.get(k)
-        if info:
+        if info and k not in study_keys:
             extra.append(f'<li class="card card--small" data-key="{k}" data-qcount="{info["count"]}">'
                          f'<a class="card__title" href="{k}.html">{html.escape(label)}</a>'
                          f'<span class="card__progress" data-progress></span></li>')

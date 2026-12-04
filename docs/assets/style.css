@@ -385,6 +385,13 @@ pre { overflow-x: auto; }
 .btn--ghost:hover { border-color: var(--accent-border); color: var(--accent); }
 .opt:hover .opt__n { border-color: var(--accent-border); color: var(--accent); }
 
+/* ---------- 주간 스터디 ---------- */
+.weektag { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.side__list--weeks { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.2rem; }
+.side__list--weeks li:first-child { grid-column: 1 / -1; }
+.side__list--weeks li:not(:first-child) .side__link { justify-content: center; padding: 0.35rem 0.2rem; font-size: 0.8rem; border: 1px solid var(--border); }
+.side__list--weeks .side__mark { display: none; }
+
 /* ---------- 좁은 화면 ---------- */
 @media (max-width: 1180px) {
   .layout, .no-onpage .layout { grid-template-columns: var(--side) minmax(0, 1fr); }
