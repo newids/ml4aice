@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>기울기가 계속 1일 때 보정 전 m, v 와 보정 후 m_hat, v_hat</title>
+<rect width="800" height="400" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a2332"/></marker></defs>
+<text x="24.0" y="40.0" font-size="15" fill="#1a2332" text-anchor="start" font-weight="bold">m_t, β1 = 0.9</text>
+<text x="24.0" y="58.0" font-size="13" fill="#64748b" text-anchor="start">세로축: 값, 가로축: 걸음 t</text>
+<line x1="68.0" y1="320.0" x2="374.0" y2="320.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62.0" y="324.0" font-size="13" fill="#64748b" text-anchor="end">0</text>
+<line x1="68.0" y1="206.4" x2="374.0" y2="206.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62.0" y="210.4" font-size="13" fill="#64748b" text-anchor="end">0.5</text>
+<line x1="68.0" y1="92.7" x2="374.0" y2="92.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="62.0" y="96.7" font-size="13" fill="#64748b" text-anchor="end">1</text>
+<line x1="68.0" y1="64.0" x2="68.0" y2="320.0" stroke="#1a2332" stroke-width="1"/>
+<line x1="68.0" y1="320.0" x2="374.0" y2="320.0" stroke="#1a2332" stroke-width="1"/>
+<text x="68.0" y="338.0" font-size="13" fill="#64748b" text-anchor="middle">1</text>
+<text x="163.0" y="338.0" font-size="13" fill="#64748b" text-anchor="middle">10</text>
+<text x="268.5" y="338.0" font-size="13" fill="#64748b" text-anchor="middle">20</text>
+<text x="374.0" y="338.0" font-size="13" fill="#64748b" text-anchor="middle">30</text>
+<polyline fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" points="68.0,92.7 374.0,92.7"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" points="68.0,297.3 78.6,276.8 89.1,258.4 99.7,241.8 110.2,226.9 120.8,213.5 131.3,201.4 141.9,190.6 152.4,180.8 163.0,172.0 173.5,164.0 184.1,156.9 194.6,150.5 205.2,144.7 215.7,139.5 226.3,134.8 236.8,130.6 247.4,126.8 257.9,123.4 268.5,120.4 279.0,117.6 289.6,115.1 300.1,112.9 310.7,110.9 321.2,109.0 331.8,107.4 342.3,105.9 352.9,104.6 363.4,103.4 374.0,102.4"/>
+<circle cx="68.0" cy="297.3" r="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="76.0" y="84.7" font-size="13" fill="#059669" text-anchor="start" font-weight="bold">보정 후 (= 1)</text>
+<text x="76.0" y="313.3" font-size="13" fill="#dc2626" text-anchor="start">t = 1: 0.1</text>
+<text x="368.0" y="142.4" font-size="13" fill="#dc2626" text-anchor="end" font-weight="bold">보정 전 (t = 30: 0.958)</text>
+<text x="416.0" y="40.0" font-size="15" fill="#1a2332" text-anchor="start" font-weight="bold">v_t, β2 = 0.999</text>
+<text x="416.0" y="58.0" font-size="13" fill="#64748b" text-anchor="start">세로축: 값, 가로축: 걸음 t</text>
+<line x1="460.0" y1="320.0" x2="766.0" y2="320.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="454.0" y="324.0" font-size="13" fill="#64748b" text-anchor="end">0</text>
+<line x1="460.0" y1="206.4" x2="766.0" y2="206.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="454.0" y="210.4" font-size="13" fill="#64748b" text-anchor="end">0.5</text>
+<line x1="460.0" y1="92.7" x2="766.0" y2="92.7" stroke="#e2e8f0" stroke-width="1"/>
+<text x="454.0" y="96.7" font-size="13" fill="#64748b" text-anchor="end">1</text>
+<line x1="460.0" y1="64.0" x2="460.0" y2="320.0" stroke="#1a2332" stroke-width="1"/>
+<line x1="460.0" y1="320.0" x2="766.0" y2="320.0" stroke="#1a2332" stroke-width="1"/>
+<text x="460.0" y="338.0" font-size="13" fill="#64748b" text-anchor="middle">1</text>
+<text x="555.0" y="338.0" font-size="13" fill="#64748b" text-anchor="middle">10</text>
+<text x="660.5" y="338.0" font-size="13" fill="#64748b" text-anchor="middle">20</text>
+<text x="766.0" y="338.0" font-size="13" fill="#64748b" text-anchor="middle">30</text>
+<polyline fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" points="460.0,92.7 766.0,92.7"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" points="460.0,319.8 470.6,319.5 481.1,319.3 491.7,319.1 502.2,318.9 512.8,318.6 523.3,318.4 533.9,318.2 544.4,318.0 555.0,317.7 565.5,317.5 576.1,317.3 586.6,317.1 597.2,316.8 607.7,316.6 618.3,316.4 628.8,316.2 639.4,315.9 649.9,315.7 660.5,315.5 671.0,315.3 681.6,315.1 692.1,314.8 702.7,314.6 713.2,314.4 723.8,314.2 734.3,313.9 744.9,313.7 755.4,313.5 766.0,313.3"/>
+<circle cx="460.0" cy="319.8" r="4" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+<text x="468.0" y="84.7" font-size="13" fill="#059669" text-anchor="start" font-weight="bold">보정 후 (= 1)</text>
+<text x="468.0" y="293.8" font-size="13" fill="#dc2626" text-anchor="start">t = 1: 0.001</text>
+<text x="760.0" y="299.3" font-size="13" fill="#dc2626" text-anchor="end" font-weight="bold">보정 전 (t = 30: 0.030)</text>
+<text x="24.0" y="376.0" font-size="13" fill="#64748b" text-anchor="start">보정 전의 값은 1이 아니라 1 − β^t 이고, 보정은 이 비율로 나눕니다. β2 = 0.999 에서는 t = 1 의 값이 0.001 입니다.</text>
+</svg>

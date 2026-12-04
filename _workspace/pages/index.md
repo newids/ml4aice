@@ -14,7 +14,8 @@ title: "목차"
 | 경사하강법, 학습률, 미니배치 (Ch06) | `optimizer`, `epochs`, `batch_size` (Ch05) |
 | 과적합, 검증 데이터, 정규화 (Ch09) | 학습 곡선, Dropout, EarlyStopping (Ch06) |
 | 혼동행렬, 정밀도·재현율, $R^2$ (Ch10) | `evaluate`, `classification_report` (Ch07) |
+| 역전파, Adam, 드롭아웃·배치 정규화·조기 종료 (Ch12~Ch14) | `Dense` 층 쌓기, `optimizer='adam'`, `Dropout`, `BatchNormalization`, `EarlyStopping` (Ch04~Ch06) |
 
-두 교재의 챕터가 서로 어떻게 이어지는지, 어떤 순서로 읽으면 되는지는 [dl4aice와 이어서 공부하기](bridge.html)에 정리했습니다.
+그룹으로 공부한다면 [주간 스터디 안내](study.html)의 10주 일정과 주차별 진행 자료를 쓰면 됩니다. 두 교재의 챕터가 서로 어떻게 이어지는지, 어떤 순서로 읽으면 되는지는 [dl4aice와 이어서 공부하기](bridge.html)에 정리했습니다.
 
 Python 기초와 고등학교 수학 정도를 전제로 합니다. 수학이 오래되어 기억나지 않는다면 Ch02부터 차례로 읽으면 됩니다. 한 챕터는 읽고 문제를 푸는 데 60~90분 정도 걸립니다.

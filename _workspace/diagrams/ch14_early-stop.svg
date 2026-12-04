@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>검증 손실이 가장 낮은 epoch 7과 patience 1, 2, 3에서 학습이 멈추는 epoch</title>
+<rect width="800" height="450" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a2332"/></marker></defs>
+<rect x="90" y="60" width="670" height="240" rx="0" fill="none" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="90" y1="300.0" x2="760" y2="300.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="82" y="305.0" font-size="13" fill="#64748b" text-anchor="end">0.00</text>
+<line x1="90" y1="240.0" x2="760" y2="240.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="82" y="245.0" font-size="13" fill="#64748b" text-anchor="end">0.25</text>
+<line x1="90" y1="180.0" x2="760" y2="180.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="82" y="185.0" font-size="13" fill="#64748b" text-anchor="end">0.50</text>
+<line x1="90" y1="120.0" x2="760" y2="120.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="82" y="125.0" font-size="13" fill="#64748b" text-anchor="end">0.75</text>
+<line x1="90" y1="60.0" x2="760" y2="60.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="82" y="65.0" font-size="13" fill="#64748b" text-anchor="end">1.00</text>
+<text x="90.0" y="322" font-size="14" fill="#1a2332" text-anchor="middle">1</text>
+<text x="150.9090909090909" y="322" font-size="14" fill="#1a2332" text-anchor="middle">2</text>
+<text x="211.8181818181818" y="322" font-size="14" fill="#1a2332" text-anchor="middle">3</text>
+<text x="272.72727272727275" y="322" font-size="14" fill="#1a2332" text-anchor="middle">4</text>
+<text x="333.6363636363636" y="322" font-size="14" fill="#1a2332" text-anchor="middle">5</text>
+<text x="394.54545454545456" y="322" font-size="14" fill="#1a2332" text-anchor="middle">6</text>
+<text x="455.45454545454544" y="322" font-size="14" fill="#1a2332" text-anchor="middle">7</text>
+<text x="516.3636363636364" y="322" font-size="14" fill="#1a2332" text-anchor="middle">8</text>
+<text x="577.2727272727273" y="322" font-size="14" fill="#1a2332" text-anchor="middle">9</text>
+<text x="638.1818181818181" y="322" font-size="14" fill="#1a2332" text-anchor="middle">10</text>
+<text x="699.0909090909091" y="322" font-size="14" fill="#1a2332" text-anchor="middle">11</text>
+<text x="760.0" y="322" font-size="14" fill="#1a2332" text-anchor="middle">12</text>
+<text x="425.0" y="346" font-size="15" fill="#1a2332" text-anchor="middle">epoch</text>
+<text x="30" y="180.0" font-size="15" fill="#1a2332" text-anchor="middle" transform="rotate(-90 30 180.0)">손실</text>
+<rect x="455.45454545454544" y="60" width="121.81818181818181" height="240" rx="0" fill="#fef3c7" stroke="#f59e0b" stroke-width="1"/>
+<text x="516.3636363636364" y="78" font-size="13" fill="#1a2332" text-anchor="middle">patience 2</text>
+<polyline fill="none" stroke="#2563eb" stroke-width="2" points="90.0,112.8 150.9,168.0 211.8,199.2 272.7,218.4 333.6,232.8 394.5,244.8 455.5,254.4 516.4,261.6 577.3,268.8 638.2,273.6 699.1,278.4 760.0,280.8"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2" points="90.0,108.0 150.9,151.2 211.8,177.6 272.7,192.0 333.6,196.8 394.5,194.4 455.5,199.2 516.4,196.8 577.3,192.0 638.2,187.2 699.1,180.0 760.0,170.4"/>
+<circle cx="90.0" cy="112.8" r="3.5" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<circle cx="150.9" cy="168.0" r="3.5" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<circle cx="211.8" cy="199.2" r="3.5" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<circle cx="272.7" cy="218.4" r="3.5" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<circle cx="333.6" cy="232.8" r="3.5" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<circle cx="394.5" cy="244.8" r="3.5" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<circle cx="455.5" cy="254.4" r="3.5" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<circle cx="516.4" cy="261.6" r="3.5" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<circle cx="577.3" cy="268.8" r="3.5" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<circle cx="638.2" cy="273.6" r="3.5" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<circle cx="699.1" cy="278.4" r="3.5" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<circle cx="760.0" cy="280.8" r="3.5" fill="#2563eb" stroke="#2563eb" stroke-width="1"/>
+<circle cx="90.0" cy="108.0" r="3.5" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<circle cx="150.9" cy="151.2" r="3.5" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<circle cx="211.8" cy="177.6" r="3.5" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<circle cx="272.7" cy="192.0" r="3.5" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<circle cx="333.6" cy="196.8" r="3.5" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<circle cx="394.5" cy="194.4" r="3.5" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<circle cx="455.5" cy="199.2" r="3.5" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<circle cx="516.4" cy="196.8" r="3.5" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<circle cx="577.3" cy="192.0" r="3.5" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<circle cx="638.2" cy="187.2" r="3.5" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<circle cx="699.1" cy="180.0" r="3.5" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<circle cx="760.0" cy="170.4" r="3.5" fill="#dc2626" stroke="#dc2626" stroke-width="1"/>
+<circle cx="455.5" cy="199.2" r="8" fill="none" stroke="#059669" stroke-width="2"/>
+<line x1="394.5" y1="84" x2="394.5" y2="300" stroke="#1a2332" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="577.3" y1="84" x2="577.3" y2="300" stroke="#1a2332" stroke-width="1" stroke-dasharray="5 4"/>
+<line x1="638.2" y1="84" x2="638.2" y2="300" stroke="#1a2332" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="390.54545454545456" y="100" font-size="13" fill="#1a2332" text-anchor="end">1</text>
+<text x="583.2727272727273" y="100" font-size="13" fill="#1a2332" text-anchor="start">2</text>
+<text x="644.1818181818181" y="116" font-size="13" fill="#1a2332" text-anchor="start">3</text>
+<text x="455.45454545454544" y="372" font-size="14" fill="#059669" text-anchor="middle">검증 손실 최저: epoch 7 (0.42)</text>
+<line x1="100" y1="412" x2="130" y2="412" stroke="#2563eb" stroke-width="2"/>
+<text x="138" y="417" font-size="14" fill="#1a2332" text-anchor="start">학습 손실</text>
+<line x1="240" y1="412" x2="270" y2="412" stroke="#dc2626" stroke-width="2"/>
+<text x="278" y="417" font-size="14" fill="#1a2332" text-anchor="start">검증 손실</text>
+<text x="380" y="417" font-size="13" fill="#64748b" text-anchor="start">세로 점선: patience 1, 2, 3에서 멈추는 epoch (1은 6, 2는 9, 3은 10)</text>
+</svg>

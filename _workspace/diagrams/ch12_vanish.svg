@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>시그모이드와 ReLU 은닉층 7개 신경망에서 층별 가중치 기울기의 크기</title>
+<rect width="800" height="420" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a2332"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker></defs>
+<line x1="110" y1="310.0" x2="710" y2="310.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="100" y="315.0" font-size="12" fill="#64748b" text-anchor="end">1e-05</text>
+<line x1="110" y1="258.0" x2="710" y2="258.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="100" y="263.0" font-size="12" fill="#64748b" text-anchor="end">0.0001</text>
+<line x1="110" y1="206.0" x2="710" y2="206.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="100" y="211.0" font-size="12" fill="#64748b" text-anchor="end">0.001</text>
+<line x1="110" y1="154.0" x2="710" y2="154.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="100" y="159.0" font-size="12" fill="#64748b" text-anchor="end">0.01</text>
+<line x1="110" y1="102.0" x2="710" y2="102.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="100" y="107.0" font-size="12" fill="#64748b" text-anchor="end">0.1</text>
+<line x1="110" y1="50.0" x2="710" y2="50.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="100" y="55.0" font-size="12" fill="#64748b" text-anchor="end">1</text>
+<line x1="110" y1="310" x2="710" y2="310" stroke="#1a2332" stroke-width="1.5"/>
+<line x1="152.85714285714286" y1="310" x2="152.85714285714286" y2="315" stroke="#1a2332" stroke-width="1"/>
+<text x="152.85714285714286" y="334" font-size="13" fill="#64748b" text-anchor="middle">1</text>
+<line x1="238.57142857142856" y1="310" x2="238.57142857142856" y2="315" stroke="#1a2332" stroke-width="1"/>
+<text x="238.57142857142856" y="334" font-size="13" fill="#64748b" text-anchor="middle">2</text>
+<line x1="324.2857142857143" y1="310" x2="324.2857142857143" y2="315" stroke="#1a2332" stroke-width="1"/>
+<text x="324.2857142857143" y="334" font-size="13" fill="#64748b" text-anchor="middle">3</text>
+<line x1="410.0" y1="310" x2="410.0" y2="315" stroke="#1a2332" stroke-width="1"/>
+<text x="410.0" y="334" font-size="13" fill="#64748b" text-anchor="middle">4</text>
+<line x1="495.7142857142857" y1="310" x2="495.7142857142857" y2="315" stroke="#1a2332" stroke-width="1"/>
+<text x="495.7142857142857" y="334" font-size="13" fill="#64748b" text-anchor="middle">5</text>
+<line x1="581.4285714285714" y1="310" x2="581.4285714285714" y2="315" stroke="#1a2332" stroke-width="1"/>
+<text x="581.4285714285714" y="334" font-size="13" fill="#64748b" text-anchor="middle">6</text>
+<line x1="667.1428571428571" y1="310" x2="667.1428571428571" y2="315" stroke="#1a2332" stroke-width="1"/>
+<text x="667.1428571428571" y="334" font-size="13" fill="#64748b" text-anchor="middle">7</text>
+<text x="110" y="358" font-size="13" fill="#1a2332" text-anchor="start">층 1 (입력 쪽)</text>
+<text x="710" y="358" font-size="13" fill="#1a2332" text-anchor="end">층 7 (출력 쪽)</text>
+<text x="410.0" y="358" font-size="13" fill="#64748b" text-anchor="middle">가중치 행렬 W 의 층 번호</text>
+<text x="40" y="32" font-size="13" fill="#64748b" text-anchor="start">기울기 행렬의 크기 (노름, 로그 눈금)</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="152.9,258.9 238.6,227.6 324.3,196.1 410.0,175.5 495.7,140.1 581.4,114.1 667.1,84.2"/>
+<circle cx="152.9" cy="258.9" r="4.5" fill="#dc2626"/>
+<circle cx="238.6" cy="227.6" r="4.5" fill="#dc2626"/>
+<circle cx="324.3" cy="196.1" r="4.5" fill="#dc2626"/>
+<circle cx="410.0" cy="175.5" r="4.5" fill="#dc2626"/>
+<circle cx="495.7" cy="140.1" r="4.5" fill="#dc2626"/>
+<circle cx="581.4" cy="114.1" r="4.5" fill="#dc2626"/>
+<circle cx="667.1" cy="84.2" r="4.5" fill="#dc2626"/>
+<polyline fill="none" stroke="#059669" stroke-width="2.5" points="152.9,114.6 238.6,129.7 324.3,124.9 410.0,115.9 495.7,133.5 581.4,94.4 667.1,107.6"/>
+<circle cx="152.9" cy="114.6" r="4.5" fill="#059669"/>
+<circle cx="238.6" cy="129.7" r="4.5" fill="#059669"/>
+<circle cx="324.3" cy="124.9" r="4.5" fill="#059669"/>
+<circle cx="410.0" cy="115.9" r="4.5" fill="#059669"/>
+<circle cx="495.7" cy="133.5" r="4.5" fill="#059669"/>
+<circle cx="581.4" cy="94.4" r="4.5" fill="#059669"/>
+<circle cx="667.1" cy="107.6" r="4.5" fill="#059669"/>
+<rect x="500" y="214" width="190" height="56" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="514" y1="231" x2="542" y2="231" stroke="#dc2626" stroke-width="3"/>
+<text x="552" y="236" font-size="13" fill="#1a2332" text-anchor="start">시그모이드 은닉층</text>
+<line x1="514" y1="255" x2="542" y2="255" stroke="#059669" stroke-width="3"/>
+<text x="552" y="260" font-size="13" fill="#1a2332" text-anchor="start">ReLU 은닉층</text>
+<text x="400" y="400" font-size="13" fill="#64748b" text-anchor="middle">같은 가중치 초기값과 같은 데이터. 활성화 함수만 다름</text>
+</svg>

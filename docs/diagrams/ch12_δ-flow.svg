@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>오차 신호가 층 l+1 에서 층 l 로 한 층 되돌아오는 경로</title>
+<rect width="800" height="400" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a2332"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f59e0b"/></marker></defs>
+<text x="24" y="50" font-size="14" fill="#1a2332" text-anchor="start">순전파</text>
+<rect x="30.0" y="70" width="220" height="64" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="140" y="98" font-size="16" fill="#1a2332" text-anchor="middle">z[l]</text>
+<text x="140" y="120" font-size="13" fill="#64748b" text-anchor="middle">앞 층 출력에서 계산됨</text>
+<rect x="290.0" y="70" width="220" height="64" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="400" y="98" font-size="16" fill="#1a2332" text-anchor="middle">a[l] = f(z[l])</text>
+<text x="400" y="120" font-size="13" fill="#64748b" text-anchor="middle">활성화</text>
+<rect x="550.0" y="70" width="220" height="64" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+<text x="660" y="98" font-size="16" fill="#1a2332" text-anchor="middle">z[l+1]</text>
+<text x="660" y="120" font-size="13" fill="#64748b" text-anchor="middle">= W[l+1] a[l] + b[l+1]</text>
+<line x1="252.0" y1="102" x2="294.0" y2="102" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
+<line x1="512.0" y1="102" x2="554.0" y2="102" stroke="#1a2332" stroke-width="2" marker-end="url(#ar)"/>
+<text x="24" y="205" font-size="14" fill="#1a2332" text-anchor="start">역전파</text>
+<rect x="30.0" y="225" width="220" height="64" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="140" y="253" font-size="15" fill="#1a2332" text-anchor="middle">δ[l] = dL/dz[l]</text>
+<text x="140" y="275" font-size="13" fill="#64748b" text-anchor="middle">층 l 의 오차 신호</text>
+<rect x="290.0" y="225" width="220" height="64" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="400" y="253" font-size="15" fill="#1a2332" text-anchor="middle">dL/da[l]</text>
+<text x="400" y="275" font-size="13" fill="#64748b" text-anchor="middle">= W[l+1] 의 전치 × δ[l+1]</text>
+<rect x="550.0" y="225" width="220" height="64" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="2"/>
+<text x="660" y="253" font-size="15" fill="#1a2332" text-anchor="middle">δ[l+1] = dL/dz[l+1]</text>
+<text x="660" y="275" font-size="13" fill="#64748b" text-anchor="middle">이미 구한 값</text>
+<line x1="288.0" y1="257" x2="246.0" y2="257" stroke="#f59e0b" stroke-width="2" marker-end="url(#ar2)"/>
+<line x1="548.0" y1="257" x2="506.0" y2="257" stroke="#f59e0b" stroke-width="2" marker-end="url(#ar2)"/>
+<text x="530.0" y="320" font-size="13" fill="#1a2332" text-anchor="middle">전치한 W[l+1] 을 곱함</text>
+<text x="270.0" y="320" font-size="13" fill="#1a2332" text-anchor="middle">f'(z[l]) 를 원소별로 곱함</text>
+<line x1="140" y1="136" x2="140" y2="223" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+<text x="148" y="186" font-size="12" fill="#64748b" text-anchor="start">f'(z[l]) 에 쓰임</text>
+<rect x="60" y="348" width="680" height="36" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+<text x="400" y="371" font-size="13" fill="#1a2332" text-anchor="middle">δ[l] = ( W[l+1] 의 전치 × δ[l+1] ) 를 f'(z[l]) 와 원소별로 곱한 값</text>
+</svg>
