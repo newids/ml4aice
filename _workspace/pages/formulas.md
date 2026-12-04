@@ -4,7 +4,7 @@ title: "부록 A. 수식과 기호 정리"
 
 # 부록 A. 수식과 기호 정리
 
-이 부록은 본문에 나온 기호와 식을 한곳에 모은 것입니다. 첫 절은 모든 챕터가 같은 뜻으로 쓰는 공통 표기이고, 이어지는 절은 Ch02부터 Ch11까지 챕터별로 식을 정리한 표입니다. 각 표에서 "나오는 곳"은 식을 처음 설명하는 절이고, "dl4aice에서 쓰이는 자리"는 이 식이 dl4aice의 코드나 설명에서 어느 부분에 해당하는지를 적은 것입니다. dl4aice에서 직접 쓰이지 않는 식은 그렇게 적었습니다.
+이 부록은 본문에 나온 기호와 식을 한곳에 모은 것입니다. 첫 절은 모든 챕터가 같은 뜻으로 쓰는 공통 표기이고, 이어지는 절은 Ch02부터 Ch14까지 챕터별로 식을 정리한 표입니다. 각 표에서 "나오는 곳"은 식을 처음 설명하는 절이고, "dl4aice에서 쓰이는 자리"는 이 식이 dl4aice의 코드나 설명에서 어느 부분에 해당하는지를 적은 것입니다. dl4aice에서 직접 쓰이지 않는 식은 그렇게 적었습니다.
 
 ## 공통 표기
 
@@ -23,10 +23,18 @@ title: "부록 A. 수식과 기호 정리"
 | 로그 | $\log$ | 자연로그입니다. 밑이 2인 경우만 $\log_2$ 로 적으며 엔트로피에서 쓰입니다 |
 | 평균, 표준편차, 분산 | $\bar{x}$ 또는 $\mu$, $\sigma_x$ 또는 $s$, $\sigma_x^2$ | 표준편차에는 항상 아래첨자나 $s$ 를 붙입니다 |
 | 벡터와 행렬 | $\mathbf{x}$, $\mathbf{X}$ | 벡터는 굵은 소문자, 행렬은 굵은 대문자입니다 |
-| 층 번호 | $z^{[l]}$, $\mathbf{a}^{[l]}$ | Ch11에서만 쓰며 위첨자의 대괄호는 층 번호입니다 |
+| 층 번호와 층별 값 | $z^{[l]}$, $\mathbf{z}^{[l]}$, $\mathbf{a}^{[l]}$, $\mathbf{W}^{[l]}$, $\mathbf{b}^{[l]}$ | Ch11부터 쓰며 위첨자의 대괄호는 층 번호입니다. $\mathbf{a}^{[0]}=\mathbf{x}$, $\hat{y}=\mathbf{a}^{[L]}$ 이고, $\mathbf{W}^{[l]}$ 의 모양은 (이 층 노드 수)$\times$(앞 층 노드 수)입니다 |
+| 활성화 함수와 그 미분 | $f$, $f'$ | 층의 활성화 함수는 $f^{[l]}$ 로도 씁니다 |
+| 오차 신호 | $\boldsymbol{\delta}^{[l]} = \dfrac{\partial L}{\partial \mathbf{z}^{[l]}}$ | Ch12부터 씁니다. 층 $l$ 의 가중합이 손실에 주는 영향이며 길이는 이 층의 노드 수입니다 |
+| 미니배치 크기와 배치 안의 표본 | $B$, 위첨자 $(s)$ | Ch06의 배치 크기 $B$ 를 Ch12~Ch14에서도 같은 뜻으로 씁니다. 미니배치 안의 $s$ 번째 표본은 $\boldsymbol{\delta}^{[l](s)}$ 처럼 위첨자 $(s)$ 로 표시합니다 |
+| 모멘텀과 이동평균의 계수 | $\beta$, $\rho$, $m$ | $\beta$ 는 모멘텀의 계수, $\rho$ 는 RMSProp의 계수입니다. 배치 정규화의 이동평균 계수는 $m$ 으로 씁니다. Ch13에서 $m$ 은 Adam의 1차 모멘트이기도 하므로 문맥으로 구분합니다 |
+| Adam의 기호 | $\beta_1$, $\beta_2$, $\epsilon$, $m_t$, $v_t$ | $\beta_1,\beta_2$ 는 두 이동평균의 계수, $m_t$ 는 기울기의 이동평균(1차 모멘트), $v_t$ 는 기울기 제곱의 이동평균(2차 모멘트), $\epsilon$ 은 0으로 나누지 않게 더하는 작은 수입니다. 보정한 값은 $\hat{m}_t,\hat{v}_t$ 입니다 |
+| 드롭아웃 | $p$, $r_j$ | $p$ 는 노드를 끄는 비율(Keras `Dropout(p)` 의 인자와 같은 뜻)이고 $r_j$ 는 노드 $j$ 의 마스크(0 또는 1)입니다 |
+| 배치 정규화 | $\gamma$, $\beta_{\text{bn}}$, $\mu_B$, $\sigma_B^2$ | 모멘텀 계수 $\beta$ 와 겹치지 않도록 이동량은 $\beta_{\text{bn}}$ 으로 씁니다. $\mu_B,\sigma_B^2$ 는 미니배치의 평균과 분산입니다 |
+| 규제의 세기 | $\lambda$ | Ch09의 L2 벌점 계수와 같으며 Ch14에서 신경망의 가중치 행렬에 씁니다 |
 | 파라미터 전체 | $\theta$ | Ch01에서 모델 $\hat{y}=f(\mathbf{x};\theta)$ 의 파라미터를 통틀어 부르는 기호입니다 |
 
-통계의 편향-분산에서 말하는 편향과 모델 파라미터인 편향 $b$ 는 다른 개념입니다. Ch09에서 둘을 구분합니다. 정규화는 regularization의 뜻으로만 쓰고, 값을 0과 1 사이에 놓는 변환은 "정규화(MinMax 스케일링)"이라고 풀어 씁니다.
+통계의 편향-분산에서 말하는 편향과 모델 파라미터인 편향 $b$ 는 다른 개념입니다. Ch09에서 둘을 구분합니다. Ch13의 Adam에 나오는 편향 보정은 이동평균이 0에서 시작해 실제 평균보다 작게 나오는 치우침을 고치는 것으로, 앞의 두 편향과 또 다른 뜻입니다. 정규화는 regularization의 뜻으로만 쓰고, 값을 0과 1 사이에 놓는 변환은 "정규화(MinMax 스케일링)"이라고 풀어 씁니다.
 
 ## Ch02 이 교재에 필요한 수학
 
@@ -186,6 +194,60 @@ title: "부록 A. 수식과 기호 정리"
 | 둘째 층 가중치의 기울기 | $\dfrac{\partial L}{\partial w^{[2]}}=(\hat{y}-y)\,a^{[1]}$ | [11.5절](ch11.html) | 같은 자리 |
 | Dense 층의 파라미터 수 | $\text{파라미터 수} = (\text{입력 수}+1)\times\text{노드 수}$ | [11.6절](ch11.html) | Ch04 4.5절 `model.summary()` 의 Param # |
 
+## Ch12 층이 여럿인 신경망의 역전파
+
+| 이름 | 식 | 나오는 곳 | dl4aice에서 쓰이는 자리 |
+|---|---|---|---|
+| 층 단위 순전파 | $\mathbf{z}^{[l]}=\mathbf{W}^{[l]}\mathbf{a}^{[l-1]}+\mathbf{b}^{[l]},\quad \mathbf{a}^{[l]}=f^{[l]}\bigl(\mathbf{z}^{[l]}\bigr),\quad \hat{y}=\mathbf{a}^{[L]}$ | [12.2절](ch12.html) | Ch03 3.4절 순전파, Ch04 4.5절 `model.summary()` 에서 층별 모양 |
+| 오차 신호 | $\boldsymbol{\delta}^{[l]}=\dfrac{\partial L}{\partial\mathbf{z}^{[l]}},\quad \delta^{[l]}_j=\dfrac{\partial L}{\partial z^{[l]}_j}$ | [12.3절](ch12.html) | Ch03 3.4절 역전파가 층마다 구해 두는 값 |
+| 출력층의 오차 신호 | $\boldsymbol{\delta}^{[L]}=\hat{y}-y$ (다중분류는 $\hat{\mathbf{y}}-\mathbf{y}$) | [12.3절](ch12.html) | Ch03 3.4절 역전파의 출발점. 짝은 이 부록 맨 아래 표 참고 |
+| 앞 층 출력에 대한 기울기 | $\dfrac{\partial L}{\partial a^{[l]}_j}=\sum_{i=1}^{n_{l+1}}\delta^{[l+1]}_i\,W^{[l+1]}_{ij}$ | [12.4절](ch12.html) | 코드에 직접 나오지 않음 |
+| 오차 신호를 한 층 앞으로(성분) | $\delta^{[l]}_j=\Bigl(\sum_{i=1}^{n_{l+1}}W^{[l+1]}_{ij}\,\delta^{[l+1]}_i\Bigr)f'\bigl(z^{[l]}_j\bigr)$ | [12.4절](ch12.html) | 코드에 직접 나오지 않음. Ch03 3.4절 역전파가 층을 거슬러 가는 계산 |
+| 오차 신호를 한 층 앞으로(행렬) | $\boldsymbol{\delta}^{[l]}=\Bigl(\mathbf{W}^{[l+1]\top}\boldsymbol{\delta}^{[l+1]}\Bigr)\odot f'\bigl(\mathbf{z}^{[l]}\bigr)$ | [12.4절](ch12.html) | 같은 자리 |
+| 가중치와 편향의 기울기(성분) | $\dfrac{\partial L}{\partial W^{[l]}_{ij}}=\delta^{[l]}_i\,a^{[l-1]}_j,\quad \dfrac{\partial L}{\partial b^{[l]}_i}=\delta^{[l]}_i$ | [12.5절](ch12.html) | Ch03 3.4절 가중치별 수정 방향 |
+| 가중치와 편향의 기울기(행렬) | $\dfrac{\partial L}{\partial\mathbf{W}^{[l]}}=\boldsymbol{\delta}^{[l]}\,\mathbf{a}^{[l-1]\top},\quad \dfrac{\partial L}{\partial\mathbf{b}^{[l]}}=\boldsymbol{\delta}^{[l]}$ | [12.5절](ch12.html) | `fit` 이 내부에서 계산하는 기울기 |
+| 미니배치의 평균 손실 | $L=\dfrac{1}{B}\sum_{s=1}^{B}L^{(s)}$ | [12.6절](ch12.html) | Ch05 4절 `batch_size` |
+| 미니배치의 기울기 | $\dfrac{\partial L}{\partial\mathbf{W}^{[l]}}=\dfrac{1}{B}\sum_{s=1}^{B}\boldsymbol{\delta}^{[l](s)}\,\mathbf{a}^{[l-1](s)\top},\quad \dfrac{\partial L}{\partial\mathbf{b}^{[l]}}=\dfrac{1}{B}\sum_{s=1}^{B}\boldsymbol{\delta}^{[l](s)}$ | [12.6절](ch12.html) | 같은 자리 |
+| 미니배치의 기울기(행렬 곱) | $\dfrac{\partial L}{\partial\mathbf{W}^{[l]}}=\dfrac{1}{B}\,\boldsymbol{\Delta}^{[l]}\mathbf{A}^{[l-1]\top}$ | [12.6절](ch12.html) | 같은 자리. $\boldsymbol{\Delta}^{[l]},\mathbf{A}^{[l-1]}$ 은 표본을 열로 쌓은 행렬 |
+| 수치 미분 | $\dfrac{\partial L}{\partial p}\approx\dfrac{L(p+h)-L(p-h)}{2h}$ | [12.7절](ch12.html) | 코드에 직접 나오지 않음. 역전파 구현의 검산 |
+| 시그모이드 층을 지나는 오차 신호의 상한 | $0.25^{k}\,\delta$ ($k$ 는 지난 층 수, 가중치 1, $f'$ 가 최댓값 0.25일 때) | [12.8절](ch12.html) | Ch03 3.3절 은닉층에 `relu` 를 쓰는 이유 |
+
+## Ch13 신경망을 학습시키는 최적화
+
+| 이름 | 식 | 나오는 곳 | dl4aice에서 쓰이는 자리 |
+|---|---|---|---|
+| 길쭉한 골짜기 손실 | $L(w_1,w_2)=\tfrac{1}{2}\bigl(w_1^2+100\,w_2^2\bigr)$ | [13.1절](ch13.html) | 코드에 직접 나오지 않음. Ch05 3절 optimizer가 필요한 이유 |
+| 골짜기에서의 SGD 갱신 | $w_1 \leftarrow (1-\eta)\,w_1,\quad w_2 \leftarrow (1-100\,\eta)\,w_2$ | [13.1절](ch13.html) | 같은 자리 |
+| 노드 하나의 가중합의 분산 | $\mathrm{Var}(z)=n_{\text{in}}\,\sigma_w^2\,q_{l-1}$ | [13.2절](ch13.html) | 코드에 직접 나오지 않음. 초기화 방법을 고르는 근거 |
+| He 초기화 | $\sigma_w^2=\dfrac{2}{n_{\text{in}}}$ | [13.2절](ch13.html) | 코드에 직접 나오지 않음. ReLU 은닉층 |
+| Glorot 초기화 | $\sigma_w^2=\dfrac{2}{n_{\text{in}}+n_{\text{out}}}$ | [13.2절](ch13.html) | 코드에 직접 나오지 않음 |
+| 지수이동평균 | $v_t=\beta\,v_{t-1}+(1-\beta)\,g_t,\quad v_t=(1-\beta)\sum_{k=1}^{t}\beta^{\,t-k}\,g_k$ | [13.3절](ch13.html) | 코드에 직접 나오지 않음. 모멘텀과 Adam의 바탕 |
+| 모멘텀의 갱신 | $v \leftarrow \beta\,v + (1-\beta)\,g,\quad w \leftarrow w - \eta\,v$ | [13.3절](ch13.html) | Ch05 3절 optimizer(`'adam'` 이 모멘텀을 포함) |
+| RMSProp의 갱신 | $s \leftarrow \rho\,s + (1-\rho)\,g^2,\quad w \leftarrow w - \eta\,\dfrac{g}{\sqrt{s}+\epsilon}$ | [13.4절](ch13.html) | 같은 자리 |
+| Adam의 1차·2차 모멘트 | $m_t=\beta_1 m_{t-1}+(1-\beta_1)\,g_t,\quad v_t=\beta_2 v_{t-1}+(1-\beta_2)\,g_t^2$ | [13.5절](ch13.html) | Ch05 3절 `optimizer='adam'` |
+| Adam의 편향 보정 | $\hat{m}_t=\dfrac{m_t}{1-\beta_1^{\,t}},\quad \hat{v}_t=\dfrac{v_t}{1-\beta_2^{\,t}}$ | [13.5절](ch13.html) | 같은 자리 |
+| Adam의 갱신 | $w\leftarrow w-\eta\,\dfrac{\hat{m}_t}{\sqrt{\hat{v}_t}+\epsilon}$ | [13.5절](ch13.html) | Ch05 3절 `Adam(learning_rate=0.001)` |
+| 보정 전 1차 모멘트의 기댓값 | $E[m_t]=(1-\beta_1^{\,t})\,\mu$ | [13.5절](ch13.html) | 코드에 직접 나오지 않음. 편향 보정이 필요한 이유 |
+| 미니배치 기울기의 표준편차 | $\dfrac{\sigma}{\sqrt{B}}$ ($\sigma$ 는 표본 하나의 기울기의 표준편차) | [13.6절](ch13.html) | Ch05 4절 `batch_size` |
+
+## Ch14 신경망의 과적합 대응: 드롭아웃, 배치 정규화, 조기 종료
+
+| 이름 | 식 | 나오는 곳 | dl4aice에서 쓰이는 자리 |
+|---|---|---|---|
+| 드롭아웃(학습 때) | $\tilde{a}_j = \dfrac{a_j\, r_j}{1-p},\quad r_j \sim \text{Bernoulli}(1-p)$ | [14.2절](ch14.html) | Ch06 6.3절 `Dropout(p)` |
+| 드롭아웃 출력의 기댓값 | $\mathbb{E}[\tilde{a}_j] = a_j$ | [14.2절](ch14.html) | 같은 자리. 예측 때 끄지 않고 그대로 쓰는 이유 |
+| 드롭아웃 출력의 분산 | $\mathrm{Var}(\tilde{a}_j) = a_j^2\,\dfrac{p}{1-p}$ | [14.2절](ch14.html) | 코드에 직접 나오지 않음. 비율 $p$ 를 너무 키우지 않는 이유 |
+| 미니배치의 평균과 분산 | $\mu_B = \dfrac{1}{B}\sum_{i=1}^{B} z^{(i)},\quad \sigma_B^2 = \dfrac{1}{B}\sum_{i=1}^{B}\bigl(z^{(i)}-\mu_B\bigr)^2$ | [14.3절](ch14.html) | Ch04 4.6절 `BatchNormalization` |
+| 배치 정규화의 계산 | $\hat{z}^{(i)} = \dfrac{z^{(i)}-\mu_B}{\sqrt{\sigma_B^2+\epsilon}},\quad y^{(i)} = \gamma\,\hat{z}^{(i)} + \beta_{\text{bn}}$ | [14.3절](ch14.html) | 같은 자리 |
+| 이동평균의 갱신 | $\mu_{\text{mov}} \leftarrow m\,\mu_{\text{mov}} + (1-m)\,\mu_B,\quad \sigma_{\text{mov}}^2 \leftarrow m\,\sigma_{\text{mov}}^2 + (1-m)\,\sigma_B^2$ | [14.3절](ch14.html) | 같은 자리. 학습 중에 쌓아 두었다가 예측에서 사용 |
+| 배치 정규화의 예측 때 계산 | $y = \gamma\,\dfrac{z-\mu_{\text{mov}}}{\sqrt{\sigma_{\text{mov}}^2+\epsilon}} + \beta_{\text{bn}}$ | [14.3절](ch14.html) | 같은 자리 |
+| 배치 정규화 층의 파라미터 수 | $4\times\text{노드 수}$ (학습되는 $\gamma,\beta_{\text{bn}}$ 2개와 학습되지 않는 이동평균·이동분산 2개) | [14.3절](ch14.html) | Ch04 4.6절 `model.summary()` 의 Param # |
+| 조기 종료의 중단 시점 | $\text{중단 epoch} = \text{가장 좋았던 epoch} + \text{patience}$ | [14.4절](ch14.html) | Ch06 6.4절 `EarlyStopping(patience=...)` |
+| 신경망의 L2 손실 | $L_{\text{total}} = L + \lambda\sum_{l}\sum_{j,k}\bigl(W^{[l]}_{jk}\bigr)^2$ | [14.5절](ch14.html) | dl4aice에서 쓰지 않음 |
+| 신경망의 L2 갱신식 | $\mathbf{W}^{[l]} \leftarrow (1-2\eta\lambda)\,\mathbf{W}^{[l]} - \eta\,\boldsymbol{\delta}^{[l]}\mathbf{a}^{[l-1]\top}$ | [14.5절](ch14.html) | 같은 자리 |
+| 2차 손실에서 $t$ 걸음 뒤의 가중치 | $w_t = w^*\bigl(1-(1-\eta h)^t\bigr)$ | [14.5절](ch14.html) | 코드에 직접 나오지 않음. 조기 종료와 L2 규제의 관계 |
+| 같은 가중치에 해당하는 $\lambda$ | $\lambda = \dfrac{h\,(1-\eta h)^t}{2\,\bigl(1-(1-\eta h)^t\bigr)}$ | [14.5절](ch14.html) | 같은 자리 |
+
 ## 문제 유형별 출력층과 손실
 
 출력층의 노드 수와 활성화 함수, 손실 식, Keras의 `loss` 이름은 문제 유형에 따라 짝으로 정해집니다. 짝이 맞으면 출력 $z$ 에 대한 손실의 기울기가 모두 예측에서 정답을 뺀 값이 됩니다([11.7절](ch11.html)). 회귀는 MSE의 계수 2가 남습니다.
@@ -196,5 +258,7 @@ title: "부록 A. 수식과 기호 정리"
 | 이진분류 | 노드 1개, 시그모이드 | $-\bigl[\,y\log\hat{y} + (1-y)\log(1-\hat{y})\,\bigr]$ | `'binary_crossentropy'` | $\hat{y}-y$ | [7.6절](ch07.html) |
 | 다중분류(원-핫 라벨) | 노드 $K$개, 소프트맥스 | $-\sum_{k=1}^{K} y_k\log\hat{y}_k$ | `'categorical_crossentropy'` | $\hat{y}_k-y_k$ | [7.7절](ch07.html) |
 | 다중분류(정수 라벨) | 노드 $K$개, 소프트맥스 | $-\log\hat{y}_c$ ($c$는 정답 클래스) | `'sparse_categorical_crossentropy'` | $\hat{y}_k-y_k$ | [7.8절](ch07.html) |
+
+$\partial L/\partial z$ 는 [12.3절](ch12.html)에서 오차 신호 $\boldsymbol{\delta}^{[L]}$ 이라고 부르는 값이며, 역전파는 여기서 시작합니다. Ch12는 세 경우 모두 $\boldsymbol{\delta}^{[L]}=\hat{y}-y$ 로 서술합니다(다중분류는 길이 $K$ 인 벡터 $\hat{\mathbf{y}}-\mathbf{y}$). 회귀는 손실을 $\tfrac12(\hat{y}-y)^2$ 으로 둘 때 그렇게 되고, 위 표처럼 $\tfrac12$ 없이 쓰면 $2(\hat{y}-y)$ 로 상수 2가 곱해질 뿐 나머지 계산은 같습니다. 분류에서는 활성화 함수의 미분이 교차 엔트로피의 $\log$ 미분과 약분되고, 회귀에서는 항등 함수의 미분이 1이기 때문입니다.
 
 원-핫 라벨과 정수 라벨은 정답을 적는 형태만 다르고 같은 손실 값을 계산합니다. 이진분류 출력층에 노드 1개짜리 소프트맥스를 쓰면 출력이 항상 1이 되므로 쓰지 않습니다([11.7절](ch11.html)).
