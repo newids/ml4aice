@@ -29,13 +29,13 @@
 <rect x="60" y="290" width="680" height="38" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
 <circle cx="86" cy="309" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
 <text x="86" y="314" font-size="14" fill="#1a2332" text-anchor="middle">1</text>
-<text x="112" y="361" font-size="15" fill="#1a2332" text-anchor="start" font-weight="bold">EarlyStopping</text>
-<text x="270" y="361" font-size="14" fill="#64748b" text-anchor="start">검증 손실 최저 epoch로 되돌림 (patience, restore_best_weights)</text>
+<text x="112" y="315" font-size="15" fill="#1a2332" text-anchor="start" font-weight="bold">Dropout</text>
+<text x="270" y="315" font-size="14" fill="#64748b" text-anchor="start">은닉층 Dense 뒤에 추가, 비율 0.2~0.5</text>
 <rect x="60" y="336" width="680" height="38" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
 <circle cx="86" cy="355" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
 <text x="86" y="360" font-size="14" fill="#1a2332" text-anchor="middle">2</text>
-<text x="112" y="315" font-size="15" fill="#1a2332" text-anchor="start" font-weight="bold">Dropout</text>
-<text x="270" y="315" font-size="14" fill="#64748b" text-anchor="start">은닉층 Dense 뒤에 추가, 비율 0.2~0.5</text>
+<text x="112" y="361" font-size="15" fill="#1a2332" text-anchor="start" font-weight="bold">EarlyStopping</text>
+<text x="270" y="361" font-size="14" fill="#64748b" text-anchor="start">검증 손실 최저 epoch로 되돌림 (patience, restore_best_weights)</text>
 <rect x="60" y="382" width="680" height="38" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
 <circle cx="86" cy="401" r="13" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
 <text x="86" y="406" font-size="14" fill="#1a2332" text-anchor="middle">3</text>
