@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 440" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>가중치 표준편차에 따라 10개 층을 지나며 변하는 활성화의 제곱 평균</title>
+<rect width="800" height="440" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1a2332"/></marker></defs>
+<line x1="96.0" y1="370.0" x2="590.0" y2="370.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="88.0" y="374.0" font-size="13" fill="#64748b" text-anchor="end">1e−20</text>
+<line x1="96.0" y1="311.1" x2="590.0" y2="311.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="88.0" y="315.1" font-size="13" fill="#64748b" text-anchor="end">1e−15</text>
+<line x1="96.0" y1="252.1" x2="590.0" y2="252.1" stroke="#e2e8f0" stroke-width="1"/>
+<text x="88.0" y="256.1" font-size="13" fill="#64748b" text-anchor="end">1e−10</text>
+<line x1="96.0" y1="193.2" x2="590.0" y2="193.2" stroke="#e2e8f0" stroke-width="1"/>
+<text x="88.0" y="197.2" font-size="13" fill="#64748b" text-anchor="end">1e−5</text>
+<line x1="96.0" y1="134.3" x2="590.0" y2="134.3" stroke="#94a3b8" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="88.0" y="138.3" font-size="13" fill="#64748b" text-anchor="end">1</text>
+<line x1="96.0" y1="75.4" x2="590.0" y2="75.4" stroke="#e2e8f0" stroke-width="1"/>
+<text x="88.0" y="79.4" font-size="13" fill="#64748b" text-anchor="end">1e5</text>
+<line x1="96.0" y1="40.0" x2="96.0" y2="370.0" stroke="#1a2332" stroke-width="1"/>
+<line x1="96.0" y1="370.0" x2="590.0" y2="370.0" stroke="#1a2332" stroke-width="1"/>
+<text x="96.0" y="388.0" font-size="13" fill="#64748b" text-anchor="middle">0</text>
+<text x="145.4" y="388.0" font-size="13" fill="#64748b" text-anchor="middle">1</text>
+<text x="194.8" y="388.0" font-size="13" fill="#64748b" text-anchor="middle">2</text>
+<text x="244.2" y="388.0" font-size="13" fill="#64748b" text-anchor="middle">3</text>
+<text x="293.6" y="388.0" font-size="13" fill="#64748b" text-anchor="middle">4</text>
+<text x="343.0" y="388.0" font-size="13" fill="#64748b" text-anchor="middle">5</text>
+<text x="392.4" y="388.0" font-size="13" fill="#64748b" text-anchor="middle">6</text>
+<text x="441.8" y="388.0" font-size="13" fill="#64748b" text-anchor="middle">7</text>
+<text x="491.2" y="388.0" font-size="13" fill="#64748b" text-anchor="middle">8</text>
+<text x="540.6" y="388.0" font-size="13" fill="#64748b" text-anchor="middle">9</text>
+<text x="590.0" y="388.0" font-size="13" fill="#64748b" text-anchor="middle">10</text>
+<text x="343.0" y="410.0" font-size="13" fill="#1a2332" text-anchor="middle">지나온 층 수 (0은 입력)</text>
+<text x="24.0" y="26.0" font-size="13" fill="#1a2332" text-anchor="start">활성화의 제곱 평균 (로그 눈금)</text>
+<text x="357.8" y="126.3" font-size="13" fill="#64748b" text-anchor="start">입력과 같은 크기</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4" stroke-linejoin="round" points="96.0,134.3 145.4,156.6 194.8,178.5 244.2,201.0 293.6,224.1 343.0,246.1 392.4,268.3 441.8,290.9 491.2,314.0 540.6,336.4 590.0,358.7"/>
+<circle cx="96.0" cy="134.3" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="145.4" cy="156.6" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="194.8" cy="178.5" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="244.2" cy="201.0" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="293.6" cy="224.1" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="343.0" cy="246.1" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="392.4" cy="268.3" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="441.8" cy="290.9" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="491.2" cy="314.0" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="540.6" cy="336.4" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="590.0" cy="358.7" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<text x="604.0" y="354.7" font-size="13" fill="#dc2626" text-anchor="start" font-weight="bold">σw = 0.01</text>
+<text x="604.0" y="371.7" font-size="13" fill="#64748b" text-anchor="start">10층 뒤 9.1e-20</text>
+<polyline fill="none" stroke="#f59e0b" stroke-width="2" stroke-linejoin="round" points="96.0,134.3 145.4,140.1 194.8,145.9 244.2,152.2 293.6,157.4 343.0,163.0 392.4,169.6 441.8,175.5 491.2,182.2 540.6,187.9 590.0,193.0"/>
+<circle cx="96.0" cy="134.3" r="3" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+<circle cx="145.4" cy="140.1" r="3" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+<circle cx="194.8" cy="145.9" r="3" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+<circle cx="244.2" cy="152.2" r="3" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+<circle cx="293.6" cy="157.4" r="3" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+<circle cx="343.0" cy="163.0" r="3" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+<circle cx="392.4" cy="169.6" r="3" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+<circle cx="441.8" cy="175.5" r="3" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+<circle cx="491.2" cy="182.2" r="3" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+<circle cx="540.6" cy="187.9" r="3" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+<circle cx="590.0" cy="193.0" r="3" fill="#ffffff" stroke="#f59e0b" stroke-width="1.5"/>
+<text x="604.0" y="189.0" font-size="13" fill="#1a2332" text-anchor="start" font-weight="bold">σw = 0.05</text>
+<text x="604.0" y="206.0" font-size="13" fill="#64748b" text-anchor="start">10층 뒤 1.1e-05</text>
+<polyline fill="none" stroke="#059669" stroke-width="2" stroke-linejoin="round" points="96.0,134.3 145.4,134.3 194.8,133.8 244.2,133.5 293.6,132.8 343.0,133.0 392.4,132.4 441.8,132.8 491.2,132.7 540.6,133.1 590.0,132.5"/>
+<circle cx="96.0" cy="134.3" r="3" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<circle cx="145.4" cy="134.3" r="3" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<circle cx="194.8" cy="133.8" r="3" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<circle cx="244.2" cy="133.5" r="3" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<circle cx="293.6" cy="132.8" r="3" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<circle cx="343.0" cy="133.0" r="3" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<circle cx="392.4" cy="132.4" r="3" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<circle cx="441.8" cy="132.8" r="3" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<circle cx="491.2" cy="132.7" r="3" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<circle cx="540.6" cy="133.1" r="3" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<circle cx="590.0" cy="132.5" r="3" fill="#ffffff" stroke="#059669" stroke-width="1.5"/>
+<text x="604.0" y="128.5" font-size="13" fill="#059669" text-anchor="start" font-weight="bold">σw = 0.0884 (He)</text>
+<text x="604.0" y="145.5" font-size="13" fill="#64748b" text-anchor="start">10층 뒤 1.4e+00</text>
+<polyline fill="none" stroke="#dc2626" stroke-width="2" stroke-linejoin="round" points="96.0,134.3 145.4,125.9 194.8,117.1 244.2,109.4 293.6,100.9 343.0,92.6 392.4,84.7 441.8,76.2 491.2,68.0 540.6,59.1 590.0,51.5"/>
+<circle cx="96.0" cy="134.3" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="145.4" cy="125.9" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="194.8" cy="117.1" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="244.2" cy="109.4" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="293.6" cy="100.9" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="343.0" cy="92.6" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="392.4" cy="84.7" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="441.8" cy="76.2" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="491.2" cy="68.0" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="540.6" cy="59.1" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<circle cx="590.0" cy="51.5" r="3" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+<text x="604.0" y="47.5" font-size="13" fill="#dc2626" text-anchor="start" font-weight="bold">σw = 0.2</text>
+<text x="604.0" y="64.5" font-size="13" fill="#64748b" text-anchor="start">10층 뒤 1.1e+07</text>
+</svg>
