@@ -46,7 +46,7 @@ dl4aice가 한 챕터로 줄인 전처리·머신러닝, 범위 밖으로 둔 �
 npm install
 pip install -r requirements.txt
 python3 scripts/run_code.py --all
-python3 scripts/run_pairs.py        # 부록 C의 Keras·PyTorch 코드 실행 확인 (tensorflow, torch 필요. 선택)
+python3 scripts/run_pairs.py        # 선택: 부록 C의 Keras·PyTorch 코드 실행 확인 (먼저 pip install -r requirements-verify.txt)
 python3 scripts/build.py
 python3 scripts/check.py
 node scripts/e2e.js

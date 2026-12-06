@@ -61,3 +61,11 @@ node scripts/e2e.js                 # 브라우저로 전 페이지 확인
 | 검수 | Ch12~Ch14의 식·숫자·도해·챕터 간 일관성 (`_workspace/qa/review_ch12-14.md`) | Opus 서브에이전트 1개 |
 | 점검·부록 | 딥러닝 이론 점검 20문항, 부록 A·B 보강 | Sonnet 서브에이전트 2개 |
 | 검증 | 코드 실행, 빌드, 형식 검사, 브라우저 검증 | 스크립트 + 주 세션 |
+
+## 7. 3차 작업: Keras 코드와 PyTorch 코드 대응 (2026-12)
+
+시험은 Keras로 치르지만 실무에서는 PyTorch도 많이 쓰므로, 같은 일을 하는 두 코드를 나란히 보는 부록 C를 더했다. 명세는 `_workspace/01_curriculum.md`의 "부록 C".
+
+- 빌드: `:::pair` 묶음 문법(`scripts/sitecfg.py`의 `PAIR_RE`, `scripts/build.py`의 `render_body`), 보기 전환 단추(`assets/app.js`의 `initPairs`)
+- 검증: `scripts/run_pairs.py` 가 묶음의 두 코드를 실제 실행한다. tensorflow 와 torch 는 이 검증에만 쓰고 `requirements-verify.txt` 에 따로 둔다.
+- 관련 서술 정리: Ch11~Ch14에서 프레임워크 기본값을 말하는 곳에 PyTorch 값을 덧붙이고, 부록 A의 유형별 손실 표, 부록 B의 용어, 스터디 안내와 10주차 자료에서 부록 C를 가리키게 했다.

@@ -33,7 +33,7 @@
 | 9 | 최적화와 과적합 대응 | Ch13, Ch14 |
 | 10 | 종합 점검과 dl4aice 준비 | 종합 이론 점검 2회, 딥러닝 이론 점검 |
 
-1~6주는 머신러닝 이론, 7~9주는 딥러닝 이론, 10주는 정리입니다. 주차별 진행 자료는 [주간 스터디 안내](https://newids.github.io/ml4aice/study.html)에 있습니다.
+1~6주는 머신러닝 이론, 7~9주는 딥러닝 이론, 10주는 정리입니다. 주차별 진행 자료는 [주간 스터디 안내](https://newids.github.io/ml4aice/study.html)에 있습니다. 시험은 Keras로 치르므로 모임에서는 PyTorch를 다루지 않습니다. 시험 뒤에 PyTorch를 쓸 분은 교재의 [부록 C](https://newids.github.io/ml4aice/pytorch.html)에서 두 코드의 대응을 볼 수 있습니다.
 
 ## 진행 방식
 

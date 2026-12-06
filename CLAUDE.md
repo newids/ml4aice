@@ -14,7 +14,7 @@ dl4aice(AICE Associate 딥러닝 실전 교본)의 선행 과정인 『AICE Asso
 - 정본: `_workspace/chapters/*.md`, `_workspace/diagrams/*.svg`, `_workspace/quizzes/*.md`, `_workspace/pages/*.md`, `assets/`(style.css, app.js)
 - 빌드 결과: `docs/` (GitHub Pages). 직접 고치지 않고 `python3 scripts/build.py`로 다시 만든다.
 - 목차 순서와 페이지 구성은 `scripts/sitecfg.py`.
-- 부록 C(`_workspace/pages/pytorch.md`)의 `:::pair` 묶음은 Keras 코드와 PyTorch 코드를 나란히 놓는다. 고친 뒤 `python3 scripts/run_pairs.py`로 두 코드를 실제로 실행해 확인한다(tensorflow, torch 필요).
+- 부록 C(`_workspace/pages/pytorch.md`)의 `:::pair` 묶음은 Keras 코드와 PyTorch 코드를 나란히 놓는다. 고친 뒤 `python3 scripts/run_pairs.py`로 두 코드를 실제로 실행해 확인한다(tensorflow, torch 필요: `pip install -r requirements-verify.txt`). 챕터 본문에는 Keras·PyTorch 코드를 싣지 않는다.
 
 ## 고친 뒤 실행
 

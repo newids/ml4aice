@@ -252,12 +252,14 @@ title: "부록 A. 수식과 기호 정리"
 
 출력층의 노드 수와 활성화 함수, 손실 식, Keras의 `loss` 이름은 문제 유형에 따라 짝으로 정해집니다. 짝이 맞으면 출력 $z$ 에 대한 손실의 기울기가 모두 예측에서 정답을 뺀 값이 됩니다([11.7절](ch11.html)). 회귀는 MSE의 계수 2가 남습니다.
 
-| 문제 유형 | 출력층 | 손실 식 | Keras의 `loss` | $\partial L/\partial z$ | 설명한 곳 |
-|---|---|---|---|---|---|
-| 회귀 | 노드 1개, 활성화 없음 | $\dfrac{1}{n}\sum\bigl(y^{(i)}-\hat{y}^{(i)}\bigr)^2$ | `'mse'` | $2(\hat{y}-y)$ | [5.3절](ch05.html), [5.6절](ch05.html) |
-| 이진분류 | 노드 1개, 시그모이드 | $-\bigl[\,y\log\hat{y} + (1-y)\log(1-\hat{y})\,\bigr]$ | `'binary_crossentropy'` | $\hat{y}-y$ | [7.6절](ch07.html) |
-| 다중분류(원-핫 라벨) | 노드 $K$개, 소프트맥스 | $-\sum_{k=1}^{K} y_k\log\hat{y}_k$ | `'categorical_crossentropy'` | $\hat{y}_k-y_k$ | [7.7절](ch07.html) |
-| 다중분류(정수 라벨) | 노드 $K$개, 소프트맥스 | $-\log\hat{y}_c$ ($c$는 정답 클래스) | `'sparse_categorical_crossentropy'` | $\hat{y}_k-y_k$ | [7.8절](ch07.html) |
+PyTorch의 분류 손실은 출력층의 활성화를 손실 안에서 함께 계산하므로, 모델의 출력층에는 시그모이드나 소프트맥스를 넣지 않고 $z$ 를 그대로 내보냅니다. 표의 "출력층" 열은 Keras 기준입니다. 코드로 본 대응은 [부록 C](pytorch.html)에 있습니다.
+
+| 문제 유형 | 출력층 | 손실 식 | Keras의 `loss` | PyTorch의 손실 | $\partial L/\partial z$ | 설명한 곳 |
+|---|---|---|---|---|---|---|
+| 회귀 | 노드 1개, 활성화 없음 | $\dfrac{1}{n}\sum\bigl(y^{(i)}-\hat{y}^{(i)}\bigr)^2$ | `'mse'` | `nn.MSELoss()` | $2(\hat{y}-y)$ | [5.3절](ch05.html), [5.6절](ch05.html) |
+| 이진분류 | 노드 1개, 시그모이드 | $-\bigl[\,y\log\hat{y} + (1-y)\log(1-\hat{y})\,\bigr]$ | `'binary_crossentropy'` | `nn.BCEWithLogitsLoss()` | $\hat{y}-y$ | [7.6절](ch07.html) |
+| 다중분류(원-핫 라벨) | 노드 $K$개, 소프트맥스 | $-\sum_{k=1}^{K} y_k\log\hat{y}_k$ | `'categorical_crossentropy'` | `nn.CrossEntropyLoss()` (확률 형태의 정답) | $\hat{y}_k-y_k$ | [7.7절](ch07.html) |
+| 다중분류(정수 라벨) | 노드 $K$개, 소프트맥스 | $-\log\hat{y}_c$ ($c$는 정답 클래스) | `'sparse_categorical_crossentropy'` | `nn.CrossEntropyLoss()` | $\hat{y}_k-y_k$ | [7.8절](ch07.html) |
 
 $\partial L/\partial z$ 는 [12.3절](ch12.html)에서 오차 신호 $\boldsymbol{\delta}^{[L]}$ 이라고 부르는 값이며, 역전파는 여기서 시작합니다. Ch12는 세 경우 모두 $\boldsymbol{\delta}^{[L]}=\hat{y}-y$ 로 서술합니다(다중분류는 길이 $K$ 인 벡터 $\hat{\mathbf{y}}-\mathbf{y}$). 회귀는 손실을 $\tfrac12(\hat{y}-y)^2$ 으로 둘 때 그렇게 되고, 위 표처럼 $\tfrac12$ 없이 쓰면 $2(\hat{y}-y)$ 로 상수 2가 곱해질 뿐 나머지 계산은 같습니다. 분류에서는 활성화 함수의 미분이 교차 엔트로피의 $\log$ 미분과 약분되고, 회귀에서는 항등 함수의 미분이 1이기 때문입니다.
 

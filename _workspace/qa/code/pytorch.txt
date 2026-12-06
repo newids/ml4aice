@@ -8,15 +8,15 @@ torch.Size([700, 20]) torch.Size([700, 1])
 --- 2. 층 쌓기: Dense와 Linear [pytorch]: OK
 3457
 --- 3. compile과 fit, 그리고 직접 쓰는 학습 반복문 [keras]: OK
-0.376 0.49
+0.365 0.491
 --- 3. compile과 fit, 그리고 직접 쓰는 학습 반복문 [pytorch]: OK
 0.47 0.498
 --- 4. evaluate, predict와 그에 해당하는 코드 [keras]: OK
-0.797 [1 1 1 1 0]
+0.81 [1 1 1 0 0]
 --- 4. evaluate, predict와 그에 해당하는 코드 [pytorch]: OK
 0.813 [1 1 1 1 0]
 --- 5. 다중분류: softmax와 CrossEntropyLoss [keras]: OK
-(300, 3) [2 2 2 0 2]
+(300, 3) [2 2 2 1 2]
 --- 5. 다중분류: softmax와 CrossEntropyLoss [pytorch]: OK
 torch.Size([300, 3]) [0 1 0 1 0]
 --- 6. 회귀: 출력 1개, 활성화 없음 [keras]: OK

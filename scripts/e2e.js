@@ -87,6 +87,19 @@ const path = require("path");
       await page.keyboard.press("Escape");
       if (await page.$(".lightbox")) errs.push("도해 크게 보기가 닫히지 않음");
     }
+    // 부록 C: 보기 단추가 한쪽 코드만 남기고, 새로 고침 뒤에도 유지되는지
+    if (await page.$(".pair")) {
+      await page.evaluate(() => document.querySelector('.pairbar [data-view="pytorch"]').click());
+      const shown = () => page.evaluate(() => ["keras", "pytorch"].map((fw) => getComputedStyle(document.querySelector(`.pair__col[data-fw="${fw}"]`)).display !== "none"));
+      const a = await shown();
+      if (a[0] || !a[1]) errs.push("PyTorch만 보기가 동작하지 않음");
+      await page.reload();
+      const b = await shown();
+      if (b[0] || !b[1]) errs.push("코드 보기 선택이 유지되지 않음");
+      await page.evaluate(() => document.querySelector('.pairbar [data-view="both"]').click());
+      const c = await shown();
+      if (!c[0] || !c[1]) errs.push("나란히 보기가 동작하지 않음");
+    }
     await page.evaluate(() => window.scrollTo(0, 0));
     // 좁은 화면에서 가로 넘침과 목차 서랍 확인
     await page.setViewportSize({ width: 390, height: 800 });
