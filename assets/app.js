@@ -377,6 +377,35 @@
     document.addEventListener("keydown", function (ev) { if (ev.key === "Escape") close(); });
   }
 
+  // 부록 C: Keras 코드와 PyTorch 코드를 나란히 보거나 한쪽만 본다
+  function initPairs() {
+    var first = document.querySelector(".pair");
+    if (!first) return;
+    document.body.classList.add("has-pairs");
+    var views = [["both", "나란히 보기"], ["keras", "Keras만"], ["pytorch", "PyTorch만"]];
+    var bar = document.createElement("div");
+    bar.className = "pairbar";
+    bar.setAttribute("role", "group");
+    bar.setAttribute("aria-label", "코드 보기 방식");
+    bar.innerHTML = '<span class="pairbar__label">코드 보기</span>' + views.map(function (v) {
+      return '<button type="button" data-view="' + v[0] + '">' + v[1] + "</button>";
+    }).join("");
+    var prose = first.closest(".prose");
+    prose.insertBefore(bar, prose.firstChild);
+    function set(view) {
+      document.body.setAttribute("data-fwview", view);
+      bar.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.dataset.view === view ? "true" : "false"); });
+      try { localStorage.setItem("ml4aice:fwview", view); } catch (e) { /* 저장 불가 환경 */ }
+    }
+    bar.addEventListener("click", function (ev) {
+      var b = ev.target.closest("button[data-view]");
+      if (b) set(b.dataset.view);
+    });
+    var saved = "both";
+    try { saved = localStorage.getItem("ml4aice:fwview") || "both"; } catch (e) { /* 기본값 사용 */ }
+    set(saved);
+  }
+
   document.querySelectorAll(".quiz").forEach(initQuiz);
   initProgress();
   initTheme();
@@ -387,4 +416,5 @@
   initCountUp();
   initScrollChrome();
   initLightbox();
+  initPairs();
 })();

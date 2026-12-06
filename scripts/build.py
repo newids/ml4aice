@@ -19,7 +19,9 @@ import subprocess
 import sys
 
 import markdown
+from pygments import highlight
 from pygments.formatters import HtmlFormatter
+from pygments.lexers import PythonLexer
 
 sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 import sitecfg as S  # noqa: E402
@@ -143,8 +145,26 @@ def figures(text: str, chapter_no: str | None) -> str:
     return S.DIAGRAM_RE.sub(repl, text)
 
 
+def code_html(code: str) -> str:
+    return highlight(code.rstrip("\n") + "\n", PythonLexer(), HtmlFormatter(cssclass="code"))
+
+
 def render_body(text: str, math: Math, chapter_no: str | None = None) -> str:
-    return md(figures(callouts(math.protect(text)), chapter_no))
+    """본문을 HTML로 바꾼다. `:::pair` 묶음(Keras 코드와 PyTorch 코드)은 나란히 놓는 상자로 만든다."""
+    pairs: list[str] = []
+
+    def pair(m: re.Match) -> str:
+        title, keras, torch_code, note = m.group(1).strip(), m.group(2), m.group(3), m.group(4).strip()
+        pairs.append(
+            f'<section class="pair"><p class="pair__title">{html.escape(title, quote=False)}</p><div class="pair__cols">'
+            f'<div class="pair__col" data-fw="keras"><p class="pair__fw"><span class="badge badge--note">Keras</span> 시험에서 쓰는 코드</p>{code_html(keras)}</div>'
+            f'<div class="pair__col" data-fw="pytorch"><p class="pair__fw"><span class="badge badge--key">PyTorch</span> 같은 일을 하는 코드</p>{code_html(torch_code)}</div>'
+            f'</div>' + (f'<div class="pair__note">{md(math.protect(note))}</div>' if note else "") + "</section>")
+        return f"\n\n@@PAIR{len(pairs) - 1}@@\n\n"
+
+    text = S.PAIR_RE.sub(pair, text)          # 수식 보호보다 먼저: 코드 안의 $ 는 수식이 아니다
+    out = md(figures(callouts(math.protect(text)), chapter_no))
+    return re.sub(r"<p>@@PAIR(\d+)@@</p>", lambda m: pairs[int(m.group(1))], out)
 
 
 def render_quiz(key: str, text: str, math: Math) -> str:

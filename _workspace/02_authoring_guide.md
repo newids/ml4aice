@@ -90,12 +90,34 @@ objectives:
 ### 코드
 
 - ` ```python ` 블록만 실행 대상이다. 블록은 **위에서부터 한 이름공간에서 차례로 실행**되므로 앞 블록의 변수를 뒤에서 쓸 수 있다. 그래도 챕터 첫 블록에서 import를 한다.
-- numpy, pandas, scikit-learn만 쓴다. matplotlib·TensorFlow·외부 파일·인터넷은 쓰지 않는다(그림은 SVG 도해가 맡는다).
+- numpy, pandas, scikit-learn만 쓴다. matplotlib·TensorFlow·PyTorch·외부 파일·인터넷은 쓰지 않는다(그림은 SVG 도해가 맡는다). Keras와 PyTorch 코드는 부록 C에만 싣는다(아래 "코드 묶음").
 - 무작위가 들어가면 `np.random.default_rng(42)` 또는 `random_state=42`로 고정한다.
 - 블록 위에 무엇을 확인하는 코드인지 한 문장, 아래에 "출력:" 과 실제 출력(짧으면 그대로 ` ```text ` 블록, 길면 요지)을 적는다. **적은 출력은 실제 실행 결과와 숫자가 같아야 한다.**
 - 블록 하나는 30줄 이내. 챕터당 3~6개.
 - 실행 확인: `python3 scripts/run_code.py chNN` (결과가 `_workspace/qa/code/chNN.txt`에 남는다). 통과한 뒤 원고 맨 끝에 `<!-- verified: ... -->` 주석을 남긴다.
 - 손계산 상자의 숫자는 반드시 코드(원고에 싣지 않는 임시 스크립트여도 된다)로 검산한다. 손계산과 코드가 다르면 원고를 고친다.
+
+### 코드 묶음 (부록 C 전용)
+
+Keras 코드와 같은 일을 하는 PyTorch 코드를 나란히 놓을 때 쓴다. 지금은 `_workspace/pages/pytorch.md` 에서만 쓴다.
+
+````markdown
+:::pair 묶음 제목
+```keras
+(Keras 코드)
+```
+```pytorch
+(PyTorch 코드)
+```
+- 두 코드의 차이를 설명하는 글(목록이나 문단, 수식 가능). 없어도 된다.
+:::
+````
+
+- 두 코드 블록의 순서는 keras, pytorch 로 고정이고 둘 다 있어야 한다. 제목은 한 줄, 강조 표시 없이 쓴다.
+- 코드는 프레임워크별로 한 이름공간에서 위에서부터 차례로 실행되므로 앞 묶음의 변수를 뒤에서 쓸 수 있다. 파일을 저장하는 예제는 현재 폴더에 상대 경로로 쓴다(검증할 때 임시 폴더에서 실행된다).
+- 한 묶음의 두 코드는 같은 데이터와 같은 구조로 같은 일을 해야 한다. 한쪽에만 있는 단계는 주석으로 왜 필요한지 적는다.
+- 두 프레임워크는 초깃값과 난수가 달라 손실·정확도 숫자가 같지 않다. 본문에 그런 숫자를 "같다"고 쓰지 않는다. 파라미터 수처럼 정확히 정해지는 값만 숫자로 적는다.
+- 고친 뒤 `python3 scripts/run_pairs.py` 로 실행해 확인한다(tensorflow 와 torch 가 필요하다: `pip install -r requirements-verify.txt`).
 
 ## 3. 도해
 

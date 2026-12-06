@@ -190,6 +190,20 @@ def main() -> None:
                 errs.append(f"{k}: 부록 원고 없음")
             else:
                 check_text(k, (S.PAGES / f"{k}.md").read_text(encoding="utf-8"), errs)
+        log = S.WS / "qa" / "code" / "pytorch.txt"
+        if (S.PAGES / "pytorch.md").exists() and (not log.exists() or "모두 통과" not in log.read_text(encoding="utf-8").split("\n")[0]):
+            errs.append("pytorch: scripts/run_pairs.py 통과 기록 없음")
+        if (S.PAGES / "pytorch.md").exists():
+            ptext = (S.PAGES / "pytorch.md").read_text(encoding="utf-8")
+            n_pairs = len(S.PAIR_RE.findall(ptext))
+            if n_pairs != len(re.findall(r"^:::pair", ptext, re.M)) or n_pairs == 0:
+                errs.append("pytorch: :::pair 묶음의 형식이 맞지 않는 곳이 있음(keras, pytorch 순서의 코드 블록 두 개와 닫는 :::)")
+            if log.exists() and f"묶음 {n_pairs}개" not in log.read_text(encoding="utf-8").split("\n")[0]:
+                errs.append("pytorch: 실행 기록의 묶음 수가 원고와 다름 — scripts/run_pairs.py 를 다시 실행")
+        for k in S.CHAPTER_KEYS:   # 챕터 본문에는 Keras·PyTorch 코드를 싣지 않는다
+            src = S.CHAPTERS / f"{k}.md"
+            if src.exists() and re.search(r"^```(keras|pytorch)|^\s*import (torch|tensorflow)|^\s*from (torch|tensorflow)", src.read_text(encoding="utf-8"), re.M):
+                errs.append(f"{k}: Keras·PyTorch 코드는 부록 C에만 싣는다")
         errs += check_site()
     if errs:
         print(f"오류 {len(errs)}건")

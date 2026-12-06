@@ -24,7 +24,7 @@ dl4aice가 한 챕터로 줄인 전처리·머신러닝, 범위 밖으로 둔 �
 | V. 딥러닝으로 넘어가기 | Ch11 선형 모델에서 신경망으로 | Ch03, Ch04 |
 | VI. 딥러닝 이론 | Ch12 층이 여럿인 신경망의 역전파 · Ch13 신경망을 학습시키는 최적화 · Ch14 신경망의 과적합 대응 | Ch03~Ch06 |
 
-그 밖에 종합 이론 점검 2회와 딥러닝 이론 점검 1회(회당 20문항), 부록(수식과 기호 정리, 용어집)이 있습니다.
+그 밖에 종합 이론 점검 2회와 딥러닝 이론 점검 1회(회당 20문항), 부록(수식과 기호 정리, 용어집, Keras 코드와 PyTorch 코드 대응)이 있습니다.
 
 ## 그룹 스터디
 
@@ -46,6 +46,7 @@ dl4aice가 한 챕터로 줄인 전처리·머신러닝, 범위 밖으로 둔 �
 npm install
 pip install -r requirements.txt
 python3 scripts/run_code.py --all
+python3 scripts/run_pairs.py        # 선택: 부록 C의 Keras·PyTorch 코드 실행 확인 (먼저 pip install -r requirements-verify.txt)
 python3 scripts/build.py
 python3 scripts/check.py
 node scripts/e2e.js

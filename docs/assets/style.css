@@ -392,6 +392,28 @@ pre { overflow-x: auto; }
 .side__list--weeks li:not(:first-child) .side__link { justify-content: center; padding: 0.35rem 0.1rem; font-size: 0.74rem; white-space: nowrap; letter-spacing: -0.02em; border: 1px solid var(--border); }
 .side__list--weeks .side__mark { display: none; }
 
+/* ---------- Keras·PyTorch 코드 묶음 (부록 C) ---------- */
+.pairbar { position: sticky; top: calc(var(--bar) + 0.5rem); z-index: 6; display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem; margin: 0 auto 1.5rem; padding: 0.45rem 0.6rem; background: var(--surface); border: 1px solid var(--border-strong); border-radius: 999px; box-shadow: var(--shadow); font-size: 0.86rem; }
+.pairbar__label { padding: 0 0.5rem; color: var(--muted); font-weight: 700; }
+.pairbar button { min-height: 2.2rem; padding: 0.25rem 0.9rem; border: 1px solid transparent; border-radius: 999px; background: none; color: var(--fg); font: inherit; cursor: pointer; transition: background var(--ease), color var(--ease); }
+.pairbar button:hover { background: var(--surface-2); }
+.pairbar button[aria-pressed="true"] { background: var(--link); color: var(--on-solid); font-weight: 700; }
+.has-pairs .content > * { max-width: 68rem; }
+.has-pairs .prose > p, .has-pairs .prose > ul, .has-pairs .prose > h2, .has-pairs .prose > table, .has-pairs .chapter-head { max-width: var(--measure); }
+.pair { margin: 1.8rem 0 2.2rem; padding: 1rem 1.1rem 1.1rem; background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius); }
+.pair__title { margin: 0 0 0.8rem; font-family: var(--font-serif); font-size: 1.08rem; font-weight: 700; color: var(--fg-strong); }
+.pair__cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; align-items: start; }
+.pair__col { min-width: 0; }
+.pair__fw { margin: 0 0 0.4rem; font-size: 0.82rem; color: var(--muted); }
+.pair__col .code { margin: 0; }
+.pair__col .code pre { font-size: 0.8rem; }
+.pair__note { margin-top: 0.9rem; font-size: 0.94rem; }
+.pair__note > :first-child { margin-top: 0; }
+.pair__note > :last-child { margin-bottom: 0; }
+[data-fwview="keras"] .pair__col[data-fw="pytorch"], [data-fwview="pytorch"] .pair__col[data-fw="keras"] { display: none; }
+[data-fwview="keras"] .pair__cols, [data-fwview="pytorch"] .pair__cols { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 1000px) { .pair__cols { grid-template-columns: minmax(0, 1fr); } }
+
 /* ---------- 좁은 화면 ---------- */
 @media (max-width: 1180px) {
   .layout, .no-onpage .layout { grid-template-columns: var(--side) minmax(0, 1fr); }

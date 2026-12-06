@@ -100,6 +100,8 @@ dl4aice의 각 챕터를 읽기 전에 떠올릴 이 교재의 챕터는 다음�
 | dl4aice Ch07 평가와 예측 | Ch10 |
 | dl4aice Ch08 문제 유형별 완성 코드 | Ch07, Ch10, Ch11, Ch13, Ch14 |
 
+시험 뒤에 PyTorch를 쓸 계획이 있는 구성원은 [부록 C](pytorch.html)에서 Keras 코드와 PyTorch 코드를 나란히 볼 수 있습니다. 시험 범위가 아니므로 모임에서 다루지 않고 각자 참고합니다.
+
 dl4aice에는 자체 스터디 발표 자료가 있습니다. [dl4aice 스터디 발표 자료](https://newids.github.io/dl4aice/study/)의 주차 구성과 아래 제안이 다르면 그쪽을 따릅니다. 이 교재를 마친 그룹이 쓸 수 있는 진행 제안은 다음과 같습니다.
 
 | 모임 | dl4aice 범위 | 모임 전에 이 교재에서 다시 볼 곳 |
