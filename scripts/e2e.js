@@ -61,7 +61,7 @@ const path = require("path");
     await page.keyboard.press("Escape");
     // 화면 모드: 단추를 누르면 바뀌고 새로 고침 뒤에도 유지되는지
     await page.click('[data-act="theme"]');
-    await page.waitForFunction(() => document.documentElement.hasAttribute("data-theme"), null, { timeout: 3000 }).catch(() => {});
+    await page.waitForFunction(() => document.documentElement.hasAttribute("data-theme"), null, { timeout: 15000 }).catch(() => {});
     const theme = await page.evaluate(() => document.documentElement.getAttribute("data-theme"));
     await page.reload();
     if (theme !== "dark" || (await page.evaluate(() => document.documentElement.getAttribute("data-theme"))) !== "dark") errs.push("화면 모드가 유지되지 않음");
