@@ -48,6 +48,7 @@ EXTRAS = STUDY + [
     ("exam03", "딥러닝 이론 점검", "exam"),
     ("formulas", "부록 A. 수식과 기호 정리", "page"),
     ("glossary", "부록 B. 용어집", "page"),
+    ("pytorch", "부록 C. Keras 코드와 PyTorch 코드 대응", "page"),
 ]
 
 CALLOUTS = {
@@ -63,6 +64,7 @@ QUIZ_TYPES = {"객관식": "mc", "계산": "num", "서술": "open"}
 FENCE_RE = re.compile(r"(^```.*?^```[ \t]*$)", re.S | re.M)
 DIAGRAM_RE = re.compile(r"<!--\s*DIAGRAM:\s*([\w-]+)\s*\|\s*(.+?)\s*-->")
 CALLOUT_OPEN_RE = re.compile(r"^:::(\w+)[ \t]*(.*)$")
+PAIR_RE = re.compile(r"^:::pair[ \t]*([^\n]*)\n```keras[ \t]*\n(.*?)^```[ \t]*\n+```pytorch[ \t]*\n(.*?)^```[ \t]*\n(.*?)^:::[ \t]*$", re.S | re.M)
 PY_BLOCK_RE = re.compile(r"^```python[ \t]*\n(.*?)^```[ \t]*$", re.S | re.M)
 
 

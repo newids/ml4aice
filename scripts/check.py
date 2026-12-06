@@ -190,6 +190,9 @@ def main() -> None:
                 errs.append(f"{k}: 부록 원고 없음")
             else:
                 check_text(k, (S.PAGES / f"{k}.md").read_text(encoding="utf-8"), errs)
+        log = S.WS / "qa" / "code" / "pytorch.txt"
+        if (S.PAGES / "pytorch.md").exists() and (not log.exists() or "모두 통과" not in log.read_text(encoding="utf-8").split("\n")[0]):
+            errs.append("pytorch: scripts/run_pairs.py 통과 기록 없음")
         errs += check_site()
     if errs:
         print(f"오류 {len(errs)}건")
