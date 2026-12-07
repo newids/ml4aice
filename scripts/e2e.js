@@ -97,6 +97,27 @@ const path = require("path");
       await page.keyboard.press("Escape");
       if (await page.$(".lightbox")) errs.push("도해 크게 보기가 닫히지 않음");
     }
+    // 코드 블록: 꼬리표와 복사 단추가 블록마다 있고, 누르면 그 블록의 글이 복사되는지
+    const codeInfo = await page.evaluate(() => ({
+      boxes: document.querySelectorAll(".code[data-lang]").length,
+      bars: document.querySelectorAll(".code[data-lang] > .code__bar .code__copy").length,
+      untagged: document.querySelectorAll(".code:not([data-lang])").length,
+    }));
+    if (codeInfo.boxes !== codeInfo.bars) errs.push(`복사 단추 ${codeInfo.bars}/${codeInfo.boxes}`);
+    if (codeInfo.untagged) errs.push("종류 표시가 없는 코드 블록 " + codeInfo.untagged);
+    if (codeInfo.boxes) {
+      const copied = await page.evaluate(async () => {
+        const box = document.querySelector(".code[data-lang]");
+        let got = null;
+        document.addEventListener("copy", () => { got = document.activeElement && document.activeElement.value; }, { once: true });
+        const orig = navigator.clipboard && navigator.clipboard.writeText;
+        if (orig) navigator.clipboard.writeText = (t) => { got = t; return Promise.resolve(); };
+        box.querySelector(".code__copy").click();
+        await new Promise((r) => setTimeout(r, 200));
+        return { same: got === box.querySelector("pre").textContent.replace(/\n$/, ""), label: box.querySelector(".code__copytext").textContent };
+      });
+      if (!copied.same || copied.label !== "복사됨") errs.push("코드 복사가 동작하지 않음 (" + copied.label + ")");
+    }
     // 부록 C: 보기 단추가 한쪽 코드만 남기고, 새로 고침 뒤에도 유지되는지
     if (await page.$(".pair")) {
       await page.evaluate(() => document.querySelector('.pairbar [data-view="pytorch"]').click());
