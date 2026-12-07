@@ -45,6 +45,7 @@
   --aurora-2: rgba(13, 148, 136, 0.14);
   --aurora-3: rgba(219, 39, 119, 0.10);
   --dot: rgba(4, 120, 87, 0.13);
+  --img-dim: 1;
 
   --font-sans: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
   --font-serif: "Noto Serif KR", "AppleMyungjo", "Batang", serif;
@@ -61,24 +62,26 @@
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #08130e; --surface: #0f1d16; --surface-2: #162a20; --fg: #d9e8df; --fg-strong: #f0f7f3; --muted: #93aa9e;
-    --border: #1e3529; --border-strong: #2d4c3c; --link: #6ee7b7; --link-soft: #0e2a20; --link-border: #1d5a45;
-    --brand: #34d399; --brand-2: #2dd4bf; --accent: #f472b6; --accent-soft: #33122a; --accent-border: #7a2457; --ok: #4ade80; --ok-soft: #0f2a1c; --ok-border: #1d5a3a;
-    --bad: #f87171; --bad-soft: #2d1518; --bad-border: #6b2a2f; --warn: #fbbf24; --warn-soft: #2a2110; --warn-border: #6b5417;
-    --on-solid: #06120c; --code-bg: #060f0b; --inline-code: #173024; --topbar: rgba(8, 19, 14, 0.86);
-    --shadow: 0 14px 34px -16px rgba(0, 0, 0, 0.75); --shadow-brand: 0 16px 36px -18px rgba(52, 211, 153, 0.35);
-    --aurora-1: rgba(52, 211, 153, 0.22); --aurora-2: rgba(45, 212, 191, 0.16); --aurora-3: rgba(244, 114, 182, 0.12); --dot: rgba(110, 231, 183, 0.14);
+    --bg: #030806; --surface: #08110d; --surface-2: #0d1a14; --fg: #cfdfd6; --fg-strong: #e8f1ec; --muted: #8aa095;
+    --border: #15261d; --border-strong: #223a2e; --link: #5fd9a9; --link-soft: #0a1f18; --link-border: #174836;
+    --brand: #2fbf8b; --brand-2: #27b8a6; --accent: #e868a7; --accent-soft: #260d1f; --accent-border: #5e1c43; --ok: #43c873; --ok-soft: #0a1f15; --ok-border: #17472f;
+    --bad: #ef6b6b; --bad-soft: #210f11; --bad-border: #552227; --warn: #e5ae22; --warn-soft: #1f180b; --warn-border: #544213;
+    --on-solid: #030806; --code-bg: #020604; --inline-code: #10231a; --topbar: rgba(3, 8, 6, 0.88);
+    --shadow: 0 14px 34px -16px rgba(0, 0, 0, 0.85); --shadow-brand: 0 16px 36px -18px rgba(47, 191, 139, 0.28);
+    --aurora-1: rgba(47, 191, 139, 0.14); --aurora-2: rgba(39, 184, 166, 0.10); --aurora-3: rgba(232, 104, 167, 0.08); --dot: rgba(95, 217, 169, 0.10);
+    --img-dim: 0.86;
   }
 }
 :root[data-theme="dark"] {
     color-scheme: dark;
-    --bg: #08130e; --surface: #0f1d16; --surface-2: #162a20; --fg: #d9e8df; --fg-strong: #f0f7f3; --muted: #93aa9e;
-    --border: #1e3529; --border-strong: #2d4c3c; --link: #6ee7b7; --link-soft: #0e2a20; --link-border: #1d5a45;
-    --brand: #34d399; --brand-2: #2dd4bf; --accent: #f472b6; --accent-soft: #33122a; --accent-border: #7a2457; --ok: #4ade80; --ok-soft: #0f2a1c; --ok-border: #1d5a3a;
-    --bad: #f87171; --bad-soft: #2d1518; --bad-border: #6b2a2f; --warn: #fbbf24; --warn-soft: #2a2110; --warn-border: #6b5417;
-    --on-solid: #06120c; --code-bg: #060f0b; --inline-code: #173024; --topbar: rgba(8, 19, 14, 0.86);
-    --shadow: 0 14px 34px -16px rgba(0, 0, 0, 0.75); --shadow-brand: 0 16px 36px -18px rgba(52, 211, 153, 0.35);
-    --aurora-1: rgba(52, 211, 153, 0.22); --aurora-2: rgba(45, 212, 191, 0.16); --aurora-3: rgba(244, 114, 182, 0.12); --dot: rgba(110, 231, 183, 0.14);
+    --bg: #030806; --surface: #08110d; --surface-2: #0d1a14; --fg: #cfdfd6; --fg-strong: #e8f1ec; --muted: #8aa095;
+    --border: #15261d; --border-strong: #223a2e; --link: #5fd9a9; --link-soft: #0a1f18; --link-border: #174836;
+    --brand: #2fbf8b; --brand-2: #27b8a6; --accent: #e868a7; --accent-soft: #260d1f; --accent-border: #5e1c43; --ok: #43c873; --ok-soft: #0a1f15; --ok-border: #17472f;
+    --bad: #ef6b6b; --bad-soft: #210f11; --bad-border: #552227; --warn: #e5ae22; --warn-soft: #1f180b; --warn-border: #544213;
+    --on-solid: #030806; --code-bg: #020604; --inline-code: #10231a; --topbar: rgba(3, 8, 6, 0.88);
+    --shadow: 0 14px 34px -16px rgba(0, 0, 0, 0.85); --shadow-brand: 0 16px 36px -18px rgba(47, 191, 139, 0.28);
+    --aurora-1: rgba(47, 191, 139, 0.14); --aurora-2: rgba(39, 184, 166, 0.10); --aurora-3: rgba(232, 104, 167, 0.08); --dot: rgba(95, 217, 169, 0.10);
+    --img-dim: 0.86;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -203,7 +206,7 @@ h1 { margin: 0.3rem 0 1.2rem; font-size: clamp(1.75rem, 4vw, 2.45rem); line-heig
 .math-block .katex-display { margin: 0; }
 
 .diagram { margin: 2rem 0; padding: 0; }
-.diagram img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; }
+.diagram img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius); background: #fff; filter: brightness(var(--img-dim)); }
 .diagram figcaption { margin-top: 0.6rem; font-size: 0.88rem; color: var(--muted); text-align: center; }
 .fig-no { font-weight: 700; color: var(--fg-strong); margin-right: 0.3rem; }
 .diagram--missing { padding: 2rem; text-align: center; border: 1px dashed var(--border-strong); border-radius: var(--radius); color: var(--muted); }
@@ -358,8 +361,11 @@ pre { overflow-x: auto; }
 /* 도해 크게 보기 */
 .diagram img { cursor: zoom-in; transition: box-shadow var(--ease), transform var(--ease); }
 .diagram img:hover { box-shadow: var(--shadow-brand); transform: translateY(-2px); }
-.lightbox { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: clamp(0.5rem, 3vw, 2.5rem); background: rgba(4, 20, 14, 0.78); backdrop-filter: blur(4px); cursor: zoom-out; animation: fade 200ms ease-out; }
-.lightbox img { max-width: 100%; max-height: 92vh; border-radius: var(--radius); background: #fff; box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.7); animation: zoomIn 280ms var(--ease-out); }
+.lightbox { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: clamp(0.25rem, 1.2vw, 1rem); background: rgba(2, 8, 5, 0.92); backdrop-filter: blur(4px); cursor: zoom-out; animation: fade 200ms ease-out; }
+/* 그림을 화면에 가득 차게 키운다. 가로세로 비율은 유지하고(object-fit: contain) 남는 쪽은 배경이 채운다. */
+.lightbox img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: contain; border-radius: 6px; filter: brightness(var(--img-dim)); animation: zoomIn 280ms var(--ease-out); }
+.lightbox__close { position: fixed; top: 0.75rem; right: 0.75rem; z-index: 71; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 50%; background: rgba(2, 8, 5, 0.7); color: #fff; cursor: pointer; }
+.lightbox__close:hover { background: rgba(2, 8, 5, 0.95); }
 @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes zoomIn { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: none; } }
 

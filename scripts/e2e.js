@@ -84,6 +84,15 @@ const path = require("path");
     if (await page.$(".diagram img")) {
       await page.evaluate(() => document.querySelector(".diagram img").click());
       if (!(await page.$(".lightbox"))) errs.push("도해 크게 보기가 열리지 않음");
+      // 크게 본 그림이 화면의 가로나 세로 중 한쪽을 거의 다 채우는지
+      const fill = await page.evaluate(() => {
+        const img = document.querySelector(".lightbox img");
+        if (!img || !img.naturalWidth) return 1;
+        const r = img.getBoundingClientRect(), ratio = img.naturalWidth / img.naturalHeight;
+        const w = Math.min(r.width, r.height * ratio), h = w / ratio;   // contain 으로 실제 그려지는 크기
+        return Math.max(w / window.innerWidth, h / window.innerHeight);
+      });
+      if (fill < 0.93) errs.push("크게 본 그림이 화면을 채우지 않음 (" + fill.toFixed(2) + ")");
       await page.keyboard.press("Escape");
       if (await page.$(".lightbox")) errs.push("도해 크게 보기가 닫히지 않음");
     }
