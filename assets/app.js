@@ -148,7 +148,16 @@
         : window.matchMedia("(prefers-color-scheme: dark)").matches;
       var next = dark ? "light" : "dark";
       function apply() { root.setAttribute("data-theme", next); }
-      if (document.startViewTransition && !REDUCED) document.startViewTransition(apply); else apply();
+      // 전환 효과가 건너뛰어지거나 실패해도 화면 모드는 반드시 바뀌게 한다(apply 는 여러 번 불러도 결과가 같다)
+      if (document.startViewTransition && !REDUCED) {
+        try {
+          var t = document.startViewTransition(apply);
+          if (t && t.ready && t.ready.catch) t.ready.catch(apply);
+        } catch (e) { apply(); }
+        setTimeout(apply, 400);
+      } else {
+        apply();
+      }
       try { localStorage.setItem("ml4aice:theme", next); } catch (e) { /* 저장 불가 환경 */ }
     });
   }

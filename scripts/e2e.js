@@ -88,7 +88,8 @@ const path = require("path");
       const fill = await page.evaluate(() => {
         const img = document.querySelector(".lightbox img");
         if (!img || !img.naturalWidth) return 1;
-        const r = img.getBoundingClientRect(), ratio = img.naturalWidth / img.naturalHeight;
+        // 나타나는 효과(확대) 도중에도 같은 값이 나오도록 배치 크기(offset)로 잰다
+        const r = { width: img.offsetWidth, height: img.offsetHeight }, ratio = img.naturalWidth / img.naturalHeight;
         const w = Math.min(r.width, r.height * ratio), h = w / ratio;   // contain 으로 실제 그려지는 크기
         return Math.max(w / window.innerWidth, h / window.innerHeight);
       });

@@ -84,7 +84,7 @@
 <tr>
 <td>결정계수</td>
 <td>coefficient of determination, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>R</mi><mn>2</mn></msup></mrow><annotation encoding="application/x-tex">R^2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8141em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.8141em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight">2</span></span></span></span></span></span></span></span></span></span></span></td>
-<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> 에서 모델의 잔차 제곱합을 정답을 평균으로 예측했을 때의 오차 제곱합으로 나눈 값을 뺀 지표입니다. 평균으로 찍는 모델보다 못하면 0 이하가 됩니다.</td>
+<td><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn></mrow><annotation encoding="application/x-tex">1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span> 에서 모델의 잔차 제곱합을 정답을 평균으로 예측했을 때의 오차 제곱합으로 나눈 값을 뺀 지표입니다. 평균으로 예측하는 모델보다 못하면 0 이하가 됩니다.</td>
 <td><a href="ch10.html">10.8절</a></td>
 </tr>
 <tr>
@@ -188,7 +188,7 @@
 <tr>
 <td>대칭</td>
 <td>symmetry</td>
-<td>같은 층의 노드들이 같은 가중치로 시작하면 기울기도 같아서 갱신 뒤에도 계속 같은 값으로 머무는 성질입니다. 무작위로 시작해서 깹니다.</td>
+<td>같은 층의 노드들이 같은 가중치로 시작하면 기울기도 같아서 갱신 뒤에도 계속 같은 값으로 머무는 성질입니다. 무작위 값으로 시작하면 이 상태를 피할 수 있습니다.</td>
 <td><a href="ch13.html">13.2절</a></td>
 </tr>
 <tr>
@@ -503,7 +503,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <tr>
 <td>앙상블</td>
 <td>ensemble</td>
-<td>모델 여러 개를 묶어 쓰는 방식입니다. 서로 다른 데이터로 만든 모델의 예측을 평균해 흔들림을 줄입니다.</td>
+<td>모델 여러 개를 묶어 쓰는 방식입니다. 서로 다른 데이터로 만든 모델의 예측을 평균해 예측값의 변동을 줄입니다.</td>
 <td><a href="ch08.html">8.6절</a></td>
 </tr>
 <tr>
@@ -557,7 +557,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <tr>
 <td>이상치</td>
 <td>outlier</td>
-<td>나머지 값에서 유난히 멀리 떨어진 값입니다. 평균은 크게 끌리지만 중앙값은 적게 움직입니다.</td>
+<td>나머지 값에서 유난히 멀리 떨어진 값입니다. 평균은 크게 달라지지만 중앙값은 조금만 달라집니다.</td>
 <td><a href="ch03.html">3.1절</a></td>
 </tr>
 <tr>
@@ -654,7 +654,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <tr>
 <td>조화평균</td>
 <td>harmonic mean</td>
-<td>역수의 평균의 역수입니다. 정밀도 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span></span></span></span> 와 재현율 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span></span></span></span> 의 조화평균이 F1 점수 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>P</mi><mi>R</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>P</mi><mo>+</mo><mi>R</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2PR/(P+R)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.00773em;">PR</span><span class="mord">/</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="mclose">)</span></span></span></span> 이며, 작은 값 쪽으로 끌려갑니다.</td>
+<td>역수의 평균의 역수입니다. 정밀도 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>P</mi></mrow><annotation encoding="application/x-tex">P</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span></span></span></span> 와 재현율 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>R</mi></mrow><annotation encoding="application/x-tex">R</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6833em;"></span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span></span></span></span> 의 조화평균이 F1 점수 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>2</mn><mi>P</mi><mi>R</mi><mi mathvariant="normal">/</mi><mo stretchy="false">(</mo><mi>P</mi><mo>+</mo><mi>R</mi><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">2PR/(P+R)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">2</span><span class="mord mathnormal" style="margin-right:0.00773em;">PR</span><span class="mord">/</span><span class="mopen">(</span><span class="mord mathnormal" style="margin-right:0.13889em;">P</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.00773em;">R</span><span class="mclose">)</span></span></span></span> 이며, 작은 값에 가깝게 나옵니다.</td>
 <td><a href="ch10.html">10.5절</a></td>
 </tr>
 <tr>
@@ -728,7 +728,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <tr>
 <td>Keras</td>
 <td>Keras</td>
-<td>TensorFlow에 들어 있는 딥러닝 라이브러리로, AICE Associate 시험에서 모델을 만들고 학습시킬 때 씁니다. <code>compile</code> 과 <code>fit</code> 이 학습 반복을 대신 실행합니다. 이 교재는 Keras 코드를 다루지 않고 그 코드가 하는 계산을 설명합니다.</td>
+<td>TensorFlow에 들어 있는 딥러닝 라이브러리로, AICE Associate 시험에서 모델을 만들고 학습시킬 때 씁니다. <code>compile</code> 과 <code>fit</code> 이 학습 반복을 대신 실행합니다. 이 교재의 챕터 본문은 Keras 코드를 싣지 않고 그 코드가 하는 계산을 설명하며, 코드는 부록 C에서 PyTorch 코드와 나란히 보여 줍니다.</td>
 <td><a href="pytorch.html">부록 C</a></td>
 </tr>
 <tr>
@@ -917,7 +917,7 @@ M834 80h400000v40h-400000z"/></svg></span></span></span><span class="vlist-s">�
 <tr>
 <td>확률적 경사하강법</td>
 <td>stochastic gradient descent, SGD</td>
-<td>갱신 한 번에 표본 한 개로 기울기를 계산하는 방법입니다. 갱신은 빠르지만 경로가 심하게 흔들립니다.</td>
+<td>갱신 한 번에 표본 한 개로 기울기를 계산하는 방법입니다. 갱신은 빠르지만 경로가 불규칙합니다.</td>
 <td><a href="ch06.html">6.5절</a></td>
 </tr>
 <tr>
