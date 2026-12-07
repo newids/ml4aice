@@ -148,7 +148,16 @@
         : window.matchMedia("(prefers-color-scheme: dark)").matches;
       var next = dark ? "light" : "dark";
       function apply() { root.setAttribute("data-theme", next); }
-      if (document.startViewTransition && !REDUCED) document.startViewTransition(apply); else apply();
+      // 전환 효과가 건너뛰어지거나 실패해도 화면 모드는 반드시 바뀌게 한다(apply 는 여러 번 불러도 결과가 같다)
+      if (document.startViewTransition && !REDUCED) {
+        try {
+          var t = document.startViewTransition(apply);
+          if (t && t.ready && t.ready.catch) t.ready.catch(apply);
+        } catch (e) { apply(); }
+        setTimeout(apply, 400);
+      } else {
+        apply();
+      }
       try { localStorage.setItem("ml4aice:theme", next); } catch (e) { /* 저장 불가 환경 */ }
     });
   }
@@ -363,6 +372,12 @@
       big.src = img.currentSrc || img.src;
       big.alt = img.alt;
       box.appendChild(big);
+      var x = document.createElement("button");
+      x.type = "button";
+      x.className = "lightbox__close";
+      x.setAttribute("aria-label", "닫기");
+      x.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+      box.appendChild(x);
       box.addEventListener("click", close);
       document.body.appendChild(box);
       box.focus();
