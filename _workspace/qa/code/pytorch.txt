@@ -1,37 +1,37 @@
 # pytorch: 묶음 9개, 모두 통과 (tensorflow 2.22.0, torch 2.15.0+cu132)
 --- 1. 분리와 스케일링까지는 같고, 모델에 넣는 형태가 다르다 [keras]: OK
-(700, 20) (700,)
+X_train 모양: (700, 20) / y_train 모양: (700,)
 --- 1. 분리와 스케일링까지는 같고, 모델에 넣는 형태가 다르다 [pytorch]: OK
-torch.Size([700, 20]) torch.Size([700, 1])
+X_train_t 모양: (700, 20) / y_train_t 모양: (700, 1)
 --- 2. 층 쌓기: Dense와 Linear [keras]: OK
-3457
+파라미터 수: 3457
 --- 2. 층 쌓기: Dense와 Linear [pytorch]: OK
-3457
+파라미터 수: 3457
 --- 3. compile과 fit, 그리고 직접 쓰는 학습 반복문 [keras]: OK
-0.365 0.491
+마지막 epoch의 학습 손실 0.396, 검증 손실 0.454
 --- 3. compile과 fit, 그리고 직접 쓰는 학습 반복문 [pytorch]: OK
-0.47 0.498
+마지막 미니배치의 학습 손실 0.470, 검증 손실 0.498
 --- 4. evaluate, predict와 그에 해당하는 코드 [keras]: OK
-0.81 [1 1 1 0 0]
+테스트 정확도 0.807 / 앞 5개 예측 [1 1 0 1 0]
 --- 4. evaluate, predict와 그에 해당하는 코드 [pytorch]: OK
-0.813 [1 1 1 1 0]
+테스트 정확도 0.813 / 앞 5개 예측 [1 1 1 1 0]
 --- 5. 다중분류: softmax와 CrossEntropyLoss [keras]: OK
-(300, 3) [2 2 2 1 2]
+예측 모양: (300, 3) / 앞 5개 예측 클래스: [0 1 1 0 1]
 --- 5. 다중분류: softmax와 CrossEntropyLoss [pytorch]: OK
-torch.Size([300, 3]) [0 1 0 1 0]
+출력 모양: (300, 3) / 앞 5개 예측 클래스: [0 1 0 1 0]
 --- 6. 회귀: 출력 1개, 활성화 없음 [keras]: OK
-(200,)
+예측 모양: (200,)
 --- 6. 회귀: 출력 1개, 활성화 없음 [pytorch]: OK
-(200,)
+예측 모양: (200,)
 --- 7. Dropout, BatchNormalization과 학습·예측 모드 [keras]: OK
-1665
+Param # 합계: 1665
 --- 7. Dropout, BatchNormalization과 학습·예측 모드 [pytorch]: OK
-1537 128
+학습되는 파라미터: 1537 / 학습되지 않는 이동평균·이동분산: 128
 --- 8. EarlyStopping과 ModelCheckpoint [keras]: OK
-True
+학습한 epoch 수: 64 (최대 100)
 --- 8. EarlyStopping과 ModelCheckpoint [pytorch]: OK
-True
+학습한 epoch 수: 69 (최대 100)
 --- 9. 저장한 모델 불러오기 [keras]: OK
-True
+불러온 모델의 예측이 원래 모델과 같은가: True
 --- 9. 저장한 모델 불러오기 [pytorch]: OK
-True
+불러온 모델의 예측이 원래 모델과 같은가: True

@@ -90,12 +90,23 @@ def loosen_lists(text: str) -> str:
     return "".join(out)
 
 
+FENCE_OPEN_RE = re.compile(r"^```(\w+)[ \t]*$", re.M)
+
+
 def md(text: str) -> str:
-    return markdown.markdown(
-        loosen_lists(text),
+    # 코드 블록마다 종류(python, text 등)를 표시해 둔다. 화면에서 "출력" 꼬리표와 복사 단추가 이 값을 쓴다.
+    chunks = S.FENCE_RE.split(loosen_lists(text))
+    for i in range(1, len(chunks), 2):
+        m = FENCE_OPEN_RE.match(chunks[i])
+        if m:
+            chunks[i] = f"@@CODELANG{m.group(1)}@@\n\n{chunks[i]}"
+    out = markdown.markdown(
+        "".join(chunks),
         extensions=["fenced_code", "codehilite", "tables", "md_in_html", "toc", "sane_lists"],
         extension_configs={"codehilite": {"guess_lang": False, "css_class": "code"}, "toc": {"slugify": slug}},
     )
+    out = re.sub(r'<p>@@CODELANG(\w+)@@</p>\s*<div class="code">', r'<div class="code" data-lang="\1">', out)
+    return re.sub(r"<p>@@CODELANG\w+@@</p>\s*|@@CODELANG\w+@@\s*", "", out)
 
 
 def md_inline(text: str) -> str:
@@ -145,8 +156,9 @@ def figures(text: str, chapter_no: str | None) -> str:
     return S.DIAGRAM_RE.sub(repl, text)
 
 
-def code_html(code: str) -> str:
-    return highlight(code.rstrip("\n") + "\n", PythonLexer(), HtmlFormatter(cssclass="code"))
+def code_html(code: str, lang: str = "python") -> str:
+    out = highlight(code.rstrip("\n") + "\n", PythonLexer(), HtmlFormatter(cssclass="code"))
+    return out.replace('<div class="code">', f'<div class="code" data-lang="{lang}">', 1)
 
 
 def render_body(text: str, math: Math, chapter_no: str | None = None) -> str:
@@ -157,8 +169,8 @@ def render_body(text: str, math: Math, chapter_no: str | None = None) -> str:
         title, keras, torch_code, note = m.group(1).strip(), m.group(2), m.group(3), m.group(4).strip()
         pairs.append(
             f'<section class="pair"><p class="pair__title">{html.escape(title, quote=False)}</p><div class="pair__cols">'
-            f'<div class="pair__col" data-fw="keras"><p class="pair__fw"><span class="badge badge--note">Keras</span> 시험에서 쓰는 코드</p>{code_html(keras)}</div>'
-            f'<div class="pair__col" data-fw="pytorch"><p class="pair__fw"><span class="badge badge--key">PyTorch</span> 같은 일을 하는 코드</p>{code_html(torch_code)}</div>'
+            f'<div class="pair__col" data-fw="keras"><p class="pair__fw"><span class="badge badge--note">Keras</span> 시험에서 쓰는 코드</p>{code_html(keras, 'keras')}</div>'
+            f'<div class="pair__col" data-fw="pytorch"><p class="pair__fw"><span class="badge badge--key">PyTorch</span> 같은 일을 하는 코드</p>{code_html(torch_code, 'pytorch')}</div>'
             f'</div>' + (f'<div class="pair__note">{md(math.protect(note))}</div>' if note else "") + "</section>")
         return f"\n\n@@PAIR{len(pairs) - 1}@@\n\n"
 

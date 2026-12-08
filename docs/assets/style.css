@@ -420,6 +420,24 @@ pre { overflow-x: auto; }
 [data-fwview="keras"] .pair__cols, [data-fwview="pytorch"] .pair__cols { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 1000px) { .pair__cols { grid-template-columns: minmax(0, 1fr); } }
 
+/* ---------- 코드 블록의 꼬리표와 복사 단추 ---------- */
+.code { position: relative; }
+.code[data-lang] pre { padding-top: 2.6rem; }
+/* 코드가 가로로 길어 옆으로 밀어도 꼬리표와 단추는 보이는 영역의 오른쪽 위에 남는다(sticky + 높이 0) */
+.code__bar { position: sticky; left: 0; z-index: 1; width: 100%; height: 0; padding: 0.45rem 0.5rem 0; display: flex; justify-content: flex-end; align-items: flex-start; gap: 0.4rem; }
+.code__lang { padding: 0.1rem 0.55rem; border: 1px solid rgba(226, 239, 232, 0.28); border-radius: 999px; font-family: var(--font-sans); font-size: 0.72rem; font-weight: 700; color: rgba(226, 239, 232, 0.85); }
+.code__copy {
+  display: inline-flex; align-items: center; gap: 0.3rem; min-height: 1.9rem; padding: 0.15rem 0.6rem;
+  border: 1px solid rgba(226, 239, 232, 0.28); border-radius: 999px; background: rgba(226, 239, 232, 0.08); color: rgba(226, 239, 232, 0.9);
+  font-family: var(--font-sans); font-size: 0.74rem; cursor: pointer; transition: background var(--ease), border-color var(--ease);
+}
+.code__copy:hover { background: rgba(226, 239, 232, 0.18); border-color: rgba(226, 239, 232, 0.55); }
+.code__copy.is-done { border-color: var(--brand); color: #fff; }
+/* 출력 블록은 코드와 구분되도록 바탕을 조금 다르게 하고 전체 테두리를 점선으로 둔다 */
+.code[data-lang="text"] { background: color-mix(in srgb, var(--code-bg) 88%, var(--brand)); border-style: dashed; border-color: var(--border-strong); }
+@media (max-width: 640px) { .code__copy { min-height: 2.4rem; padding: 0.2rem 0.75rem; } }
+@media print { .code__bar { display: none; } .code[data-lang] pre { padding-top: 1rem; } }
+
 /* ---------- 좁은 화면 ---------- */
 @media (max-width: 1180px) {
   .layout, .no-onpage .layout { grid-template-columns: var(--side) minmax(0, 1fr); }

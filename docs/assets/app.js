@@ -421,6 +421,53 @@
     set(saved);
   }
 
+  // 코드 블록: 종류 꼬리표(코드, 출력)와 복사 단추
+  function copyText(text) {
+    function legacy() {      // clipboard API가 없거나 거부된 경우(file:// 로 연 경우, 권한이 없는 경우)
+      return new Promise(function (resolve, reject) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+        ta.remove();
+        (ok ? resolve : reject)();
+      });
+    }
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(text).catch(legacy);
+    return legacy();
+  }
+  function initCodeCopy() {
+    var names = { python: "Python", text: "출력", keras: "Keras", pytorch: "PyTorch" };
+    var icon = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+    document.querySelectorAll(".code[data-lang]").forEach(function (box) {
+      var pre = box.querySelector("pre");
+      if (!pre) return;
+      var lang = box.getAttribute("data-lang");
+      var what = lang === "text" ? "출력" : "코드";
+      var bar = document.createElement("div");
+      bar.className = "code__bar";
+      bar.innerHTML = '<span class="code__lang">' + (names[lang] || lang) + "</span>" +
+        '<button type="button" class="code__copy" aria-label="' + what + ' 복사">' + icon + '<span class="code__copytext">복사</span></button>';
+      box.insertBefore(bar, box.firstChild);
+      var btn = bar.querySelector("button"), label = bar.querySelector(".code__copytext"), timer = null;
+      btn.addEventListener("click", function () {
+        copyText(pre.textContent.replace(/\n$/, "")).then(function () {
+          label.textContent = "복사됨";
+          btn.classList.add("is-done");
+        }, function () {
+          label.textContent = "복사하지 못했습니다";
+        }).then(function () {
+          clearTimeout(timer);
+          timer = setTimeout(function () { label.textContent = "복사"; btn.classList.remove("is-done"); }, 1800);
+        });
+      });
+    });
+  }
+
   document.querySelectorAll(".quiz").forEach(initQuiz);
   initProgress();
   initTheme();
@@ -432,4 +479,5 @@
   initScrollChrome();
   initLightbox();
   initPairs();
+  initCodeCopy();
 })();

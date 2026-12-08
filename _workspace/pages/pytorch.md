@@ -8,7 +8,7 @@ AICE Associate 시험은 TensorFlow의 Keras로 답안을 작성합니다. 한�
 
 시험 답안은 Keras로 작성해야 합니다. 이 페이지의 PyTorch 코드는 시험 이후를 위한 참고 자료이며, 시험 범위가 아닙니다. 페이지 위쪽의 단추로 두 코드를 나란히 보거나 한쪽만 볼 수 있습니다.
 
-모든 코드는 실제로 실행해 확인했습니다. 위에서부터 차례로 실행하는 것을 전제로 하므로, 뒤의 코드는 앞에서 만든 변수를 그대로 씁니다. 두 프레임워크는 가중치의 초깃값과 난수가 서로 달라서 손실과 정확도의 숫자는 같지 않고 비슷한 수준으로 나옵니다.
+모든 코드는 실제로 실행해 확인했습니다. 코드 블록 오른쪽 위의 단추로 코드를 복사할 수 있습니다. 위에서부터 차례로 실행하는 것을 전제로 하므로, 뒤의 코드는 앞에서 만든 변수를 그대로 씁니다. 두 프레임워크는 가중치의 초깃값과 난수가 서로 달라서 손실과 정확도의 숫자는 같지 않고 비슷한 수준으로 나옵니다.
 
 ## 먼저 알아 둘 차이 네 가지
 
@@ -59,7 +59,7 @@ X_train = scaler.fit_transform(X_train)
 X_test = scaler.transform(X_test)
 
 # Keras는 numpy 배열을 그대로 받습니다
-print(X_train.shape, y_train.shape)
+print("X_train 모양:", X_train.shape, "/ y_train 모양:", y_train.shape)
 ```
 ```pytorch
 import numpy as np
@@ -88,7 +88,8 @@ y_test_t = torch.tensor(y_test, dtype=torch.float32).reshape(-1, 1)
 # DataLoader가 batch_size만큼 잘라서 내줍니다
 train_loader = DataLoader(TensorDataset(X_train_t, y_train_t),
                           batch_size=32, shuffle=True)
-print(X_train_t.shape, y_train_t.shape)
+print("X_train_t 모양:", tuple(X_train_t.shape),
+      "/ y_train_t 모양:", tuple(y_train_t.shape))
 ```
 - Keras의 `fit(batch_size=32)`가 하는 일(미니배치로 자르고 epoch마다 섞기)을 PyTorch에서는 `DataLoader`가 맡습니다. `fit`은 기본으로 섞지만 `DataLoader`는 `shuffle=True`를 적어야 섞습니다. 미니배치는 [Ch06](ch06.html) 6.5절에서 다뤘습니다.
 - 이진분류의 정답은 출력과 모양이 같아야 해서 `reshape(-1, 1)`로 `(N, 1)`로 맞춥니다. dl4aice Ch02 2.10에서 다룬 `(N,)`과 `(N, 1)`의 차이가 여기서도 그대로 문제가 됩니다.
@@ -110,7 +111,7 @@ model.add(Dense(64, activation='relu'))
 model.add(Dense(32, activation='relu'))
 model.add(Dense(1, activation='sigmoid'))
 
-print(model.count_params())
+print("파라미터 수:", model.count_params())
 ```
 ```pytorch
 torch.manual_seed(42)
@@ -123,9 +124,9 @@ model = nn.Sequential(
     nn.Linear(32, 1),      # 시그모이드를 넣지 않습니다
 )
 
-print(sum(p.numel() for p in model.parameters()))
+print("파라미터 수:", sum(p.numel() for p in model.parameters()))
 ```
-- 두 쪽 모두 3,457이 출력됩니다. $(20+1)\times 64 + (64+1)\times 32 + (32+1)\times 1 = 3457$ 이며, 세는 방법은 [Ch11](ch11.html) 11.6절과 같습니다.
+- 두 쪽 모두 파라미터 수 3,457이 출력됩니다. $(20+1)\times 64 + (64+1)\times 32 + (32+1)\times 1 = 3457$ 이며, 세는 방법은 [Ch11](ch11.html) 11.6절과 같습니다.
 - `Dense(64)`는 앞 층의 노드 수를 스스로 알아내지만 `nn.Linear(20, 64)`는 들어오는 수와 나가는 수를 모두 적습니다.
 - 활성화 함수는 Keras에서 층의 인자이고, PyTorch에서는 `nn.ReLU()`라는 별도의 층입니다.
 - PyTorch 모델의 마지막에 시그모이드가 없는 이유는 3절에서 설명합니다.
@@ -145,8 +146,8 @@ history = model.fit(X_train, y_train,
                     epochs=10, batch_size=32,
                     validation_split=0.2, verbose=0)
 
-print(round(history.history['loss'][-1], 3),
-      round(history.history['val_loss'][-1], 3))
+print(f"마지막 epoch의 학습 손실 {history.history['loss'][-1]:.3f}, "
+      f"검증 손실 {history.history['val_loss'][-1]:.3f}")
 ```
 ```pytorch
 loss_fn = nn.BCEWithLogitsLoss()               # 시그모이드 + 이진 교차 엔트로피
@@ -171,7 +172,8 @@ for epoch in range(10):
     with torch.no_grad():
         val_loss = loss_fn(model(X_val), y_val).item()
 
-print(round(loss.item(), 3), round(val_loss, 3))
+print(f"마지막 미니배치의 학습 손실 {loss.item():.3f}, "
+      f"검증 손실 {val_loss:.3f}")
 ```
 - 반복문 안의 다섯 줄이 `fit`이 대신 해 주던 일입니다. 순전파, 손실 계산, 역전파, 갱신의 순서는 [Ch12](ch12.html) 12.5절의 손계산 순서와 같고, `optimizer.step()`이 [Ch13](ch13.html) 13.5절의 Adam 갱신식을 실행합니다.
 - `optimizer.zero_grad()`를 빼면 기울기가 step마다 더해져 쌓입니다. PyTorch를 처음 쓸 때 가장 자주 빠뜨리는 줄입니다.
@@ -188,7 +190,7 @@ loss, acc = model.evaluate(X_test, y_test, verbose=0)
 pred = model.predict(X_test, verbose=0)        # 확률, 모양 (N, 1)
 y_pred = (pred > 0.5).astype(int).flatten()    # 0 또는 1
 
-print(round(acc, 3), y_pred[:5])
+print(f"테스트 정확도 {acc:.3f} / 앞 5개 예측 {y_pred[:5]}")
 ```
 ```pytorch
 model.eval()
@@ -200,7 +202,7 @@ with torch.no_grad():                          # 기울기를 계산하지 않�
 y_pred = (prob > 0.5).int().flatten().numpy()  # 0 또는 1
 acc = (y_pred == y_test).mean()
 
-print(round(float(acc), 3), y_pred[:5])
+print(f"테스트 정확도 {acc:.3f} / 앞 5개 예측 {y_pred[:5]}")
 ```
 - Keras 모델은 확률을 내놓고, 이 PyTorch 모델은 로짓을 내놓습니다. 확률이 필요하면 `torch.sigmoid`를 한 번 적용합니다. 확률 0.5는 로짓 0과 같으므로 `logits > 0`으로 판정해도 결과가 같습니다([Ch07](ch07.html) 7.4절).
 - `torch.no_grad()`는 예측할 때 기울기 계산에 필요한 기록을 남기지 않게 해서 메모리와 시간을 아낍니다.
@@ -235,7 +237,7 @@ model3.fit(X3, y3, epochs=3, batch_size=32, verbose=0)
 
 pred3 = model3.predict(X3, verbose=0)          # 모양 (300, 3), 행의 합 1
 y_pred3 = np.argmax(pred3, axis=1)
-print(pred3.shape, y_pred3[:5])
+print("예측 모양:", pred3.shape, "/ 앞 5개 예측 클래스:", y_pred3[:5])
 ```
 ```pytorch
 rng = np.random.default_rng(42)
@@ -261,7 +263,8 @@ model3.eval()
 with torch.no_grad():
     logits3 = model3(X3)                       # 모양 (300, 3)
 y_pred3 = torch.argmax(logits3, dim=1).numpy()
-print(logits3.shape, y_pred3[:5])
+print("출력 모양:", tuple(logits3.shape),
+      "/ 앞 5개 예측 클래스:", y_pred3[:5])
 ```
 - `nn.CrossEntropyLoss`는 정수 라벨을 받으므로 Keras의 `sparse_categorical_crossentropy`에 해당합니다. 정답은 `long` 정수여야 하고 모양은 `(N,)`입니다. 이진분류 때와 달리 `(N, 1)`로 바꾸지 않습니다.
 - 소프트맥스는 값의 크기 순서를 바꾸지 않으므로 로짓에 바로 `argmax`를 써도 예측 클래스는 같습니다. 확률이 필요할 때만 `torch.softmax(logits3, dim=1)`을 씁니다. 소프트맥스는 [Ch07](ch07.html) 7.7절에서 다뤘습니다.
@@ -281,7 +284,7 @@ model_r.compile(optimizer='adam', loss='mse', metrics=['mae'])
 model_r.fit(Xr, yr, epochs=5, batch_size=32, verbose=0)
 
 pred_r = model_r.predict(Xr, verbose=0).flatten()
-print(pred_r.shape)
+print("예측 모양:", pred_r.shape)
 ```
 ```pytorch
 Xr = torch.tensor(rng.normal(size=(200, 3)), dtype=torch.float32)
@@ -305,7 +308,7 @@ for epoch in range(5):
 model_r.eval()
 with torch.no_grad():
     pred_r = model_r(Xr).flatten().numpy()
-print(pred_r.shape)
+print("예측 모양:", pred_r.shape)
 ```
 - 회귀는 두 쪽이 가장 비슷합니다. 출력 노드 1개에 활성화가 없고 손실은 평균제곱오차입니다([Ch05](ch05.html) 5.3절).
 - PyTorch에서는 정답을 `(N, 1)`로 맞추는 것을 잊지 않습니다. 예측이 `(N, 1)`이고 정답이 `(N,)`이면 오류 없이 `(N, N)`으로 넓혀 계산해 버려서 손실이 줄지 않습니다.
@@ -325,7 +328,7 @@ model_d.add(Dropout(0.3))
 model_d.add(Dense(1, activation='sigmoid'))
 
 # fit 은 학습 모드, predict 와 evaluate 는 예측 모드로 알아서 동작합니다
-print(model_d.count_params())
+print("Param # 합계:", model_d.count_params())
 ```
 ```pytorch
 model_d = nn.Sequential(
@@ -342,7 +345,8 @@ model_d.eval()    # 예측 모드: 드롭아웃이 꺼지고, 이동평균을 �
 learned = sum(p.numel() for p in model_d.parameters())
 kept = sum(b.numel() for b in model_d[2].buffers()
            if b.dtype == torch.float32)
-print(learned, kept)
+print("학습되는 파라미터:", learned,
+      "/ 학습되지 않는 이동평균·이동분산:", kept)
 ```
 - `Dropout(0.3)`의 0.3은 두 쪽 모두 끄는 비율 $p$이고, 남은 값에 $1/(1-p)$를 곱하는 방식도 같습니다([Ch14](ch14.html) 14.2절).
 - `model.eval()`을 부르지 않고 예측하면 드롭아웃이 켜진 채로 계산되어 같은 입력에도 결과가 매번 달라집니다. Keras에서는 일어나지 않는 실수입니다.
@@ -369,7 +373,7 @@ history = model_d.fit(X_train, y_train, epochs=100, batch_size=32,
                       validation_split=0.2, callbacks=[es, mc],
                       verbose=0)
 
-print(len(history.history['loss']) <= 100)
+print("학습한 epoch 수:", len(history.history['loss']), "(최대 100)")
 ```
 ```pytorch
 import copy
@@ -399,7 +403,7 @@ for epoch in range(100):
             break
 
 model_d.load_state_dict(best_state)            # restore_best_weights=True
-print(epoch + 1 <= 100)
+print("학습한 epoch 수:", epoch + 1, "(최대 100)")
 ```
 - `wait`가 [Ch14](ch14.html) 14.4절에서 손으로 센 "개선 없이 지나간 epoch 수"입니다. `patience`에 도달하면 멈추고, 가장 좋았던 가중치로 되돌립니다.
 - `state_dict()`는 모델의 모든 가중치와 편향을 담은 사전입니다. `copy.deepcopy`로 복사해 두지 않으면 학습이 진행되면서 값이 함께 바뀝니다.
@@ -414,7 +418,7 @@ loaded = load_model('final_model.keras')
 
 same = np.allclose(model_d.predict(X_test, verbose=0),
                    loaded.predict(X_test, verbose=0), atol=1e-6)
-print(same)
+print("불러온 모델의 예측이 원래 모델과 같은가:", same)
 ```
 ```pytorch
 torch.save(model_d.state_dict(), 'final_model.pt')   # 가중치만 저장
@@ -428,7 +432,7 @@ loaded.eval()
 
 with torch.no_grad():
     same = torch.allclose(model_d(X_test_t), loaded(X_test_t), atol=1e-6)
-print(same)
+print("불러온 모델의 예측이 원래 모델과 같은가:", same)
 ```
 - Keras의 `.keras` 파일에는 모델 구조와 가중치가 함께 들어 있습니다. PyTorch에서는 보통 가중치만 저장하고, 불러올 때 같은 구조의 모델을 코드로 먼저 만든 다음 가중치를 채웁니다.
 :::
