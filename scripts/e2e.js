@@ -6,7 +6,8 @@ const path = require("path");
 
 (async () => {
   const docs = path.resolve(__dirname, "..", "docs");
-  const pages = fs.readdirSync(docs).filter((f) => f.endsWith(".html")).sort();
+  const only = process.argv.slice(2);      // 예: node scripts/e2e.js slides05.html ch05.html
+  const pages = fs.readdirSync(docs).filter((f) => f.endsWith(".html") && (!only.length || only.includes(f))).sort();
   const browser = await chromium.launch();
   const fails = [];
   for (const name of pages) {
@@ -19,6 +20,41 @@ const path = require("path");
     const FONT_HOST = /fonts\.(googleapis|gstatic)\.com/;
     page.on("requestfailed", (r) => FONT_HOST.test(r.url()) || errs.push("요청 실패 " + r.url()));
     await page.goto("file://" + path.join(docs, name));
+    if (await page.$("body.deck")) {
+      // 발표 슬라이드: 넘기기, 장 목록, 그림, 그리고 1280x720 화면에서 한 장이 넘치지 않는지
+      await page.setViewportSize({ width: 1280, height: 720 });
+      await page.waitForTimeout(150);
+      const deck = await page.evaluate(async () => {
+        const slides = [...document.querySelectorAll(".slide")];
+        const over = [];
+        document.querySelectorAll("img").forEach((i) => (i.loading = "eager"));
+        await Promise.all([...document.images].map((i) => i.complete || new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 5000); })));
+        for (let k = 0; k < slides.length; k += 1) {
+          location.hash = "#" + (k + 1);
+          await new Promise((r) => setTimeout(r, 25));
+          const s = slides[k];
+          if (!s.classList.contains("is-on")) over.push(`${k + 1}쪽이 표시되지 않음`);
+          if (s.scrollHeight > s.clientHeight + 2) over.push(`${k + 1}쪽 "${s.dataset.title}" 세로로 ${s.scrollHeight - s.clientHeight}px 넘침`);
+          const wide = [...s.querySelectorAll("table, .code, .math-block, img")].find((e) => e.getBoundingClientRect().right > window.innerWidth + 1 || e.scrollWidth > e.clientWidth + 2);
+          if (wide) over.push(`${k + 1}쪽 "${s.dataset.title}" 가로로 넘치는 ${wide.tagName.toLowerCase()}`);
+        }
+        return { n: slides.length, over, broken: [...document.images].filter((i) => !i.naturalWidth).map((i) => i.getAttribute("src")),
+          katexErr: document.querySelectorAll(".katex-error").length, list: document.querySelectorAll(".deck__list li").length };
+      });
+      deck.over.forEach((o) => errs.push(o));
+      if (deck.broken.length) errs.push("깨진 그림 " + deck.broken.join(", "));
+      if (deck.katexErr) errs.push("수식 오류 표시 " + deck.katexErr);
+      if (deck.list !== deck.n) errs.push("장 목록 수가 장 수와 다름");
+      await page.evaluate(() => { location.hash = "#1"; });
+      await page.keyboard.press("ArrowRight");
+      const cur = await page.evaluate(() => document.querySelector("[data-cur]").textContent);
+      if (deck.n > 1 && cur !== "2") errs.push("화살표로 다음 장으로 넘어가지 않음");
+      console.log(`${errs.length ? "FAIL" : "ok  "} ${name} (${deck.n}장)`);
+      errs.forEach((e) => console.log("     - " + e));
+      if (errs.length) fails.push(name);
+      await ctx.close();
+      continue;
+    }
     await page.evaluate(async () => {
       document.querySelectorAll("img").forEach((i) => (i.loading = "eager"));
       await Promise.all([...document.images].map((i) => i.complete || new Promise((r) => (i.onload = i.onerror = r))));

@@ -69,3 +69,13 @@ node scripts/e2e.js                 # 브라우저로 전 페이지 확인
 - 빌드: `:::pair` 묶음 문법(`scripts/sitecfg.py`의 `PAIR_RE`, `scripts/build.py`의 `render_body`), 보기 전환 단추(`assets/app.js`의 `initPairs`)
 - 검증: `scripts/run_pairs.py` 가 묶음의 두 코드를 실제 실행한다. tensorflow 와 torch 는 이 검증에만 쓰고 `requirements-verify.txt` 에 따로 둔다.
 - 관련 서술 정리: Ch11~Ch14에서 프레임워크 기본값을 말하는 곳에 PyTorch 값을 덧붙이고, 부록 A의 유형별 손실 표, 부록 B의 용어, 스터디 안내와 10주차 자료에서 부록 C를 가리키게 했다.
+
+## 8. 4차 작업: 11주 일정과 발표 슬라이드 (2026-12)
+
+Ch01과 Ch02를 한 주씩으로 나눠 스터디를 11주로 다시 짜고, 주차마다 발표용 슬라이드를 더했다.
+
+- 일정: `scripts/sitecfg.py`의 `WEEKS`를 11주로. 기존 2~10주차 자료는 3~11주차로 옮기고 주차 번호와 링크를 한 칸씩 밀었다. 1·2주차 진행 자료는 새로 썼다. 스터디 안내, 커리큘럼 6절, README, 공지문 두 개, 표지와 연결 페이지를 함께 고쳤다.
+- 슬라이드: 원고 `_workspace/slides/weekNN.md`(`---`로 장 구분) → `docs/slidesNN.html`. 빌드는 `scripts/build.py`의 `build_slides`, 화면 동작은 `assets/slides.js`. 교재의 도해를 같은 그림 번호로 다시 쓴다.
+- 검증: `check.py`가 장 수·장별 글 분량·도해 id를, `e2e.js`가 1280×720 화면에서 장이 넘치지 않는지와 넘기기 동작을 확인한다.
+- 작업 배분: 일정 재편과 슬라이드 기능은 주 세션, 1·2주차 진행 자료와 11주 슬라이드 원고는 Sonnet 서브에이전트 5개 병렬.
+

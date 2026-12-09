@@ -73,7 +73,7 @@ dl4aice를 먼저 읽고 있는 경우에는 아래 표에서 해당 챕터를 �
 4. 이 교재 Ch08~Ch10, Ch14 → dl4aice Ch06, dl4aice Ch07
 5. dl4aice Ch08과 모의고사, 이 교재의 [종합 이론 점검](exam01.html)과 [딥러닝 이론 점검](exam03.html)
 
-그룹으로 공부한다면 [주간 스터디 안내](study.html)의 10주 일정을 따르면 됩니다.
+그룹으로 공부한다면 [주간 스터디 안내](study.html)의 11주 일정을 따르면 됩니다.
 
 시험은 Keras로 치르지만 실무에서는 PyTorch를 쓰는 곳도 많습니다. dl4aice에서 익힌 Keras 코드가 PyTorch에서는 어떻게 쓰이는지는 [부록 C](pytorch.html)에 주제별로 나란히 정리했습니다.
 
