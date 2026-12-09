@@ -27,7 +27,8 @@ const path = require("path");
       const deck = await page.evaluate(async () => {
         const slides = [...document.querySelectorAll(".slide")];
         const over = [];
-        await Promise.all([...document.images].map((i) => i.complete || new Promise((r) => (i.onload = i.onerror = r))));
+        document.querySelectorAll("img").forEach((i) => (i.loading = "eager"));
+        await Promise.all([...document.images].map((i) => i.complete || new Promise((r) => { i.onload = i.onerror = r; setTimeout(r, 5000); })));
         for (let k = 0; k < slides.length; k += 1) {
           location.hash = "#" + (k + 1);
           await new Promise((r) => setTimeout(r, 25));

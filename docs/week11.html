@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>11주차 종합 점검과 dl4aice 준비 · AICE Associate 머신러닝 이론 교본</title>
+<script>try{var t=localStorage.getItem("ml4aice:theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body data-page="week11" data-qcount="0" class="has-onpage">
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<header class="topbar">
+  <button type="button" class="iconbtn topbar__menu" data-act="menu" aria-label="전체 목차 열기" aria-expanded="false" aria-controls="sidebar"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <a class="topbar__title" href="index.html">AICE Associate 머신러닝 이론 교본</a>
+  <div class="search" role="search">
+    <span class="search__icon"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+    <input type="search" class="search__input" placeholder="용어나 절 제목으로 찾기" aria-label="교재 안에서 찾기" autocomplete="off">
+    <div class="search__results" hidden></div>
+  </div>
+  <button type="button" class="iconbtn" data-act="theme" aria-label="밝은 화면과 어두운 화면 바꾸기"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 4a8 8 0 0 0 0 16z" fill="currentColor"/></svg></button>
+</header>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="전체 목차"><ul class="side__list"><li><a class="side__link" href="index.html"><span class="side__text">표지와 목차</span></a></li></ul><p class="side__part">Part I. 준비</p><ul class="side__list"><li><a class="side__link" href="ch01.html" data-key="ch01" data-qcount="8"><span class="side__no">01</span><span class="side__text">머신러닝은 무엇을 푸는가</span><span class="side__mark" data-mark></span></a></li><li><a class="side__link" href="ch02.html" data-key="ch02" data-qcount="8"><span class="side__no">02</span><span class="side__text">이 교재에 필요한 수학</span><span class="side__mark" data-mark></span></a></li></ul><p class="side__part">Part II. 데이터</p><ul class="side__list"><li><a class="side__link" href="ch03.html" data-key="ch03" data-qcount="8"><span class="side__no">03</span><span class="side__text">데이터를 요약하는 통계</span><span class="side__mark" data-mark></span></a></li><li><a class="side__link" href="ch04.html" data-key="ch04" data-qcount="8"><span class="side__no">04</span><span class="side__text">특성 변환과 데이터 분리의 원리</span><span class="side__mark" data-mark></span></a></li></ul><p class="side__part">Part III. 모델과 학습</p><ul class="side__list"><li><a class="side__link" href="ch05.html" data-key="ch05" data-qcount="8"><span class="side__no">05</span><span class="side__text">선형회귀와 손실 함수</span><span class="side__mark" data-mark></span></a></li><li><a class="side__link" href="ch06.html" data-key="ch06" data-qcount="8"><span class="side__no">06</span><span class="side__text">경사하강법</span><span class="side__mark" data-mark></span></a></li><li><a class="side__link" href="ch07.html" data-key="ch07" data-qcount="7"><span class="side__no">07</span><span class="side__text">로지스틱 회귀와 교차 엔트로피</span><span class="side__mark" data-mark></span></a></li><li><a class="side__link" href="ch08.html" data-key="ch08" data-qcount="8"><span class="side__no">08</span><span class="side__text">결정 트리와 앙상블</span><span class="side__mark" data-mark></span></a></li></ul><p class="side__part">Part IV. 일반화와 평가</p><ul class="side__list"><li><a class="side__link" href="ch09.html" data-key="ch09" data-qcount="8"><span class="side__no">09</span><span class="side__text">과적합과 일반화</span><span class="side__mark" data-mark></span></a></li><li><a class="side__link" href="ch10.html" data-key="ch10" data-qcount="8"><span class="side__no">10</span><span class="side__text">평가지표의 정의와 해석</span><span class="side__mark" data-mark></span></a></li></ul><p class="side__part">Part V. 딥러닝으로 넘어가기</p><ul class="side__list"><li><a class="side__link" href="ch11.html" data-key="ch11" data-qcount="8"><span class="side__no">11</span><span class="side__text">선형 모델에서 신경망으로</span><span class="side__mark" data-mark></span></a></li></ul><p class="side__part">Part VI. 딥러닝 이론</p><ul class="side__list"><li><a class="side__link" href="ch12.html" data-key="ch12" data-qcount="8"><span class="side__no">12</span><span class="side__text">층이 여럿인 신경망의 역전파</span><span class="side__mark" data-mark></span></a></li><li><a class="side__link" href="ch13.html" data-key="ch13" data-qcount="8"><span class="side__no">13</span><span class="side__text">신경망을 학습시키는 최적화</span><span class="side__mark" data-mark></span></a></li><li><a class="side__link" href="ch14.html" data-key="ch14" data-qcount="8"><span class="side__no">14</span><span class="side__text">신경망의 과적합 대응: 드롭아웃, 배치 정규화, 조기 종료</span><span class="side__mark" data-mark></span></a></li></ul><p class="side__part">주간 스터디</p><ul class="side__list side__list--weeks"><li><a class="side__link" href="study.html" data-key="study" data-qcount="0"><span class="side__text">주간 스터디 안내</span><span class="side__mark" data-mark></span></a></li><li><a class="side__link" href="week01.html" data-key="week01" data-qcount="0"><span class="side__text">1주차</span><span class="side__mark" data-mark></span></a></li><li><a class="side__link" href="week02.html" data-key="week02" data-qcount="0"><span class="side__text">2주차</span><span class="side__mark" data-mark></span></a></li><li><a class="side__link" href="week03.html" data-key="week03" data-qcount="0"><span class="side__text">3주차</span><span class="side__mark" data-mark></span></a></li><li><a class="side__link" href="week04.html" data-key="week04" data-qcount="0"><span class="side__text">4주차</span><span class="side__mark" data-mark></span></a></li><li><a class="side__link" href="week05.html" data-key="week05" data-qcount="0"><span class="side__text">5주차</span><span class="side__mark" data-mark></span></a></li><li><a class="side__link" href="week06.html" data-key="week06" data-qcount="0"><span class="side__text">6주차</span><span class="side__mark" data-mark></span></a></li><li><a class="side__link" href="week07.html" data-key="week07" data-qcount="0"><span class="side__text">7주차</span><span class="side__mark" data-mark></span></a></li><li><a class="side__link" href="week08.html" data-key="week08" data-qcount="0"><span class="side__text">8주차</span><span class="side__mark" data-mark></span></a></li><li><a class="side__link" href="week09.html" data-key="week09" data-qcount="0"><span class="side__text">9주차</span><span class="side__mark" data-mark></span></a></li><li><a class="side__link" href="week10.html" data-key="week10" data-qcount="0"><span class="side__text">10주차</span><span class="side__mark" data-mark></span></a></li><li><a class="side__link" href="week11.html" data-key="week11" data-qcount="0" aria-current="page"><span class="side__text">11주차</span><span class="side__mark" data-mark></span></a></li></ul><p class="side__part">안내 · 점검 · 부록</p><ul class="side__list"><li><a class="side__link" href="bridge.html" data-key="bridge" data-qcount="0"><span class="side__text">dl4aice와 이어서 공부하기</span><span class="side__mark" data-mark></span></a></li><li><a class="side__link" href="exam01.html" data-key="exam01" data-qcount="20"><span class="side__text">종합 이론 점검 1회</span><span class="side__mark" data-mark></span></a></li><li><a class="side__link" href="exam02.html" data-key="exam02" data-qcount="20"><span class="side__text">종합 이론 점검 2회</span><span class="side__mark" data-mark></span></a></li><li><a class="side__link" href="exam03.html" data-key="exam03" data-qcount="20"><span class="side__text">딥러닝 이론 점검</span><span class="side__mark" data-mark></span></a></li><li><a class="side__link" href="formulas.html" data-key="formulas" data-qcount="0"><span class="side__text">부록 A. 수식과 기호 정리</span><span class="side__mark" data-mark></span></a></li><li><a class="side__link" href="glossary.html" data-key="glossary" data-qcount="0"><span class="side__text">부록 B. 용어집</span><span class="side__mark" data-mark></span></a></li><li><a class="side__link" href="pytorch.html" data-key="pytorch" data-qcount="0"><span class="side__text">부록 C. Keras 코드와 PyTorch 코드 대응</span><span class="side__mark" data-mark></span></a></li></ul></nav>
+<div class="scrim" data-act="menu-close" hidden></div>
+<main class="content" id="main">
+<header class="chapter-head"><p class="eyebrow">주간 스터디</p><h1>11주차 종합 점검과 dl4aice 준비</h1><p class="deck-link"><a class="btn" href="slides11.html">발표 슬라이드 열기</a></p></header><article class="prose"><p>11주차는 새로 읽을 챕터가 없는 정리 주간입니다. <a href="exam02.html">종합 이론 점검 2회</a>(Ch01~Ch11 범위)와 <a href="exam03.html">딥러닝 이론 점검</a>을 각자 풀어 오고, 모임에서는 결과를 모아 많이 틀린 문항을 함께 보며 챕터 사이의 연결을 정리합니다. 마지막 15분은 같은 그룹이 dl4aice를 이어서 할 때의 진행 계획을 세우는 데 씁니다.</p>
+<h2 id="이번-주-목표">이번 주 목표</h2>
+<ul>
+<li>점검 결과를 문항별, 출처 챕터별로 모아 그룹 전체가 많이 틀린 부분을 찾을 수 있다.</li>
+<li>틀린 문항의 원인을 개념 오해, 계산 실수, 문제 읽기 실수로 나누어 자기 말로 설명할 수 있다.</li>
+<li>손실 함수에서 기울기, 갱신, 과적합 대응까지를 챕터 순서에 맞춰 이어서 설명할 수 있다.</li>
+<li>dl4aice의 각 챕터를 읽기 전에 이 교재의 어느 챕터를 떠올릴지 정할 수 있다.</li>
+</ul>
+<h2 id="모임-전에-할-일">모임 전에 할 일</h2>
+<table>
+<thead>
+<tr>
+<th>할 일</th>
+<th>예상 시간</th>
+<th>볼 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="exam02.html">종합 이론 점검 2회</a> 풀기</td>
+<td>50분</td>
+<td>시간을 재고 혼자 풀기, 틀린 문항과 망설인 문항 표시</td>
+</tr>
+<tr>
+<td><a href="exam03.html">딥러닝 이론 점검</a> 풀기</td>
+<td>50분</td>
+<td>같은 방식으로 풀기</td>
+</tr>
+<tr>
+<td>틀린 문항의 출처 챕터에서 해당 절 다시 읽기</td>
+<td>60~90분</td>
+<td>개념 오해는 그림과 흔한 오해 상자, 계산 실수는 손계산 상자</td>
+</tr>
+</tbody>
+</table>
+<p>문항 제목 끝의 괄호에 출처 챕터가 적혀 있으면 그것을 기준으로 하고, 없으면 문항 내용으로 정합니다. 둘 이상이 적힌 문항은 앞 챕터의 정의나 식부터 확인합니다. 각 점검은 페이지 위쪽의 "푼 문항 / 맞은 문항" 숫자를 적어 옵니다.</p>
+<p>점검 100분과 다시 읽기 60~90분을 합쳐 혼자 준비하는 시간은 약 2시간 40분에서 3시간 10분입니다. 시간이 남으면 점검에서 맞았지만 망설인 문항의 해설도 읽어 둡니다.</p>
+<h2 id="모임-진행표-90분">모임 진행표 (90분)</h2>
+<table>
+<thead>
+<tr>
+<th>시간</th>
+<th>활동</th>
+<th>맡는 사람</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15분</td>
+<td>점검 결과 모으기</td>
+<td>기록자</td>
+</tr>
+<tr>
+<td>30분</td>
+<td>많이 틀린 문항 리뷰</td>
+<td>진행자, 해당 챕터를 맡았던 발표자</td>
+</tr>
+<tr>
+<td>30분</td>
+<td>챕터 사이를 잇는 정리와 함께 계산(정리 질문 3~4개)</td>
+<td>전원</td>
+</tr>
+<tr>
+<td>15분</td>
+<td>dl4aice 진행 계획 세우기</td>
+<td>전원</td>
+</tr>
+</tbody>
+</table>
+<h2 id="점검-결과를-모으는-방법">점검 결과를 모으는 방법</h2>
+<p>기록자가 모임 시작 때 아래 표를 화면에 띄우고 한 사람씩 숫자를 불러 줍니다. 풀이 기록은 각자의 브라우저에만 남으므로 각자 확인한 숫자를 말로 전합니다.</p>
+<table>
+<thead>
+<tr>
+<th>이름</th>
+<th>종합 2회 (푼 / 맞은)</th>
+<th>딥러닝 점검 (푼 / 맞은)</th>
+<th>틀린 문항과 출처 챕터</th>
+<th>원인(개념, 계산, 읽기)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td></td>
+<td>/</td>
+<td>/</td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>이어서 출처 챕터별로 틀린 사람 수를 셉니다. 두 점검의 틀린 문항을 합쳐 센 값입니다.</p>
+<table>
+<thead>
+<tr>
+<th>챕터</th>
+<th>Ch01–Ch04</th>
+<th>Ch05–Ch07</th>
+<th>Ch08–Ch10</th>
+<th>Ch11–Ch12</th>
+<th>Ch13–Ch14</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>틀린 사람 수 합계</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>합계가 큰 칸의 문항 중 틀린 사람이 둘 이상인 것을 30분 리뷰의 순서로 정합니다. 한 사람만 틀린 문항은 그 사람이 옆 사람에게 풀이를 설명하는 방식으로 넘어갑니다. 리뷰에서는 정답을 말하기 전에 틀린 사람이 어떤 답을 골랐고 어떤 생각이었는지를 먼저 듣습니다.</p>
+<h2 id="챕터를-잇는-정리-질문">챕터를 잇는 정리 질문</h2>
+<ol>
+<li>손실 함수에서 시작해 기울기, 갱신, 과적합 대응까지를 한 줄로 이어 설명하십시오.
+   - 이야기가 나와야 할 점: 모델의 오차를 손실로 정하고(Ch01, Ch05, Ch07), 손실의 기울기를 구해(Ch06, Ch12) 파라미터를 갱신하며(Ch06, Ch13), 학습 손실과 검증 손실의 간격이 벌어지면 규제와 조기 종료, 드롭아웃으로 줄인다(Ch09, Ch14)는 순서입니다. 어느 단계에서 설명이 막히는지를 보면 보충할 챕터를 알 수 있습니다.</li>
+<li>선형회귀, 로지스틱 회귀, 신경망의 한 층은 무엇이 같고 무엇이 다른가.
+   - 이야기가 나와야 할 점: 모두 가중합 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi mathvariant="bold">w</mi><mo>⋅</mo><mi mathvariant="bold">x</mi><mo>+</mo><mi>b</mi></mrow><annotation encoding="application/x-tex">z=\mathbf{w}\cdot\mathbf{x}+b</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.04398em;">z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.4445em;"></span><span class="mord mathbf" style="margin-right:0.01597em;">w</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">⋅</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathbf">x</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span></span></span></span> 를 계산하고 활성화와 손실만 달라지며, 출력층에서의 오차 신호가 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>−</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">\hat{y}-y</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span></span></span> 가 되는 짝이 있다는 점입니다.</li>
+<li>검증 데이터는 데이터 분리, 교차검증, 조기 종료에서 각각 어떻게 쓰이고, 어느 경로로 누수가 생길 수 있는가.
+   - 이야기가 나와야 할 점: 스케일링 통계를 학습 데이터에서만 구하는 것(Ch04), 하이퍼파라미터를 고르는 데 검증 데이터를 쓰는 것(Ch09), 조기 종료로 멈출 시점을 고르는 데 검증 손실을 쓰는 것(Ch14)이 모두 검증 데이터를 쓰는 방식이며, 시험용 데이터는 마지막까지 쓰지 않는다는 점입니다.</li>
+<li>기울기가 너무 작거나 너무 커지는 문제는 학습률, 층 수, 초기화에서 각각 어떻게 나타나는가.
+   - 이야기가 나와야 할 점: 학습률이 크면 손실이 늘고(Ch06), 시그모이드 층이 깊으면 기울기가 작아지며(Ch12), 초기화가 잘못되면 신호가 층을 지나며 폭발하거나 사라지고 손실이 nan이 될 수 있다(Ch13)는 점입니다.</li>
+<li>배깅, L2 규제, 드롭아웃은 모두 과적합을 줄인다. 공통된 구조는 무엇인가.
+   - 이야기가 나와야 할 점: 배깅은 여러 모델의 평균으로 분산을 줄이고(Ch08), L2는 가중치 크기를 제한하며(Ch09), 드롭아웃은 여러 부분 신경망을 평균한 것으로 볼 수 있다(Ch14)는 점입니다.</li>
+<li>손실과 평가지표는 왜 따로 있는가. 정확도가 높은데 재현율이 낮은 경우 어떻게 하겠는가.
+   - 이야기가 나와야 할 점: 학습에는 미분할 수 있는 손실을 쓰고(Ch05, Ch07) 평가에는 문제의 비용을 반영하는 지표를 쓴다는 점입니다. 임계값을 옮기는 방법이 나옵니다(Ch10).</li>
+</ol>
+<h2 id="함께-계산할-것">함께 계산할 것</h2>
+<div class="callout callout--ex">
+<p class="callout__title"><span class="badge badge--ex">손으로 계산하기</span> 뉴런 하나의 순전파부터 한 번 갱신까지</p>
+<p>입력 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">x</mi><mo>=</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mtext> </mtext><mn>3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{x}=(1,\,3)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4444em;"></span><span class="mord mathbf">x</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span><span class="mclose">)</span></span></span></span>, 정답 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>y</mi><mo>=</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">y=1</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">1</span></span></span></span>, 가중치 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">w</mi><mo>=</mo><mo stretchy="false">(</mo><mn>0.4</mn><mo separator="true">,</mo><mtext> </mtext><mo>−</mo><mn>0.3</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{w}=(0.4,\,-0.3)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4444em;"></span><span class="mord mathbf" style="margin-right:0.01597em;">w</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0.4</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">−</span><span class="mord">0.3</span><span class="mclose">)</span></span></span></span>, 편향 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0.2</mn></mrow><annotation encoding="application/x-tex">b=0.2</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.2</span></span></span></span> 인 뉴런입니다. 활성화는 시그모이드이고 손실은 이진 교차 엔트로피 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>ln</mi><mo>⁡</mo><mover accent="true"><mi>y</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">-\ln\hat{y}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">−</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span></span></span></span> 입니다. <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo stretchy="false">(</mo><mo>−</mo><mn>0.3</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.4256</mn></mrow><annotation encoding="application/x-tex">\sigma(-0.3)=0.4256</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span><span class="mopen">(</span><span class="mord">−</span><span class="mord">0.3</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.4256</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>σ</mi><mo stretchy="false">(</mo><mn>2.859</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.9458</mn></mrow><annotation encoding="application/x-tex">\sigma(2.859)=0.9458</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span><span class="mopen">(</span><span class="mord">2.859</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.9458</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>ln</mi><mo>⁡</mo><mn>0.4256</mn><mo>=</mo><mn>0.8543</mn></mrow><annotation encoding="application/x-tex">-\ln0.4256=0.8543</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0.4256</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.8543</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo>−</mo><mi>ln</mi><mo>⁡</mo><mn>0.9458</mn><mo>=</mo><mn>0.0557</mn></mrow><annotation encoding="application/x-tex">-\ln0.9458=0.0557</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.7778em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mop">ln</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0.9458</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.0557</span></span></span></span> 을 쓰고 학습률 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>η</mi><mo>=</mo><mn>0.5</mn></mrow><annotation encoding="application/x-tex">\eta=0.5</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">η</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.5</span></span></span></span> 로 한 번 갱신하십시오. 각 단계가 어느 챕터의 식인지도 말해 보십시오.</p>
+<p>풀이</p>
+<p>순전파에서 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0.4</mn><mo>×</mo><mn>1</mn><mo>+</mo><mo stretchy="false">(</mo><mo>−</mo><mn>0.3</mn><mo stretchy="false">)</mo><mo>×</mo><mn>3</mn><mo>+</mo><mn>0.2</mn><mo>=</mo><mo>−</mo><mn>0.3</mn></mrow><annotation encoding="application/x-tex">z=0.4\times1+(-0.3)\times3+0.2=-0.3</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.04398em;">z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">0.3</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.2</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.3</span></span></span></span> 이고 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mi>σ</mi><mo stretchy="false">(</mo><mo>−</mo><mn>0.3</mn><mo stretchy="false">)</mo><mo>=</mo><mn>0.4256</mn></mrow><annotation encoding="application/x-tex">\hat{y}=\sigma(-0.3)=0.4256</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">σ</span><span class="mopen">(</span><span class="mord">−</span><span class="mord">0.3</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.4256</span></span></span></span>, 손실은 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.8543</mn></mrow><annotation encoding="application/x-tex">0.8543</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.8543</span></span></span></span> 입니다(Ch07).</p>
+<p>기울기는 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">∂</mi><mi>L</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">∂</mi><mi>z</mi><mo>=</mo><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>−</mo><mi>y</mi><mo>=</mo><mo>−</mo><mn>0.5744</mn></mrow><annotation encoding="application/x-tex">\partial L/\partial z=\hat{y}-y=-0.5744</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord" style="margin-right:0.05556em;">∂</span><span class="mord mathnormal">L</span><span class="mord">/</span><span class="mord" style="margin-right:0.05556em;">∂</span><span class="mord mathnormal" style="margin-right:0.04398em;">z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.625em;vertical-align:-0.1944em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.5744</span></span></span></span> 이고, 가중치와 편향의 기울기는 다음과 같습니다(Ch07, Ch12).</p>
+<div class="math-block"><span class="katex-display"><span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>L</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi mathvariant="bold">w</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mn>0.5744</mn><mo>×</mo><mo stretchy="false">(</mo><mn>1</mn><mo separator="true">,</mo><mtext> </mtext><mn>3</mn><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mo>−</mo><mn>0.5744</mn><mo separator="true">,</mo><mtext> </mtext><mo>−</mo><mn>1.7232</mn><mo stretchy="false">)</mo><mo separator="true">,</mo><mspace width="2em"/><mfrac><mrow><mi mathvariant="normal">∂</mi><mi>L</mi></mrow><mrow><mi mathvariant="normal">∂</mi><mi>b</mi></mrow></mfrac><mo>=</mo><mo>−</mo><mn>0.5744</mn></mrow><annotation encoding="application/x-tex">\frac{\partial L}{\partial\mathbf{w}}=-0.5744\times(1,\,3)=(-0.5744,\ -1.7232),
+\qquad
+\frac{\partial L}{\partial b}=-0.5744</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord" style="margin-right:0.05556em;">∂</span><span class="mord mathbf" style="margin-right:0.01597em;">w</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord" style="margin-right:0.05556em;">∂</span><span class="mord mathnormal">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.5744</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">1</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">3</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:2.0574em;vertical-align:-0.686em;"></span><span class="mopen">(</span><span class="mord">−</span><span class="mord">0.5744</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">−</span><span class="mord">1.7232</span><span class="mclose">)</span><span class="mpunct">,</span><span class="mspace" style="margin-right:2em;"></span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:1.3714em;"><span style="top:-2.314em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord" style="margin-right:0.05556em;">∂</span><span class="mord mathnormal">b</span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.677em;"><span class="pstrut" style="height:3em;"></span><span class="mord"><span class="mord" style="margin-right:0.05556em;">∂</span><span class="mord mathnormal">L</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.686em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">−</span><span class="mord">0.5744</span></span></span></span></span></div>
+<p>갱신은 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>w</mi><mo>←</mo><mi>w</mi><mo>−</mo><mi>η</mi><mtext> </mtext><mi mathvariant="normal">∂</mi><mi>L</mi><mi mathvariant="normal">/</mi><mi mathvariant="normal">∂</mi><mi>w</mi></mrow><annotation encoding="application/x-tex">w\leftarrow w-\eta\,\partial L/\partial w</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">←</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6667em;vertical-align:-0.0833em;"></span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">η</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord" style="margin-right:0.05556em;">∂</span><span class="mord mathnormal">L</span><span class="mord">/</span><span class="mord" style="margin-right:0.05556em;">∂</span><span class="mord mathnormal" style="margin-right:0.02691em;">w</span></span></span></span> 이므로(Ch06) <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="bold">w</mi><mo>=</mo><mo stretchy="false">(</mo><mn>0.4</mn><mo>+</mo><mn>0.2872</mn><mo separator="true">,</mo><mtext> </mtext><mo>−</mo><mn>0.3</mn><mo>+</mo><mn>0.8616</mn><mo stretchy="false">)</mo><mo>=</mo><mo stretchy="false">(</mo><mn>0.6872</mn><mo separator="true">,</mo><mtext> </mtext><mn>0.5616</mn><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">\mathbf{w}=(0.4+0.2872,\ -0.3+0.8616)=(0.6872,\ 0.5616)</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4444em;"></span><span class="mord mathbf" style="margin-right:0.01597em;">w</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0.4</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.8389em;vertical-align:-0.1944em;"></span><span class="mord">0.2872</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">−</span><span class="mord">0.3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord">0.8616</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mopen">(</span><span class="mord">0.6872</span><span class="mpunct">,</span><span class="mspace"> </span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">0.5616</span><span class="mclose">)</span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>b</mi><mo>=</mo><mn>0.2</mn><mo>+</mo><mn>0.2872</mn><mo>=</mo><mn>0.4872</mn></mrow><annotation encoding="application/x-tex">b=0.2+0.2872=0.4872</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6944em;"></span><span class="mord mathnormal">b</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.2</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.2872</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.4872</span></span></span></span> 입니다. 새 가중합은 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>0.6872</mn><mo>+</mo><mn>3</mn><mo>×</mo><mn>0.5616</mn><mo>+</mo><mn>0.4872</mn><mo>=</mo><mn>2.859</mn></mrow><annotation encoding="application/x-tex">z=0.6872+3\times0.5616+0.4872=2.859</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.4306em;"></span><span class="mord mathnormal" style="margin-right:0.04398em;">z</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.6872</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">3</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">×</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.7278em;vertical-align:-0.0833em;"></span><span class="mord">0.5616</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">+</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.4872</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">2.859</span></span></span></span> 이고 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover><mo>=</mo><mn>0.9458</mn></mrow><annotation encoding="application/x-tex">\hat{y}=0.9458</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.9458</span></span></span></span>, 손실은 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.0557</mn></mrow><annotation encoding="application/x-tex">0.0557</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.0557</span></span></span></span> 로 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>0.8543</mn></mrow><annotation encoding="application/x-tex">0.8543</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.6444em;"></span><span class="mord">0.8543</span></span></span></span> 에서 크게 줄었습니다. 기울기가 모두 음수여서 가중치와 편향이 모두 커졌고, 정답이 1이므로 <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mover accent="true"><mi>y</mi><mo>^</mo></mover></mrow><annotation encoding="application/x-tex">\hat{y}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord accent"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.6944em;"><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="mord mathnormal" style="margin-right:0.03588em;">y</span></span><span style="top:-3em;"><span class="pstrut" style="height:3em;"></span><span class="accent-body" style="left:-0.1944em;"><span class="mord">^</span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.1944em;"><span></span></span></span></span></span></span></span></span> 가 커지는 방향입니다. 소수 넷째 자리 반올림 때문에 마지막 자리가 한두 단위 다를 수 있습니다.</p>
+</div>
+<h2 id="dl4aice로-넘어가기">dl4aice로 넘어가기</h2>
+<p>dl4aice의 각 챕터를 읽기 전에 떠올릴 이 교재의 챕터는 다음과 같습니다. 더 자세한 대응과 막혔을 때 돌아올 곳은 <a href="bridge.html">dl4aice와 이어서 공부하기</a>에 있습니다.</p>
+<table>
+<thead>
+<tr>
+<th>dl4aice</th>
+<th>먼저 떠올릴 이 교재의 챕터</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch01.html">dl4aice Ch01</a> 시험 구조와 학습 지도</td>
+<td>Ch01</td>
+</tr>
+<tr>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch02.html">dl4aice Ch02</a> 전제 지식 압축 정리</td>
+<td>Ch03, Ch04, Ch08, Ch10</td>
+</tr>
+<tr>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch03.html">dl4aice Ch03</a> 딥러닝은 어떻게 배우는가</td>
+<td>Ch02, Ch06, Ch11, Ch12</td>
+</tr>
+<tr>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch04.html">dl4aice Ch04</a> Keras로 모델 만들기</td>
+<td>Ch05, Ch07, Ch11, Ch12, Ch14</td>
+</tr>
+<tr>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch05.html">dl4aice Ch05</a> 컴파일과 학습</td>
+<td>Ch05, Ch06, Ch07, Ch13</td>
+</tr>
+<tr>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch06.html">dl4aice Ch06</a> 과적합 진단과 대응</td>
+<td>Ch09, Ch14</td>
+</tr>
+<tr>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch07.html">dl4aice Ch07</a> 평가와 예측</td>
+<td>Ch10</td>
+</tr>
+<tr>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch08.html">dl4aice Ch08</a> 문제 유형별 완성 코드</td>
+<td>Ch07, Ch10, Ch11, Ch13, Ch14</td>
+</tr>
+</tbody>
+</table>
+<p>시험 뒤에 PyTorch를 쓸 계획이 있는 구성원은 <a href="pytorch.html">부록 C</a>에서 Keras 코드와 PyTorch 코드를 나란히 볼 수 있습니다. 시험 범위가 아니므로 모임에서 다루지 않고 각자 참고합니다.</p>
+<p>dl4aice에는 자체 스터디 발표 자료가 있습니다. <a href="https://newids.github.io/dl4aice/study/">dl4aice 스터디 발표 자료</a>의 주차 구성과 아래 제안이 다르면 그쪽을 따릅니다. 이 교재를 마친 그룹이 쓸 수 있는 진행 제안은 다음과 같습니다.</p>
+<table>
+<thead>
+<tr>
+<th>모임</th>
+<th>dl4aice 범위</th>
+<th>모임 전에 이 교재에서 다시 볼 곳</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch01.html">dl4aice Ch01</a>, <a class="dl" href="https://newids.github.io/dl4aice/ch02.html">dl4aice Ch02</a></td>
+<td>점검에서 틀린 Ch03, Ch04, Ch08, Ch10의 절</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch03.html">dl4aice Ch03</a>, <a class="dl" href="https://newids.github.io/dl4aice/ch04.html">dl4aice Ch04</a></td>
+<td>Ch11, Ch12의 손계산</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch05.html">dl4aice Ch05</a>, <a class="dl" href="https://newids.github.io/dl4aice/ch06.html">dl4aice Ch06</a></td>
+<td>Ch06, Ch07, Ch13, Ch14</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a class="dl" href="https://newids.github.io/dl4aice/ch07.html">dl4aice Ch07</a>, <a class="dl" href="https://newids.github.io/dl4aice/ch08.html">dl4aice Ch08</a></td>
+<td>Ch10</td>
+</tr>
+<tr>
+<td>5</td>
+<td>모의고사</td>
+<td>모의고사에서 틀린 부분의 출처 챕터</td>
+</tr>
+</tbody>
+</table>
+<p>이 교재에서 이미 다룬 내용은 dl4aice에서 빠르게 훑고 코드 패턴에 시간을 더 쓰는 방식입니다. 모임마다 모임 전에 코드 실습 문항을 각자 풀어 오고, 모임에서는 틀린 줄이 이 교재의 어느 식과 이어지는지를 말하는 데 시간을 씁니다.</p>
+<h2 id="흔히-막히는-곳">흔히 막히는 곳</h2>
+<div class="callout callout--warn">
+<p class="callout__title"><span class="badge badge--warn">흔한 오해</span> 틀린 문항의 정답 번호만 확인하고 넘어갑니다</p>
+<p>정답을 확인하는 것으로 끝내면 같은 유형을 다시 틀립니다. 틀린 문항마다 원인을 개념 오해, 계산 실수, 문제 읽기 실수 중 하나로 적게 하고, 개념 오해는 해당 챕터의 그림 한 장과 흔한 오해 상자를 다시 보게 합니다. 계산 실수는 단계마다 값을 적어 처음부터 다시 풀게 합니다.</p>
+</div>
+<div class="callout callout--warn">
+<p class="callout__title"><span class="badge badge--warn">흔한 오해</span> 푼 문항 수가 달라서 점수를 비교하기 어렵습니다</p>
+<p>풀이 기록은 각자의 브라우저에만 남으므로 푼 문항 수가 다를 수 있습니다. 점수를 비교하는 대신 출처 챕터별로 틀린 사람 수를 합산해 그룹이 어디를 다시 볼지 정하는 데 씁니다. 모든 문항을 풀지 못한 사람은 푼 문항 안에서만 집계하고, 풀지 못한 문항은 리뷰에서 함께 풉니다.</p>
+</div>
+<div class="callout callout--warn">
+<p class="callout__title"><span class="badge badge--warn">흔한 오해</span> dl4aice를 시작하면서 이 교재를 처음부터 다시 읽으려 합니다</p>
+<p>dl4aice를 읽다가 막히는 곳이 생겼을 때 해당 절만 다시 읽는 방식이 시간을 덜 씁니다. 위 표와 <a href="bridge.html">dl4aice와 이어서 공부하기</a>의 "막혔을 때 돌아올 곳"에서 챕터와 절을 찾습니다. 계획은 <a href="study.html">주간 스터디 안내</a>의 10주 일정과 맞춰 조정합니다.</p>
+</div></article>
+<nav class="pager" aria-label="이전·다음 페이지"><a class="pager__prev" href="week10.html"><span class="pager__word">이전</span><span class="pager__title">10주차 최적화와 과적합 대응</span></a><a class="pager__next" href="bridge.html"><span class="pager__word">다음</span><span class="pager__title">dl4aice와 이어서 공부하기</span></a></nav>
+<footer class="colophon">Claude Code가 만든 비공인 학습 자료입니다. 전문가 검수를 거치지 않았으니 보조 교재로 사용해 주세요.</footer>
+</main>
+<aside class="onpage" aria-label="이 페이지의 절"><nav class="secnav" aria-label="이 페이지의 절"><p class="secnav__title">이 페이지의 절</p><ol><li><a href="#이번-주-목표">이번 주 목표</a></li><li><a href="#모임-전에-할-일">모임 전에 할 일</a></li><li><a href="#모임-진행표-90분">모임 진행표 (90분)</a></li><li><a href="#점검-결과를-모으는-방법">점검 결과를 모으는 방법</a></li><li><a href="#챕터를-잇는-정리-질문">챕터를 잇는 정리 질문</a></li><li><a href="#함께-계산할-것">함께 계산할 것</a></li><li><a href="#dl4aice로-넘어가기">dl4aice로 넘어가기</a></li><li><a href="#흔히-막히는-곳">흔히 막히는 곳</a></li></ol></nav></aside>
+</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

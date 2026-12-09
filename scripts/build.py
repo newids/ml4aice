@@ -447,6 +447,7 @@ def build_slides(n: int, title: str) -> bool:
     slides = []
     for i, raw in enumerate(S.split_slides(text), start=1):
         body = link_dl4aice(render_body(raw, math, None, use_labels=True))
+        body = body.replace(' loading="lazy"', "")   # 숨은 장의 그림도 미리 읽어 두어야 넘길 때 바로 보인다
         first = re.match(r"\s*<h([12])[^>]*>(.*?)</h\1>", body, re.S)
         kind = "section" if (first and first.group(1) == "1") else "content"
         name = re.sub(r"<[^>]+>", "", first.group(2)).strip() if first else f"{i}쪽"
