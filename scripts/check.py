@@ -143,6 +143,41 @@ def check_quiz(key: str, chapter: bool) -> list[str]:
     return errs
 
 
+def check_slides(n: int) -> list[str]:
+    """발표 슬라이드 원고의 형식 검사."""
+    errs: list[str] = []
+    key = f"week{n:02d}"
+    src = S.SLIDES / f"{key}.md"
+    if not src.exists():
+        return [f"slides/{key}: 슬라이드 원고 없음"]
+    meta, text = S.read_source(src)
+    if not meta.get("title", "").startswith(f"{n}주차"):
+        errs.append(f"slides/{key}: 머리말 title 은 '{n}주차 …' 로 시작")
+    slides = S.split_slides(text)
+    if not (14 <= len(slides) <= 30):
+        errs.append(f"slides/{key}: {len(slides)}장 (14~30장)")
+    for i, sl in enumerate(slides, start=1):
+        if not re.match(r"#{1,2} \S", sl):
+            errs.append(f"slides/{key} {i}쪽: 첫 줄은 '# 구간 제목' 또는 '## 장 제목'")
+        plain = S.FENCE_RE.sub("", sl)
+        lines = [ln for ln in plain.split("\n") if ln.strip() and not ln.startswith(("#", ":::", "<!--", "|---"))]
+        if len(lines) > 13:
+            errs.append(f"slides/{key} {i}쪽: 글이 {len(lines)}줄 (13줄 이하로 나눈다)")
+        if len(S.DIAGRAM_RE.findall(sl)) > 1:
+            errs.append(f"slides/{key} {i}쪽: 그림은 한 장에 하나")
+    for fid, _ in S.DIAGRAM_RE.findall(text):
+        if not (S.DIAGRAMS / f"{fid}.svg").exists():
+            errs.append(f"slides/{key}: 없는 도해 {fid}")
+    if S.PY_BLOCK_RE.search(text) or re.search(r"^```(keras|pytorch)", text, re.M):
+        errs.append(f"slides/{key}: 실행 코드 블록은 넣지 않는다(짧은 예는 ```text)")
+    opens = [m.group(1) for line in S.FENCE_RE.sub("", text).split("\n") if (m := S.CALLOUT_OPEN_RE.match(line))]
+    closes = sum(1 for line in S.FENCE_RE.sub("", text).split("\n") if line.strip() == ":::")
+    if len(opens) != closes or any(o not in S.CALLOUTS for o in opens):
+        errs.append(f"slides/{key}: 상자 열림·닫힘 또는 종류가 맞지 않음")
+    check_text(f"slides/{key}", text, errs)
+    return errs
+
+
 def check_site() -> list[str]:
     errs: list[str] = []
     if not S.OUT.exists():
@@ -179,7 +214,10 @@ def main() -> None:
     errs: list[str] = []
     if args:
         for k in args:
-            errs += check_chapter(k) if k.startswith("ch") else check_quiz(k, chapter=False)
+            if k.startswith("slides"):
+                errs += check_slides(int(k[6:]))
+            else:
+                errs += check_chapter(k) if k.startswith("ch") else check_quiz(k, chapter=False)
     else:
         for k in S.CHAPTER_KEYS:
             errs += check_chapter(k)
@@ -204,6 +242,11 @@ def main() -> None:
             src = S.CHAPTERS / f"{k}.md"
             if src.exists() and re.search(r"^```(keras|pytorch)|^\s*import (torch|tensorflow)|^\s*from (torch|tensorflow)", src.read_text(encoding="utf-8"), re.M):
                 errs.append(f"{k}: Keras·PyTorch 코드는 부록 C에만 싣는다")
+        for n, title, _, _ in S.WEEKS:
+            errs += check_slides(n)
+            page = S.PAGES / f"week{n:02d}.md"
+            if page.exists() and f'title: "{n}주차 {title}"' not in page.read_text(encoding="utf-8"):
+                errs.append(f"week{n:02d}: 머리말 title 이 sitecfg.WEEKS 의 제목과 다름")
         errs += check_site()
     if errs:
         print(f"오류 {len(errs)}건")

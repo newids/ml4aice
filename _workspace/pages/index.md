@@ -16,7 +16,7 @@ title: "목차"
 | 혼동행렬, 정밀도·재현율, $R^2$ (Ch10) | `evaluate`, `classification_report` (Ch07) |
 | 역전파, Adam, 드롭아웃·배치 정규화·조기 종료 (Ch12~Ch14) | `Dense` 층 쌓기, `optimizer='adam'`, `Dropout`, `BatchNormalization`, `EarlyStopping` (Ch04~Ch06) |
 
-그룹으로 공부한다면 [주간 스터디 안내](study.html)의 10주 일정과 주차별 진행 자료를 쓰면 됩니다. 두 교재의 챕터가 서로 어떻게 이어지는지, 어떤 순서로 읽으면 되는지는 [dl4aice와 이어서 공부하기](bridge.html)에 정리했습니다.
+그룹으로 공부한다면 [주간 스터디 안내](study.html)의 11주 일정과 주차별 진행 자료, 발표용 슬라이드를 쓰면 됩니다. 두 교재의 챕터가 서로 어떻게 이어지는지, 어떤 순서로 읽으면 되는지는 [dl4aice와 이어서 공부하기](bridge.html)에 정리했습니다.
 
 시험에서 쓰는 Keras 코드를 PyTorch로 옮기면 어떻게 되는지는 [부록 C](pytorch.html)에서 나란히 볼 수 있습니다.
 

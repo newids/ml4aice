@@ -137,7 +137,18 @@ def callouts(text: str) -> str:
     return "\n".join(out)
 
 
-def figures(text: str, chapter_no: str | None) -> str:
+FIG_LABELS: dict[str, str] = {}   # 도해 id → "그림 5.1" (챕터에 실린 순서). 슬라이드에서 같은 번호로 부른다.
+
+
+def load_fig_labels() -> None:
+    for k in S.CHAPTER_KEYS:
+        src = S.CHAPTERS / f"{k}.md"
+        if src.exists():
+            for i, (fid, _) in enumerate(S.DIAGRAM_RE.findall(src.read_text(encoding="utf-8")), start=1):
+                FIG_LABELS[fid] = f"그림 {int(k[2:])}.{i}"
+
+
+def figures(text: str, chapter_no: str | None, use_labels: bool = False) -> str:
     n = 0
 
     def repl(m: re.Match) -> str:
@@ -146,6 +157,8 @@ def figures(text: str, chapter_no: str | None) -> str:
         fid, cap = m.group(1), m.group(2)
         src = S.DIAGRAMS / f"{fid}.svg"
         label = f"그림 {int(chapter_no)}.{n}" if chapter_no else f"그림 {n}"
+        if use_labels and fid in FIG_LABELS:
+            label = FIG_LABELS[fid]
         if not src.exists():
             return f'\n\n<figure class="diagram diagram--missing" id="fig-{fid}"><p>도해 준비 중: {fid}</p></figure>\n\n'
         alt = re.search(r"<title>(.*?)</title>", src.read_text(encoding="utf-8"), re.S)
@@ -161,7 +174,7 @@ def code_html(code: str, lang: str = "python") -> str:
     return out.replace('<div class="code">', f'<div class="code" data-lang="{lang}">', 1)
 
 
-def render_body(text: str, math: Math, chapter_no: str | None = None) -> str:
+def render_body(text: str, math: Math, chapter_no: str | None = None, use_labels: bool = False) -> str:
     """본문을 HTML로 바꾼다. `:::pair` 묶음(Keras 코드와 PyTorch 코드)은 나란히 놓는 상자로 만든다."""
     pairs: list[str] = []
 
@@ -175,7 +188,7 @@ def render_body(text: str, math: Math, chapter_no: str | None = None) -> str:
         return f"\n\n@@PAIR{len(pairs) - 1}@@\n\n"
 
     text = S.PAIR_RE.sub(pair, text)          # 수식 보호보다 먼저: 코드 안의 $ 는 수식이 아니다
-    out = md(figures(callouts(math.protect(text)), chapter_no))
+    out = md(figures(callouts(math.protect(text)), chapter_no, use_labels))
     return re.sub(r"<p>@@PAIR(\d+)@@</p>", lambda m: pairs[int(m.group(1))], out)
 
 
@@ -411,9 +424,70 @@ def build_extra(key: str, label: str, kind: str, nav: dict) -> dict | None:
         index_sections(key, label, body)
         body = section_list(body) + f'<article class="prose">{body}</article>'
     head = f'<header class="chapter-head"><p class="eyebrow">{"종합 점검" if kind == "exam" else "주간 스터디" if key.startswith(("week", "study")) else "안내" if key == "bridge" else "부록"}</p><h1>{html.escape(meta.get("title", label))}</h1></header>'
+    if key.startswith("week") and (S.SLIDES / f"{key}.md").exists():
+        head = head.replace("</header>", f'<p class="deck-link"><a class="btn" href="slides{key[4:]}.html">발표 슬라이드 열기</a></p></header>')
     out = page(label, head + body, nav, key, count)
     (S.OUT / f"{key}.html").write_text(math.restore(out, key), encoding="utf-8")
     return {"title": meta.get("title", label), "count": count}
+
+
+DECK_ICON = {
+    "prev": '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    "next": '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+}
+
+
+def build_slides(n: int, title: str) -> bool:
+    """주차별 발표 슬라이드(_workspace/slides/weekNN.md)를 한 장씩 넘겨 보는 페이지로 만든다."""
+    src = S.SLIDES / f"week{n:02d}.md"
+    if not src.exists():
+        return False
+    meta, text = S.read_source(src)
+    math = Math()
+    slides = []
+    for i, raw in enumerate(S.split_slides(text), start=1):
+        body = link_dl4aice(render_body(raw, math, None, use_labels=True))
+        first = re.match(r"\s*<h([12])[^>]*>(.*?)</h\1>", body, re.S)
+        kind = "section" if (first and first.group(1) == "1") else "content"
+        name = re.sub(r"<[^>]+>", "", first.group(2)).strip() if first else f"{i}쪽"
+        slides.append(f'<section class="slide slide--{kind}" data-title="{html.escape(name)}" aria-label="{i}쪽">{body}</section>')
+    key = f"slides{n:02d}"
+    name = meta.get("title", f"{n}주차 {title}")
+    doc = f"""<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{html.escape(name)} 슬라이드 · {S.BOOK_TITLE}</title>
+<script>try{{var t=localStorage.getItem("ml4aice:theme");if(t)document.documentElement.setAttribute("data-theme",t)}}catch(e){{}}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;700&display=swap">
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="deck" data-page="{key}">
+<header class="deck__bar">
+  <a class="deck__home" href="week{n:02d}.html" title="이 주차의 진행 자료로">{html.escape(name)}</a>
+  <span class="deck__count" aria-live="polite"><span data-cur>1</span> / <span data-total>{len(slides)}</span></span>
+  <button type="button" class="deck__btn" data-act="timer" aria-label="경과 시간. 누르면 멈추거나 다시 시작합니다"><span data-timer>00:00</span></button>
+  <button type="button" class="deck__btn" data-act="list" aria-expanded="false">장 목록</button>
+  <button type="button" class="deck__btn" data-act="theme">화면 모드</button>
+  <button type="button" class="deck__btn" data-act="full">전체 화면</button>
+</header>
+<main class="deck__stage" tabindex="-1">
+{chr(10).join(slides)}
+</main>
+<button type="button" class="deck__nav deck__nav--prev" data-act="prev" aria-label="이전 장">{DECK_ICON["prev"]}</button>
+<button type="button" class="deck__nav deck__nav--next" data-act="next" aria-label="다음 장">{DECK_ICON["next"]}</button>
+<nav class="deck__list" aria-label="장 목록" hidden><ol></ol></nav>
+<p class="deck__help">→ 스페이스: 다음 · ←: 이전 · L: 목록 · F: 전체 화면 · T: 시간 멈춤 · R: 시간 0으로</p>
+<script src="assets/slides.js"></script>
+</body>
+</html>
+"""
+    (S.OUT / f"{key}.html").write_text(math.restore(doc, key), encoding="utf-8")
+    return True
 
 
 def build_index(infos: dict) -> None:
@@ -438,7 +512,7 @@ def build_index(infos: dict) -> None:
             weeks.append(f'<li class="card card--small" data-key="{k}" data-qcount="0">'
                          f'<a class="card__title" href="{k}.html">{html.escape(label)}</a></li>')
     if weeks:
-        rows.insert(0, f'<section class="toc__part"><h2>주간 스터디 (10주)</h2><ul class="cards cards--small">{"".join(weeks)}</ul></section>')
+        rows.insert(0, f'<section class="toc__part"><h2>주간 스터디 ({len(S.WEEKS)}주)</h2><ul class="cards cards--small">{"".join(weeks)}</ul></section>')
     extra = []
     for k, label, kind in S.EXTRAS:
         info = infos.get(k)
@@ -477,6 +551,7 @@ def copy_assets() -> None:
     css += "\n/* ---------- 코드 색 (Pygments) ---------- */\n" + HtmlFormatter(style="github-dark").get_style_defs(".code")
     (a / "style.css").write_text(css, encoding="utf-8")
     shutil.copy(S.ROOT / "assets" / "app.js", a / "app.js")
+    shutil.copy(S.ROOT / "assets" / "slides.js", a / "slides.js")
     d = S.OUT / "diagrams"
     d.mkdir(exist_ok=True)
     for f in S.DIAGRAMS.glob("*.svg"):
@@ -491,6 +566,7 @@ def main() -> None:
     only = {k for k in args.only.split(",") if k}
     S.OUT.mkdir(exist_ok=True)
     copy_assets()
+    load_fig_labels()
 
     order = [(k, None, "chapter") for k in S.CHAPTER_KEYS] + list(S.EXTRAS)
     exists = []
@@ -521,6 +597,12 @@ def main() -> None:
             continue
         infos[k] = build_chapter(k, navs[k]) if kind == "chapter" else build_extra(k, label, kind, navs[k])
         print(f"built {k}.html")
+    decks = 0
+    for n, title, _, _ in S.WEEKS:
+        if (not only or f"slides{n:02d}" in only) and build_slides(n, title):
+            decks += 1
+    if decks:
+        print(f"built slides ({decks} decks)")
     build_index(infos)
     if not only:
         (S.OUT / "assets" / "search-index.js").write_text(
