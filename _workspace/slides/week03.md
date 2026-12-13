@@ -216,6 +216,21 @@ $$
 
 ---
 
+## 보충 자료: 개념별 추천 영상
+
+| 개념 | 영상 |
+|---|---|
+| 분산, 표준편차 | [표준편차란 무엇인가?](https://www.youtube.com/watch?v=k1810c-ZAjQ), [중3 편차, 분산, 표준편차](https://www.youtube.com/watch?v=IcaHIf4j63I) |
+| 사분위수, 상자그림 | [상자그림의 구성과 용도](https://www.youtube.com/watch?v=mbCCns1i5c4) |
+| 공분산, 상관계수 | [중3 상관관계는 무엇일까?](https://www.youtube.com/watch?v=0K3cn4L17bM), [분산, 공분산, 상관관계](https://www.youtube.com/watch?v=dpnDuSPM1XU) |
+| 조건부 확률 | [정승제의 조건부 확률 개념](https://www.youtube.com/watch?v=ytMxw8ESJFY), [10분 수학: 조건부확률](https://www.youtube.com/watch?v=xDD4CpdQRCk) |
+| 표준화, 정규화 | [딥러닝 강의 1.3 표준화와 정규화](https://www.youtube.com/watch?v=JK5JezKUfR8) |
+
+- 제목과 소개 글로 고른 외부 영상이며 시험 범위가 아님
+- 데이터 누수는 알맞은 한국어 영상을 찾지 못해 Ch04 4.6절로 대신함
+
+---
+
 ## 다음 주 준비
 
 - 4주차: Ch05, Ch06을 읽습니다
