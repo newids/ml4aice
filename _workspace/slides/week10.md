@@ -229,6 +229,20 @@ $w=1$ 에서 시작해 $\eta=0.1$, $\beta=0.8$ 로 갱신하며 기울기는 세
 
 ---
 
+## 보충 자료: 개념별 추천 영상
+
+| 개념 | 영상 |
+|---|---|
+| 모멘텀에서 Adam까지 | [딥러닝 최적화: 경사하강법의 단점과 Optimizer](https://www.youtube.com/watch?v=tVLCE2lGAZI) |
+| 드롭아웃, 조기 종료 | [텐서플로2 딥러닝: 드랍아웃, 조기 종료](https://www.youtube.com/watch?v=Vjqlrdi1Og8), [텐서플로우 딥러닝 강의 13-3: 드롭아웃](https://www.youtube.com/watch?v=8gY3vZjoXQM) |
+| 배치 정규화 | [퇴근후 텐서플로 9: 배치정규화와 드롭아웃](https://www.youtube.com/watch?v=sonwxFFBKp8), [배치 정규화 논문 리뷰와 코드 실습](https://www.youtube.com/watch?v=58fuWVu5DVU) |
+
+- 제목과 소개 글로 고른 외부 영상이며 시험 범위가 아님
+- 가중치 초기화는 알맞은 한국어 영상을 찾지 못해 Ch13 13.2절로 대신함
+- 텐서플로 영상의 코드는 dl4aice에서 다루며 이 교재의 범위는 식과 손계산까지임
+
+---
+
 ## 풀어 온 문제 확인과 다음 주 준비
 
 - Ch13 Q4, Q6, Q7과 Ch14 Q2, Q3, Q5, Q6을 확인합니다

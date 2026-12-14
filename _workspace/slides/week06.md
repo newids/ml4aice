@@ -205,6 +205,19 @@ Ch08 8.7~8.8절 · 10분
 
 ---
 
+## 보충 자료: 개념별 추천 영상
+
+| 개념 | 영상 |
+|---|---|
+| 결정 트리, 불순도 | [결정 트리 Decision Tree](https://www.youtube.com/watch?v=YEt0ViG_VXk), [머신러닝: 의사결정나무](https://www.youtube.com/watch?v=qKPVYKWVPHQ) |
+| 배깅, 랜덤 포레스트 | [비전공자 AI: Bagging과 랜덤 포레스트](https://www.youtube.com/watch?v=qEE34-zHino), [6분 통계: 앙상블 분석](https://www.youtube.com/watch?v=zgMTsTQdUvM) |
+| 부스팅 | [부스팅 앙상블과 그래디언트 부스팅](https://www.youtube.com/watch?v=OkmimXdyhms) |
+
+- 제목과 소개 글로 고른 외부 영상이며 시험 범위가 아님
+- 불순도와 정보 이득의 계산은 Ch08 8.2–8.3절의 손계산을 따름
+
+---
+
 ## 다음 주 준비: 7주차 과적합과 평가지표
 
 - Ch09, Ch10을 읽습니다
