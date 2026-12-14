@@ -51,7 +51,7 @@ EXTRAS = STUDY + [
     ("formulas", "부록 A. 수식과 기호 정리", "page"),
     ("glossary", "부록 B. 용어집", "page"),
     ("pytorch", "부록 C. Keras 코드와 PyTorch 코드 대응", "page"),
-    ("mathvideos", "부록 D. 기초 수학 개념별 추천 영상과 짧은 설명", "page"),
+    ("mathvideos", "부록 D. 개념별 추천 영상과 기초 수학 짧은 설명", "page"),
 ]
 
 CALLOUTS = {

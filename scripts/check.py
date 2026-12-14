@@ -143,6 +143,9 @@ def check_quiz(key: str, chapter: bool) -> list[str]:
     return errs
 
 
+VIDEO_RE = re.compile(r"youtube\.com/watch\?v=([\w-]{11})")
+
+
 def check_slides(n: int) -> list[str]:
     """발표 슬라이드 원고의 형식 검사."""
     errs: list[str] = []
@@ -174,6 +177,12 @@ def check_slides(n: int) -> list[str]:
     closes = sum(1 for line in S.FENCE_RE.sub("", text).split("\n") if line.strip() == ":::")
     if len(opens) != closes or any(o not in S.CALLOUTS for o in opens):
         errs.append(f"slides/{key}: 상자 열림·닫힘 또는 종류가 맞지 않음")
+    if not any(sl.startswith("## 보충 자료") for sl in slides):
+        errs.append(f"slides/{key}: '## 보충 자료: …' 장이 없음")
+    appendix = S.PAGES / "mathvideos.md"
+    listed = set(VIDEO_RE.findall(appendix.read_text(encoding="utf-8"))) if appendix.exists() else set()
+    for vid in sorted(set(VIDEO_RE.findall(text)) - listed):
+        errs.append(f"slides/{key}: 영상 {vid} 이 부록 D(mathvideos.md)에 없음")
     check_text(f"slides/{key}", text, errs)
     return errs
 
