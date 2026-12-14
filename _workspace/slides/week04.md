@@ -225,6 +225,20 @@ $$
 
 ---
 
+## 보충 자료: 개념별 추천 영상
+
+| 개념 | 영상 |
+|---|---|
+| 손실 함수, MSE와 MAE | [손실함수와 평균제곱오차](https://www.youtube.com/watch?v=awFWfQo4ZRc), [MAE와 RMSE는 어떻게 다를까](https://www.youtube.com/watch?v=Kb7LMWLZK0M) |
+| 최소제곱 해 | [최소제곱법 공식 유도](https://www.youtube.com/watch?v=-oBmMED_5rI) |
+| 경사하강법, 학습률 | [경사하강법의 기본 개념](https://www.youtube.com/watch?v=GEdLNvPIbiM), [메타코드M 경사하강법 15분](https://www.youtube.com/watch?v=R1MBxwCif8M) |
+| 배치, 확률적, 미니배치 | [확률적 경사하강법 소개](https://www.youtube.com/watch?v=mccscAH2kkk), [미니배치 경사하강법 개념](https://www.youtube.com/watch?v=lQftsyAk6V8) |
+
+- 제목과 소개 글로 고른 외부 영상이며 시험 범위가 아님
+- 미분과 연쇄법칙이 막히면 [부록 D](mathvideos.html)의 영상과 1분 손계산을 다시 봄
+
+---
+
 ## 다음 주 준비
 
 - 5주차: Ch07을 읽습니다
