@@ -1,0 +1,115 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 470" font-family="'Pretendard', 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif">
+<title>입력 3개, 노드 4개인 층: 가중치 행렬 W의 k번째 열이 k번째 노드로 들어가는 선 3개에 대응한다. 가중치 12개와 편향 4개로 파라미터는 16개</title>
+<rect width="800" height="470" fill="#ffffff"/>
+<text x="110" y="42" font-size="14" fill="#64748b" text-anchor="middle">입력 d = 3개</text>
+<text x="330" y="42" font-size="14" fill="#64748b" text-anchor="middle">노드 m = 4개</text>
+<line x1="134" y1="130" x2="304" y2="90" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="134" y1="130" x2="304" y2="170" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="134" y1="130" x2="304" y2="250" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="134" y1="130" x2="304" y2="330" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="134" y1="210" x2="304" y2="90" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="134" y1="210" x2="304" y2="170" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="134" y1="210" x2="304" y2="250" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="134" y1="210" x2="304" y2="330" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="134" y1="290" x2="304" y2="90" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="134" y1="290" x2="304" y2="170" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="134" y1="290" x2="304" y2="250" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="134" y1="290" x2="304" y2="330" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="604" y="58" font-size="15" fill="#1a2332" text-anchor="middle" font-weight="bold">W : (d, m) = (3, 4)</text>
+<text x="511.0" y="98" font-size="13" fill="#64748b" text-anchor="middle">노드 1</text>
+<text x="573.0" y="98" font-size="13" fill="#64748b" text-anchor="middle">노드 2</text>
+<text x="635.0" y="98" font-size="13" fill="#64748b" text-anchor="middle">노드 3</text>
+<text x="697.0" y="98" font-size="13" fill="#64748b" text-anchor="middle">노드 4</text>
+<text x="468" y="140.0" font-size="14" fill="#64748b" text-anchor="end">x<tspan dy="4" font-size="11">1</tspan></text>
+<rect x="480" y="110" width="62" height="50" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="542" y="110" width="62" height="50" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="604" y="110" width="62" height="50" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="666" y="110" width="62" height="50" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="468" y="190.0" font-size="14" fill="#64748b" text-anchor="end">x<tspan dy="4" font-size="11">2</tspan></text>
+<rect x="480" y="160" width="62" height="50" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="542" y="160" width="62" height="50" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="604" y="160" width="62" height="50" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="666" y="160" width="62" height="50" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="468" y="240.0" font-size="14" fill="#64748b" text-anchor="end">x<tspan dy="4" font-size="11">3</tspan></text>
+<rect x="480" y="210" width="62" height="50" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="542" y="210" width="62" height="50" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="604" y="210" width="62" height="50" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="666" y="210" width="62" height="50" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="468" y="316.0" font-size="14" fill="#64748b" text-anchor="end">b</text>
+<rect x="480" y="294" width="62" height="40" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="542" y="294" width="62" height="40" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="604" y="294" width="62" height="40" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<rect x="666" y="294" width="62" height="40" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+<g opacity="1">
+<line x1="134" y1="130" x2="304" y2="90" stroke="#f59e0b" stroke-width="3"/>
+<line x1="134" y1="210" x2="304" y2="90" stroke="#f59e0b" stroke-width="3"/>
+<line x1="134" y1="290" x2="304" y2="90" stroke="#f59e0b" stroke-width="3"/>
+<circle cx="330" cy="90" r="30" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+<rect x="480" y="110" width="62" height="150" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+<rect x="480" y="294" width="62" height="40" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+<text x="400" y="424" font-size="15" fill="#1a2332" text-anchor="middle">W의 1번째 열(가중치 3개)과 b의 1번째 칸이 노드 1의 파라미터</text>
+</g>
+<g opacity="0">
+<line x1="134" y1="130" x2="304" y2="170" stroke="#f59e0b" stroke-width="3"/>
+<line x1="134" y1="210" x2="304" y2="170" stroke="#f59e0b" stroke-width="3"/>
+<line x1="134" y1="290" x2="304" y2="170" stroke="#f59e0b" stroke-width="3"/>
+<circle cx="330" cy="170" r="30" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+<rect x="542" y="110" width="62" height="150" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+<rect x="542" y="294" width="62" height="40" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+<text x="400" y="424" font-size="15" fill="#1a2332" text-anchor="middle">W의 2번째 열(가중치 3개)과 b의 2번째 칸이 노드 2의 파라미터</text>
+</g>
+<g opacity="0">
+<line x1="134" y1="130" x2="304" y2="250" stroke="#f59e0b" stroke-width="3"/>
+<line x1="134" y1="210" x2="304" y2="250" stroke="#f59e0b" stroke-width="3"/>
+<line x1="134" y1="290" x2="304" y2="250" stroke="#f59e0b" stroke-width="3"/>
+<circle cx="330" cy="250" r="30" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+<rect x="604" y="110" width="62" height="150" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+<rect x="604" y="294" width="62" height="40" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+<text x="400" y="424" font-size="15" fill="#1a2332" text-anchor="middle">W의 3번째 열(가중치 3개)과 b의 3번째 칸이 노드 3의 파라미터</text>
+</g>
+<g opacity="0">
+<line x1="134" y1="130" x2="304" y2="330" stroke="#f59e0b" stroke-width="3"/>
+<line x1="134" y1="210" x2="304" y2="330" stroke="#f59e0b" stroke-width="3"/>
+<line x1="134" y1="290" x2="304" y2="330" stroke="#f59e0b" stroke-width="3"/>
+<circle cx="330" cy="330" r="30" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+<rect x="666" y="110" width="62" height="150" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+<rect x="666" y="294" width="62" height="40" fill="#fef3c7" stroke="#f59e0b" stroke-width="3"/>
+<text x="400" y="424" font-size="15" fill="#1a2332" text-anchor="middle">W의 4번째 열(가중치 3개)과 b의 4번째 칸이 노드 4의 파라미터</text>
+</g>
+<circle cx="110" cy="130" r="24" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="110" y="135" font-size="15" fill="#1a2332" text-anchor="middle">x<tspan dy="4" font-size="11">1</tspan></text>
+<circle cx="110" cy="210" r="24" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="110" y="215" font-size="15" fill="#1a2332" text-anchor="middle">x<tspan dy="4" font-size="11">2</tspan></text>
+<circle cx="110" cy="290" r="24" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+<text x="110" y="295" font-size="15" fill="#1a2332" text-anchor="middle">x<tspan dy="4" font-size="11">3</tspan></text>
+<circle cx="330" cy="90" r="24" fill="none" stroke="#1a2332" stroke-width="1.5"/>
+<text x="330" y="95" font-size="15" fill="#1a2332" text-anchor="middle">z<tspan dy="4" font-size="11">1</tspan></text>
+<circle cx="330" cy="170" r="24" fill="none" stroke="#1a2332" stroke-width="1.5"/>
+<text x="330" y="175" font-size="15" fill="#1a2332" text-anchor="middle">z<tspan dy="4" font-size="11">2</tspan></text>
+<circle cx="330" cy="250" r="24" fill="none" stroke="#1a2332" stroke-width="1.5"/>
+<text x="330" y="255" font-size="15" fill="#1a2332" text-anchor="middle">z<tspan dy="4" font-size="11">3</tspan></text>
+<circle cx="330" cy="330" r="24" fill="none" stroke="#1a2332" stroke-width="1.5"/>
+<text x="330" y="335" font-size="15" fill="#1a2332" text-anchor="middle">z<tspan dy="4" font-size="11">4</tspan></text>
+<text x="511.0" y="139.0" font-size="15" fill="#1a2332" text-anchor="middle">w<tspan dy="4" font-size="11">11</tspan></text>
+<text x="573.0" y="139.0" font-size="15" fill="#1a2332" text-anchor="middle">w<tspan dy="4" font-size="11">12</tspan></text>
+<text x="635.0" y="139.0" font-size="15" fill="#1a2332" text-anchor="middle">w<tspan dy="4" font-size="11">13</tspan></text>
+<text x="697.0" y="139.0" font-size="15" fill="#1a2332" text-anchor="middle">w<tspan dy="4" font-size="11">14</tspan></text>
+<line x1="542" y1="110" x2="542" y2="260" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="604" y1="110" x2="604" y2="260" stroke="#cbd5e1" stroke-width="1"/>
+<line x1="666" y1="110" x2="666" y2="260" stroke="#cbd5e1" stroke-width="1"/>
+<text x="511.0" y="189.0" font-size="15" fill="#1a2332" text-anchor="middle">w<tspan dy="4" font-size="11">21</tspan></text>
+<text x="573.0" y="189.0" font-size="15" fill="#1a2332" text-anchor="middle">w<tspan dy="4" font-size="11">22</tspan></text>
+<text x="635.0" y="189.0" font-size="15" fill="#1a2332" text-anchor="middle">w<tspan dy="4" font-size="11">23</tspan></text>
+<text x="697.0" y="189.0" font-size="15" fill="#1a2332" text-anchor="middle">w<tspan dy="4" font-size="11">24</tspan></text>
+<text x="511.0" y="239.0" font-size="15" fill="#1a2332" text-anchor="middle">w<tspan dy="4" font-size="11">31</tspan></text>
+<text x="573.0" y="239.0" font-size="15" fill="#1a2332" text-anchor="middle">w<tspan dy="4" font-size="11">32</tspan></text>
+<text x="635.0" y="239.0" font-size="15" fill="#1a2332" text-anchor="middle">w<tspan dy="4" font-size="11">33</tspan></text>
+<text x="697.0" y="239.0" font-size="15" fill="#1a2332" text-anchor="middle">w<tspan dy="4" font-size="11">34</tspan></text>
+<text x="511.0" y="318.0" font-size="15" fill="#1a2332" text-anchor="middle">b<tspan dy="4" font-size="11">1</tspan></text>
+<text x="573.0" y="318.0" font-size="15" fill="#1a2332" text-anchor="middle">b<tspan dy="4" font-size="11">2</tspan></text>
+<text x="635.0" y="318.0" font-size="15" fill="#1a2332" text-anchor="middle">b<tspan dy="4" font-size="11">3</tspan></text>
+<text x="697.0" y="318.0" font-size="15" fill="#1a2332" text-anchor="middle">b<tspan dy="4" font-size="11">4</tspan></text>
+<text x="604" y="282" font-size="13" fill="#64748b" text-anchor="middle">가중치 3 × 4 = 12개</text>
+<text x="604" y="356" font-size="13" fill="#64748b" text-anchor="middle">편향 4개</text>
+<text x="400" y="452" font-size="13" fill="#64748b" text-anchor="middle">파라미터 수 = 3 × 4 + 4 = 16개. 열을 하나씩 세면 노드마다 3 + 1 = 4개씩 네 번</text>
+</svg>

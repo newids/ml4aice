@@ -52,6 +52,11 @@ def check_svg(fid: str, errs: list[str]) -> None:
         errs.append(f"{fid}.svg: <title> 없음")
     if re.search(r"(xlink:)?href=\"(?!#)|<image|@import|<style|<script|<foreignObject", svg):
         errs.append(f"{fid}.svg: 외부 참조·style·script·foreignObject 금지")
+    for tag in re.findall(r"<animate\b[^>]*>", svg):
+        if not tag.endswith("/>") or 'attributeName="opacity"' not in tag:
+            errs.append(f"{fid}.svg: <animate>는 opacity만 바꾸는 한 줄짜리 닫힌 요소로 쓴다")
+    if re.search(r"<(animateTransform|animateMotion|set)\b", svg):
+        errs.append(f"{fid}.svg: 움직임은 <animate>의 opacity로만 만든다")
     if re.search(r"linearGradient|radialGradient|filter=", svg):
         errs.append(f"{fid}.svg: 그라데이션·필터 금지")
     for c in set(re.findall(r'(?:fill|stroke|stop-color)="(#[0-9a-fA-F]{3,8}|[a-z]+)"', svg)):

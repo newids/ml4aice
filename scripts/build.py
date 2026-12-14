@@ -161,9 +161,15 @@ def figures(text: str, chapter_no: str | None, use_labels: bool = False) -> str:
             label = FIG_LABELS[fid]
         if not src.exists():
             return f'\n\n<figure class="diagram diagram--missing" id="fig-{fid}"><p>도해 준비 중: {fid}</p></figure>\n\n'
-        alt = re.search(r"<title>(.*?)</title>", src.read_text(encoding="utf-8"), re.S)
-        return (f'\n\n<figure class="diagram" id="fig-{fid}"><img src="diagrams/{fid}.svg" loading="lazy" '
-                f'alt="{html.escape(alt.group(1).strip() if alt else cap)}">'
+        svg = src.read_text(encoding="utf-8")
+        alt = re.search(r"<title>(.*?)</title>", svg, re.S)
+        img = (f'<img src="diagrams/{fid}.svg" loading="lazy" '
+               f'alt="{html.escape(alt.group(1).strip() if alt else cap)}">')
+        if "<animate" in svg:
+            # 움직이는 도해: 움직임 줄이기 설정에서는 <animate>를 뺀 정지 그림(copy_assets가 만든다)을 보여 준다
+            img = (f'<picture><source media="(prefers-reduced-motion: reduce)" srcset="diagrams/{fid}.static.svg">'
+                   f'{img}</picture>')
+        return (f'\n\n<figure class="diagram" id="fig-{fid}">{img}'
                 f'<figcaption><span class="fig-no">{label}</span> {cap}</figcaption></figure>\n\n')
 
     return S.DIAGRAM_RE.sub(repl, text)
@@ -557,6 +563,9 @@ def copy_assets() -> None:
     d.mkdir(exist_ok=True)
     for f in S.DIAGRAMS.glob("*.svg"):
         shutil.copy(f, d / f.name)
+        svg = f.read_text(encoding="utf-8")
+        if "<animate" in svg:
+            (d / f"{f.stem}.static.svg").write_text(re.sub(r"<animate\b[^>]*/>", "", svg), encoding="utf-8")
     (S.OUT / ".nojekyll").write_text("")
 
 
