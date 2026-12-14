@@ -218,6 +218,20 @@ $$
 
 ---
 
+## 보충 자료: 개념별 추천 영상
+
+| 개념 | 영상 |
+|---|---|
+| 로지스틱 회귀, 시그모이드 | [머신러닝 101: 로지스틱 회귀란 무엇인가?](https://www.youtube.com/watch?v=RjbGlpteOAY), [비전공자 AI: 선형 분류 모델과 로지스틱 회귀](https://www.youtube.com/watch?v=aGKzvRb0tP4) |
+| 오즈와 로짓 | [수식없는 오즈와 로짓](https://www.youtube.com/watch?v=ae6yC3pPKrU) |
+| 교차 엔트로피 | [Deep Learning 101: 크로스엔트로피 손실함수](https://www.youtube.com/watch?v=vAaReyHMfY8), [크로스엔트로피 손실함수](https://www.youtube.com/watch?v=AW9gQDirJvo) |
+| 소프트맥스 | [Softmax 정규화 개념](https://www.youtube.com/watch?v=yFAdEUO6V4E), [다중분류모델 cost 함수](https://www.youtube.com/watch?v=h_SuV71nsbM) |
+
+- 제목과 소개 글로 고른 외부 영상이며 시험 범위가 아님
+- 로그와 연쇄법칙이 막히면 [부록 D](mathvideos.html)와 Ch02 2.6–2.7절을 다시 봄
+
+---
+
 ## 다음 주 준비: 6주차 결정 트리와 앙상블
 
 - Ch08을 읽습니다
