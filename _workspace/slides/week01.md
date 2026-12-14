@@ -247,6 +247,20 @@ $$
 
 ---
 
+## 보충 자료: 개념별 추천 영상
+
+| 개념 | 영상 |
+|---|---|
+| 머신러닝이란 | [머신러닝이란? 정말 쉽게 알려드립니다](https://www.youtube.com/watch?v=YIgXcf2n5oo), [3분 머신러닝: 머신러닝 개요](https://www.youtube.com/watch?v=UXGSMYvCh2A) |
+| 회귀와 분류 | [AI 기초: 머신러닝이란 무엇일까요? 분류와 회귀](https://www.youtube.com/watch?v=mwUeS8ewTcE) |
+| 지도학습 알고리즘 | [기본 지도 학습 알고리즘들, 예시로 이해하기](https://www.youtube.com/watch?v=ekefNvdnCyI) |
+| 직선으로 예측하기 | [머신러닝 101: 선형회귀란 무엇인가?](https://www.youtube.com/watch?v=06EqCxjrmX0) |
+
+- 제목과 소개 글로 고른 외부 영상이며 시험 범위가 아님
+- 다음 주에 쓸 수학은 [부록 D](mathvideos.html)의 영상과 1분 손계산으로 미리 볼 수 있음
+
+---
+
 ## 다음 주 준비
 
 - 2주차는 Ch02(이 교재에 필요한 수학)

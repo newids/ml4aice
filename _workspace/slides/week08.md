@@ -243,6 +243,20 @@ $$
 
 ---
 
+## 보충 자료: 개념별 추천 영상
+
+| 개념 | 영상 |
+|---|---|
+| 신경망의 구조 | [3Blue1Brown 한국어: 신경망이란?](https://www.youtube.com/watch?v=_blFagKJhks) |
+| 활성화 함수 | [텐서플로우 딥러닝 강의 12-2: ReLU 활성함수](https://www.youtube.com/watch?v=x9MI-_qby7k) |
+| 경사하강법으로 학습 | [신경망의 학습과정, 경사하강법](https://www.youtube.com/watch?v=Ei_md7n40mA) |
+| 역전파 | [오차역전파의 개념을 쉽게 이해해 봅시다](https://www.youtube.com/watch?v=1Q_etC_GHHk), [딥러닝 기초: 오차역전파](https://www.youtube.com/watch?v=3OLh7bb_53k) |
+
+- 제목과 소개 글로 고른 외부 영상이며 시험 범위가 아님
+- 역전파는 연쇄법칙의 반복이므로 막히면 [부록 D](mathvideos.html)의 연쇄법칙을 다시 봄
+
+---
+
 ## 다음 주 준비: 9주차 Ch12
 
 - Ch12를 읽습니다. Ch11의 1-1-1 역전파가 층이 여럿인 경우로 이어집니다

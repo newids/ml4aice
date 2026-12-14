@@ -216,6 +216,20 @@ Ch10 10.3~10.8절 · 15분
 
 ---
 
+## 보충 자료: 개념별 추천 영상
+
+| 개념 | 영상 |
+|---|---|
+| 과적합 | [과적합(overfitting)](https://www.youtube.com/watch?v=qq8GXKYCA5Q) |
+| 편향과 분산 | [모델의 편향과 분산](https://www.youtube.com/watch?v=GR6U0a9IjHE), [편향-분산 트레이드오프](https://www.youtube.com/watch?v=haJHSSX37kU) |
+| 교차검증, 가중치 규제 | [K-겹 교차검증](https://www.youtube.com/watch?v=fLy92Xf6vSE), [Do it! 딥러닝 입문: 가중치 규제와 교차 검증](https://www.youtube.com/watch?v=5ABhGo80tcE) |
+| 혼동행렬, 정밀도, 재현율, F1 | [정확도, 정밀도, 재현율, F1과 혼동행렬](https://www.youtube.com/watch?v=maOUnCM1DwM), [BigS: 모델 평가 지표 이해하기](https://www.youtube.com/watch?v=Eyxynd-vDsQ) |
+
+- 제목과 소개 글로 고른 외부 영상이며 시험 범위가 아님
+- ROC 곡선과 AUC는 알맞은 한국어 영상을 찾지 못해 Ch10 10.6절로 대신함
+
+---
+
 ## 다음 주 준비: 8주차 신경망으로 넘어가기와 중간 점검
 
 - Ch11을 읽습니다

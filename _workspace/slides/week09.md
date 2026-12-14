@@ -228,6 +228,20 @@ $\sigma(0.5)=0.6225$, $\sigma(-0.9418)=0.2805$, 학습률 $\eta=0.5$ 로 한 번
 
 ---
 
+## 보충 자료: 개념별 추천 영상
+
+| 개념 | 영상 |
+|---|---|
+| 역전파의 개념 | [오차역전파의 개념을 쉽게 이해해 봅시다](https://www.youtube.com/watch?v=1Q_etC_GHHk), [딥러닝 6-1강: 역전파](https://www.youtube.com/watch?v=aUd2MKLvDsc) |
+| 역전파 계산 따라가기 | [머신러닝 강의 23: 오차역전파 (I)](https://www.youtube.com/watch?v=FmVh2qrevOQ), [바람의 머신러닝 82: 오차역전파 3](https://www.youtube.com/watch?v=kDZ3QB3_uR4) |
+| 미니배치 | [미니배치 경사하강법 개념](https://www.youtube.com/watch?v=lQftsyAk6V8) |
+| 기울기 소실과 ReLU | [텐서플로우 딥러닝 강의 12-2: ReLU 활성함수](https://www.youtube.com/watch?v=x9MI-_qby7k) |
+
+- 제목과 소개 글로 고른 외부 영상이며 시험 범위가 아님
+- 영상마다 기호가 다르므로 계산은 Ch12 12.5절의 2-2-1 신경망 손계산을 기준으로 함
+
+---
+
 ## 풀어 온 문제 확인과 다음 주 준비
 
 - Ch12 Q1, Q2, Q3, Q7, Q8을 확인합니다
