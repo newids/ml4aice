@@ -50,4 +50,12 @@
 <text x="214.0" y="409.0" font-size="13" fill="#1a2332" text-anchor="start">실제 음성</text>
 <circle cx="320" cy="404" r="9" fill="#dbeafe" stroke="#dc2626" stroke-width="3"/>
 <text x="338.0" y="409.0" font-size="13" fill="#1a2332" text-anchor="start">빨간 테두리: 임계값 때문에 틀리게 분류된 표본</text>
+<g data-steps="1">
+<g opacity="0"><animate attributeName="opacity" dur="4s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.0625;0.4375;0.5000;1"/>
+<rect x="50" y="50" width="700" height="146" rx="8" fill="none" stroke="#f59e0b" stroke-width="3"/>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="4s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.5000;0.5625;0.9375;1"/>
+<rect x="50" y="220" width="700" height="146" rx="8" fill="none" stroke="#f59e0b" stroke-width="3"/>
+</g>
+</g><!--/steps-->
 </svg>

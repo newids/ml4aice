@@ -53,4 +53,18 @@
 <text x="593.0" y="393.0" font-size="15" fill="#1a2332" text-anchor="middle">이 과정을 반복</text>
 <text x="593.0" y="412.0" font-size="13" fill="#64748b" text-anchor="middle">최종 예측 = 평균 + η·(h1 + h2 + …)</text>
 <text x="593" y="478" font-size="13" fill="#64748b" text-anchor="middle">앞 트리가 남긴 오차를 다음 트리가 줄임</text>
+<g data-steps="1">
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.0312;0.2188;0.2500;1"/>
+<rect x="417" y="132" width="352" height="60" rx="12" fill="none" stroke="#f59e0b" stroke-width="3"/>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2500;0.2812;0.4688;0.5000;1"/>
+<rect x="417" y="210" width="352" height="60" rx="12" fill="none" stroke="#f59e0b" stroke-width="3"/>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5000;0.5312;0.7188;0.7500;1"/>
+<rect x="417" y="288" width="352" height="60" rx="12" fill="none" stroke="#f59e0b" stroke-width="3"/>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.7500;0.7812;0.9688;1"/>
+<rect x="417" y="366" width="352" height="60" rx="12" fill="none" stroke="#f59e0b" stroke-width="3"/>
+</g>
+</g><!--/steps-->
 </svg>

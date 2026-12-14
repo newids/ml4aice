@@ -67,4 +67,24 @@
 <line x1="205.0" y1="270.0" x2="205.0" y2="348.0" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
 <line x1="455.0" y1="270.0" x2="455.0" y2="348.0" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#ar)"/>
 <text x="24.0" y="448.0" font-size="12" fill="#64748b" text-anchor="start" >x = 2, y = 1, w1 = 0.5, b1 = 0, w2 = 1, b2 = −0.5, 은닉 sigmoid, 출력 sigmoid, 이진 교차 엔트로피</text>
+<g data-steps="1">
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.0208;0.1458;0.1667;1"/>
+<rect x="29" y="66" width="227" height="84" rx="12" fill="none" stroke="#f59e0b" stroke-width="3"/>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.1667;0.1875;0.3125;0.3333;1"/>
+<rect x="279" y="66" width="227" height="84" rx="12" fill="none" stroke="#f59e0b" stroke-width="3"/>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3333;0.3542;0.4792;0.5000;1"/>
+<rect x="529" y="66" width="227" height="84" rx="12" fill="none" stroke="#f59e0b" stroke-width="3"/>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5000;0.5208;0.6458;0.6667;1"/>
+<rect x="522" y="216" width="241" height="58" rx="12" fill="none" stroke="#f59e0b" stroke-width="3"/>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6667;0.6875;0.8125;0.8333;1"/>
+<rect x="272" y="216" width="241" height="58" rx="12" fill="none" stroke="#f59e0b" stroke-width="3"/>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.8333;0.8542;0.9792;1"/>
+<rect x="147" y="216" width="116" height="58" rx="12" fill="none" stroke="#f59e0b" stroke-width="3"/>
+</g>
+</g><!--/steps-->
 </svg>

@@ -24,4 +24,18 @@
 <text x="400" y="220" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="bold">새 θ 로 다시 1단계부터</text>
 <rect x="40" y="262" width="720" height="44" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
 <text x="400.0" y="290.0" font-size="15" fill="#1a2332" text-anchor="middle" font-weight="normal">L 이 더 줄지 않으면 반복을 멈추고, 그때의 θ 를 학습 결과 θ* 로 쓴다</text>
+<g data-steps="1">
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.0312;0.2188;0.2500;1"/>
+<rect x="34" y="82" width="212" height="96" rx="14" fill="none" stroke="#f59e0b" stroke-width="3"/>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2500;0.2812;0.4688;0.5000;1"/>
+<rect x="294" y="82" width="212" height="96" rx="14" fill="none" stroke="#f59e0b" stroke-width="3"/>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.5000;0.5312;0.7188;0.7500;1"/>
+<rect x="554" y="82" width="212" height="96" rx="14" fill="none" stroke="#f59e0b" stroke-width="3"/>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="8s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.7500;0.7812;0.9688;1"/>
+<rect x="130" y="200" width="540" height="38" rx="10" fill="none" stroke="#f59e0b" stroke-width="3"/>
+</g>
+</g><!--/steps-->
 </svg>
