@@ -29,4 +29,22 @@
 <rect x="120" y="370" width="560" height="66" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
 <text x="400.0" y="396.0" font-size="15" fill="#1a2332" text-anchor="middle">w ← w − η × m_hat / (sqrt(v_hat) + ε)</text>
 <text x="400.0" y="420.0" font-size="13" fill="#1a2332" text-anchor="middle">g = 2, η = 0.001 이면 이동량 0.001 × 2 / 2 = 0.001</text>
+<g data-steps="1">
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.0250;0.1750;0.2000;1"/>
+<rect x="294" y="18" width="212" height="56" rx="8" fill="none" stroke="#f59e0b" stroke-width="3"/>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.2000;0.2250;0.3750;0.4000;1"/>
+<rect x="18" y="102" width="364" height="104" rx="8" fill="none" stroke="#f59e0b" stroke-width="3"/>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.4000;0.4250;0.5750;0.6000;1"/>
+<rect x="418" y="102" width="364" height="104" rx="8" fill="none" stroke="#f59e0b" stroke-width="3"/>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.6000;0.6250;0.7750;0.8000;1"/>
+<rect x="18" y="232" width="364" height="104" rx="8" fill="none" stroke="#f59e0b" stroke-width="3"/>
+<rect x="418" y="232" width="364" height="104" rx="8" fill="none" stroke="#f59e0b" stroke-width="3"/>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="10s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.8000;0.8250;0.9750;1"/>
+<rect x="114" y="364" width="572" height="78" rx="8" fill="none" stroke="#f59e0b" stroke-width="3"/>
+</g>
+</g><!--/steps-->
 </svg>
