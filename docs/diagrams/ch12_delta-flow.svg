@@ -32,4 +32,15 @@
 <text x="148" y="186" font-size="12" fill="#64748b" text-anchor="start">f'(z[l]) 에 쓰임</text>
 <rect x="60" y="348" width="680" height="36" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
 <text x="400" y="371" font-size="13" fill="#1a2332" text-anchor="middle">δ[l] = ( W[l+1] 의 전치 × δ[l+1] ) 를 f'(z[l]) 와 원소별로 곱한 값</text>
+<g data-steps="1">
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;1;1;0;0" keyTimes="0;0.0417;0.2917;0.3333;1"/>
+<rect x="544" y="219" width="232" height="76" rx="12" fill="none" stroke="#f59e0b" stroke-width="3"/>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes="0;0.3333;0.3750;0.6250;0.6667;1"/>
+<rect x="284" y="219" width="232" height="76" rx="12" fill="none" stroke="#f59e0b" stroke-width="3"/>
+</g>
+<g opacity="0"><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.6667;0.7083;0.9583;1"/>
+<rect x="24" y="219" width="232" height="76" rx="12" fill="none" stroke="#f59e0b" stroke-width="3"/>
+</g>
+</g><!--/steps-->
 </svg>
